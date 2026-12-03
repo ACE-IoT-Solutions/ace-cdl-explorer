@@ -11,6 +11,11 @@ relicense that material. Keep these notices in source and binary distributions.
   control sequences originate at modelica-buildings revision
   d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7. The complete upstream License.mo
   is reproduced below, including copyright, funding notice and additional terms.
+- The additional elementary kernels, enum/type supplements in
+  `crates/cxf/resources/core-type-supplements.json`, and reference traces in
+  `verification/core-reference` derive from that same Buildings revision.
+  The trace manifest records source paths and SHA-256 checksums. These repository
+  regression traces are not included in the published verification library.
 - The block symbols in `web/src/lib/blockSymbolData.ts` are adapted from
   CDL `Icon` annotations at that same Buildings revision. The pinned annotations
   are in `scripts/data/modelica-block-icons.json`; regenerate them with

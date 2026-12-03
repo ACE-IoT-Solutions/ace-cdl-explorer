@@ -37,16 +37,7 @@ impl Registry {
         if !config.is_legacy() {
             return Ok(Vec::new());
         }
-        let mut io = SlotAlloc::default();
-        let mut index = 0;
-        for port in &config.class.inputs {
-            io.bind_input(&port.name, index);
-            index += 1;
-        }
-        for port in &config.class.outputs {
-            io.bind_output(&port.name, index);
-            index += 1;
-        }
+        let (io, _) = SlotAlloc::for_instance(config)?;
         self.build(config, &io)?;
         Ok(config
             .effective_parameters()

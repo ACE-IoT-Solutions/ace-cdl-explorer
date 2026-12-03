@@ -4,7 +4,10 @@ pub(crate) fn supported(class: &BlockClass, family: &str) -> bool {
     // diagnose missing ports. Standard implementations may claim only the typed
     // scalar interfaces their kernels actually implement.
     if class.kind == BlockKind::Extension {
-        return true;
+        return crate::LEGACY_NAMES.contains(&family);
+    }
+    if crate::standard::local(class).is_some() {
+        return crate::standard::supported(class);
     }
     let family_group = match family {
         "BooleanToInteger" | "BooleanToReal" | "IntegerToReal" | "RealToInteger" => "Conversions",

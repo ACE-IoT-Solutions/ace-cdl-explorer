@@ -121,8 +121,11 @@ impl Implementation for CdlImplementation {
         self.inputs = class
             .inputs
             .iter()
-            .map(|p| Ok((p.name.clone(), program.input(&p.name)?)))
-            .collect::<Result<_>>()?;
+            .map(|p| program.input_elements(&p.name))
+            .collect::<std::result::Result<Vec<_>, _>>()?
+            .into_iter()
+            .flatten()
+            .collect();
         self.output = Some(program.output(output).or_else(|_| program.trace(output))?);
         self.state = Some(program.instantiate());
         Ok(())

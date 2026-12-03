@@ -71,7 +71,7 @@ pub fn read_core_library(input: &str) -> Result<cdl_model::Library, Vec<cdl_mode
         } else if node["@type"] == "S231:EnumerationType" {
             let enumeration = Enumeration {
                 id: node["@id"].as_str().unwrap().into(),
-                members: vec![],
+                members: core::enumeration_members(node["@id"].as_str().unwrap()),
                 meta: core::meta(node),
             };
             library

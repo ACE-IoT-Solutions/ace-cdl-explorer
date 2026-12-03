@@ -1,5 +1,6 @@
-export interface Connector { name: string; type: 'Real' | 'Boolean' | 'Integer' | 'String'; unit?: string; cxf_unit?: string; cxf_display_unit?: string; description?: string; label?: string; brick_class?: string }
-export interface Parameter { name: string; type?: string; value: number | boolean | string; unit?: string; cxf_unit?: string; cxf_display_unit?: string; description?: string }
+export interface Connector { dimensions?: (number | string)[]; name: string; type: 'Real' | 'Boolean' | 'Integer' | 'String'; unit?: string; cxf_unit?: string; cxf_display_unit?: string; description?: string; label?: string; brick_class?: string }
+export type ParameterValue = number | boolean | string | ParameterValue[]
+export interface Parameter { name: string; type?: string; value: ParameterValue; unit?: string; cxf_unit?: string; cxf_display_unit?: string; description?: string }
 export interface Equation { lhs: string; rhs: string }
 export interface Connection { from?: string; to?: string; from_block?: string; from_output?: string; to_block?: string; to_input?: string }
 export interface BrickEntity { id: string; class: string; label: string; controller?: string; connector?: string }

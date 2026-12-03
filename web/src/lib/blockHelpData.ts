@@ -406,4 +406,484 @@ const editorialHelp: Record<string, EditorialHelp> = {
   }
 }
 editorialHelp['Buildings.Controls.OBC.CDL.Logical.Sources.Constant'] = {description:'Outputs a fixed Boolean value.', equations:['y = k']}
+// Standard elementary behavior from the pinned CDL source.
+Object.assign(editorialHelp, {
+  "Buildings.Controls.OBC.CDL.Discrete.FirstOrderHold": {
+    "description": "FirstOrderHold",
+    "equations": [
+      "y = previousSample + (sample − previousSample)·phase/samplePeriod"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Discrete.TriggeredMax": {
+    "description": "TriggeredMax",
+    "equations": [
+      "on trigger rising: max(pre(y), abs(u)); initially y = u"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Discrete.ZeroOrderHold": {
+    "description": "ZeroOrderHold",
+    "equations": [
+      "y = sample held between samplePeriod events"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.Abs": {
+    "description": "Abs",
+    "equations": [
+      "y = abs(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.Change": {
+    "description": "Change",
+    "equations": [
+      "y = u ≠ pre(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.GreaterEqual": {
+    "description": "GreaterEqual",
+    "equations": [
+      "y = u1 ≥ u2"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.GreaterEqualThreshold": {
+    "description": "GreaterEqualThreshold",
+    "equations": [
+      "y = u ≥ t"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.LessEqual": {
+    "description": "LessEqual",
+    "equations": [
+      "y = u1 ≤ u2"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.LessEqualThreshold": {
+    "description": "LessEqualThreshold",
+    "equations": [
+      "y = u ≤ t"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.MultiSum": {
+    "description": "MultiSum",
+    "equations": [
+      "y = Σ k[i]·u[i]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.OnCounter": {
+    "description": "OnCounter",
+    "equations": [
+      "on reset rising: y_start; on trigger rising: reset ? y_start : pre(y)+1"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.Sources.Pulse": {
+    "description": "Pulse",
+    "equations": [
+      "y = offset + (phase(time−shift,period) < width·period ? amplitude : 0)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable": {
+    "description": "TimeTable",
+    "equations": [
+      "y = lookup(table, time/timeScale), with configured interpolation and extrapolation"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Integers.Stage": {
+    "description": "Stage",
+    "equations": [
+      "stage(u) with threshold hysteresis h and minimum holdDuration"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Change": {
+    "description": "Change",
+    "equations": [
+      "y = u ≠ pre(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.MultiAnd": {
+    "description": "MultiAnd",
+    "equations": [
+      "y = nin > 0 and all(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.MultiOr": {
+    "description": "MultiOr",
+    "equations": [
+      "y = any(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Nand": {
+    "description": "Nand",
+    "equations": [
+      "y = not (u1 and u2)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Nor": {
+    "description": "Nor",
+    "equations": [
+      "y = not (u1 or u2)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Proof": {
+    "description": "Proof",
+    "equations": [
+      "latch a stable command/feedback mismatch after feedbackDelay; flag both outputs when feedback fails to stabilize"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Sources.Pulse": {
+    "description": "Pulse",
+    "equations": [
+      "y = phase(time − shift, period) < width·period"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable": {
+    "description": "TimeTable",
+    "equations": [
+      "y = lookup(table, time/timeScale), with configured interpolation and extrapolation"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.TimerAccumulating": {
+    "description": "TimerAccumulating",
+    "equations": [
+      "accumulated active time; rising(reset) sets y = 0; passed latches when y ≥ t"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Toggle": {
+    "description": "Toggle",
+    "equations": [
+      "clr ? false : rising(u) ? not pre(y) : pre(y)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.VariablePulse": {
+    "description": "VariablePulse",
+    "equations": [
+      "hold(phase < u·adjustedPeriod, minTruFalHol); restart phase when |u − sampled_u| > deltaU"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Logical.Xor": {
+    "description": "Xor",
+    "equations": [
+      "y = u1 xor u2"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Psychrometrics.DewPoint_TDryBulPhi": {
+    "description": "DewPoint_TDryBulPhi",
+    "equations": [
+      "TDewPoi = 273.15 + 6.54 + 14.526·a + 0.7389·a² + 0.09486·a³ + 0.4569·(p_w/1000)^0.1984; a = ln(p_w/1000)",
+      "p_w = phi·saturationPressure(TDryBul); temperatures are in Kelvin"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Psychrometrics.SpecificEnthalpy_TDryBulPhi": {
+    "description": "SpecificEnthalpy_TDryBulPhi",
+    "equations": [
+      "h = 1006·(TDryBul−273.15) + w·(2501014.5 + 1860·(TDryBul−273.15)); w = 0.6219647130774989·p_w/(pAtm−p_w)",
+      "p_w = phi·saturationPressure(TDryBul); temperatures are in Kelvin"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Psychrometrics.WetBulb_TDryBulPhi": {
+    "description": "WetBulb_TDryBulPhi",
+    "equations": [
+      "TWetBul = 273.15 + T·atan(0.151977·sqrt(rh+8.313659)) + atan(T+rh) − atan(rh−1.676331) + 0.00391838·rh^1.5·atan(0.023101·rh) − 4.686035",
+      "p_w = phi·saturationPressure(TDryBul); temperatures are in Kelvin"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Abs": {
+    "description": "Abs",
+    "equations": [
+      "y = abs(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Acos": {
+    "description": "Acos",
+    "equations": [
+      "y = acos(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Asin": {
+    "description": "Asin",
+    "equations": [
+      "y = asin(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Atan": {
+    "description": "Atan",
+    "equations": [
+      "y = atan(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Atan2": {
+    "description": "Atan2",
+    "equations": [
+      "y = atan2(u1,u2)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Average": {
+    "description": "Average",
+    "equations": [
+      "y = (u1 + u2)/2"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Cos": {
+    "description": "Cos",
+    "equations": [
+      "y = cos(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Derivative": {
+    "description": "Derivative",
+    "equations": [
+      "y = k·(u − x)/T; dx/dt = (u − x)/T"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Exp": {
+    "description": "Exp",
+    "equations": [
+      "y = exp(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.IntegratorWithReset": {
+    "description": "IntegratorWithReset",
+    "equations": [
+      "y = dy/dt = k·u; rising(trigger): y = y_reset_in"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.LimitSlewRate": {
+    "description": "LimitSlewRate",
+    "equations": [
+      "enable ? dy/dt = clip((u − y)/Td, fallingSlewRate, raisingSlewRate) : y = u"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Log": {
+    "description": "Log",
+    "equations": [
+      "y = ln(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Log10": {
+    "description": "Log10",
+    "equations": [
+      "y = log10(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.MatrixGain": {
+    "description": "MatrixGain",
+    "equations": [
+      "y = K·u"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.MatrixMax": {
+    "description": "MatrixMax",
+    "equations": [
+      "y = rowMax ? row maxima(u) : column maxima(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.MatrixMin": {
+    "description": "MatrixMin",
+    "equations": [
+      "y = rowMin ? row minima(u) : column minima(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Modulo": {
+    "description": "Modulo",
+    "equations": [
+      "y = u1 − u2·floor(u1/u2)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.MovingAverage": {
+    "description": "MovingAverage",
+    "equations": [
+      "y = integral(u, max(0,t−delta), t) / (t ≥ delta ? delta : t+0.001)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.MultiMax": {
+    "description": "MultiMax",
+    "equations": [
+      "y = max(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.MultiMin": {
+    "description": "MultiMin",
+    "equations": [
+      "y = min(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.MultiSum": {
+    "description": "MultiSum",
+    "equations": [
+      "y = Σ k[i]·u[i]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Ramp": {
+    "description": "Ramp",
+    "equations": [
+      "active ? dy/dt = clip((u − y)/Td, fallingSlewRate, raisingSlewRate) : y = u"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Round": {
+    "description": "Round",
+    "equations": [
+      "y = sign(u)·floor(abs(u)·10^n + 0.5)/10^n"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sin": {
+    "description": "Sin",
+    "equations": [
+      "y = sin(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sort": {
+    "description": "Sort",
+    "equations": [
+      "y = sort(u, ascending), with yIdx carrying original one-based indices"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sources.CalendarTime": {
+    "description": "CalendarTime",
+    "equations": [
+      "day, hour, minute, weekDay = calendar(zerTim + offset + time)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sources.CivilTime": {
+    "description": "CivilTime",
+    "equations": [
+      "y = time"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sources.Pulse": {
+    "description": "Pulse",
+    "equations": [
+      "y = offset + (phase(time−shift,period) < width·period ? amplitude : 0)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sources.Ramp": {
+    "description": "Ramp",
+    "equations": [
+      "y = offset + height·clip((time−startTime)/duration,0,1)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sources.Sin": {
+    "description": "Sin",
+    "equations": [
+      "y = offset + (time < startTime ? 0 : amplitude·sin(2π·freqHz·(time−startTime)+phase))"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sources.TimeTable": {
+    "description": "TimeTable",
+    "equations": [
+      "y = lookup(table, time/timeScale), with configured interpolation and extrapolation"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Sqrt": {
+    "description": "Sqrt",
+    "equations": [
+      "y = sqrt(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Reals.Tan": {
+    "description": "Tan",
+    "equations": [
+      "y = tan(u)"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.BooleanExtractSignal": {
+    "description": "BooleanExtractSignal",
+    "equations": [
+      "y[i] = u[extract[i]]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.BooleanExtractor": {
+    "description": "BooleanExtractor",
+    "equations": [
+      "y = u[clip(index,1,nin)]; warn when index is out of range"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator": {
+    "description": "BooleanScalarReplicator",
+    "equations": [
+      "y[i] = u"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.BooleanVectorFilter": {
+    "description": "BooleanVectorFilter",
+    "equations": [
+      "y = u at the one-based indices where msk is true"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.BooleanVectorReplicator": {
+    "description": "BooleanVectorReplicator",
+    "equations": [
+      "y[i,j] = u[j]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.IntegerExtractSignal": {
+    "description": "IntegerExtractSignal",
+    "equations": [
+      "y[i] = u[extract[i]]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.IntegerExtractor": {
+    "description": "IntegerExtractor",
+    "equations": [
+      "y = u[clip(index,1,nin)]; warn when index is out of range"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator": {
+    "description": "IntegerScalarReplicator",
+    "equations": [
+      "y[i] = u"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.IntegerVectorFilter": {
+    "description": "IntegerVectorFilter",
+    "equations": [
+      "y = u at the one-based indices where msk is true"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.IntegerVectorReplicator": {
+    "description": "IntegerVectorReplicator",
+    "equations": [
+      "y[i,j] = u[j]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.RealExtractSignal": {
+    "description": "RealExtractSignal",
+    "equations": [
+      "y[i] = u[extract[i]]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.RealExtractor": {
+    "description": "RealExtractor",
+    "equations": [
+      "y = u[clip(index,1,nin)]; warn when index is out of range"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator": {
+    "description": "RealScalarReplicator",
+    "equations": [
+      "y[i] = u"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.RealVectorFilter": {
+    "description": "RealVectorFilter",
+    "equations": [
+      "y = u at the one-based indices where msk is true"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Routing.RealVectorReplicator": {
+    "description": "RealVectorReplicator",
+    "equations": [
+      "y[i,j] = u[j]"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Utilities.Assert": {
+    "description": "Assert",
+    "equations": [
+      "warning(message) when u is false"
+    ]
+  },
+  "Buildings.Controls.OBC.CDL.Utilities.SunRiseSet": {
+    "description": "SunRiseSet",
+    "equations": [
+      "sunUp = nextSunSet < nextSunRise; cos(hourAngle) = −tan(lat)·tan(declination)"
+    ]
+  }
+})
 export function helpForType(type: string): EditorialHelp { return editorialHelp[type] ?? editorialHelp[type.split(".").at(-1) ?? type] ?? {} }

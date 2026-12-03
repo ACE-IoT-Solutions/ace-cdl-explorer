@@ -124,6 +124,9 @@ impl BlockImpl for Definition {
         matches!(self.name, "UnitDelay" | "Pre")
     }
     fn event_periods(&self, instance: &ConfiguredInstance<'_>) -> Vec<f64> {
+        if crate::standard::local(instance.class).is_some() {
+            return crate::standard::event_periods(instance);
+        }
         match self.name {
             "UnitDelay" | "Sampler" => vec![instance.number("samplePeriod", 1.0)],
             "SampleTrigger" => vec![
@@ -153,6 +156,11 @@ impl Registry {
     pub fn new(library: Library) -> Self {
         let definitions: Vec<_> = LEGACY_NAMES
             .iter()
+            .chain(
+                crate::standard::FAMILIES
+                    .iter()
+                    .filter(|name| !LEGACY_NAMES.contains(name)),
+            )
             .map(|name| Definition {
                 id: format!(
                     "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#legacy.{name}"

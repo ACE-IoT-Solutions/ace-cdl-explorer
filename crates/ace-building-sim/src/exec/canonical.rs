@@ -38,7 +38,8 @@ impl CompiledExecutor {
         })?;
         Self::from_document(&document)
     }
-    pub(crate) fn from_document(document: &cdl_model::Document) -> Result<Self, String> {
+    /// Compile a canonical document without losing array dimensions or typed bindings.
+    pub fn from_document(document: &cdl_model::Document) -> Result<Self, String> {
         let graph: Block =
             serde_json::from_value(cdl_compat::to_value(document).map_err(|e| format!("{e:?}"))?)
                 .map_err(|e| e.to_string())?;
@@ -74,6 +75,10 @@ impl CompiledExecutor {
             traces: vec![],
         })
     }
+    /// Drain warning-level assertions emitted since the last call.
+    pub fn take_warnings(&mut self) -> Vec<(String, String)> {
+        self.state.take_warnings()
+    }
     #[cfg(test)]
     pub(crate) fn set_traces(&mut self, targets: &[String]) -> Result<(), String> {
         self.traces = targets
@@ -97,6 +102,14 @@ impl CompiledExecutor {
             let value = inputs
                 .get(name)
                 .ok_or_else(|| format!("Missing input {name}"))?;
+            if !handle.dimensions().is_empty() {
+                let values = array_input(value, handle.dimensions(), handle.data_type())
+                    .map_err(|e| format!("Invalid input {name}: {e}"))?;
+                self.state
+                    .set_values(handle, &values)
+                    .map_err(|e| e.to_string())?;
+                continue;
+            }
             let value = match handle.data_type() {
                 DataType::Boolean => Scalar::Boolean(
                     value
@@ -129,7 +142,14 @@ impl CompiledExecutor {
             .map(|(name, handle)| {
                 (
                     name.clone(),
-                    json_scalar(self.state.get(handle).expect("compiled handle")),
+                    if handle.dimensions().is_empty() {
+                        json_scalar(self.state.get(handle).expect("compiled handle"))
+                    } else {
+                        array_output(
+                            &self.state.get_values(handle).expect("compiled handle"),
+                            handle.dimensions(),
+                        )
+                    },
                 )
             })
             .collect();
@@ -181,5 +201,48 @@ impl Executor {
             .unwrap()
             .execute(inputs, dt, false)
             .map(|(outputs, _)| outputs)
+    }
+}
+
+fn array_input(value: &Value, shape: &[usize], kind: &DataType) -> Result<Vec<Scalar>, String> {
+    if let Some((size, rest)) = shape.split_first() {
+        let values = value
+            .as_array()
+            .filter(|v| v.len() == *size)
+            .ok_or("array dimensions differ")?;
+        return values
+            .iter()
+            .map(|v| array_input(v, rest, kind))
+            .collect::<Result<Vec<_>, _>>()
+            .map(|v| v.into_iter().flatten().collect());
+    }
+    let scalar = match kind {
+        DataType::Boolean => Scalar::Boolean(value.as_bool().ok_or("expected Boolean")?),
+        DataType::Integer => {
+            let v = value
+                .as_f64()
+                .filter(|v| v.is_finite() && v.fract() == 0.0)
+                .ok_or("expected Integer")?;
+            Scalar::Integer(v as i64)
+        }
+        _ => Scalar::Real(
+            value
+                .as_f64()
+                .filter(|v| v.is_finite())
+                .ok_or("expected finite Real")?,
+        ),
+    };
+    Ok(vec![scalar])
+}
+fn array_output(values: &[Scalar], shape: &[usize]) -> Value {
+    if let Some((size, rest)) = shape.split_first() {
+        let width: usize = rest.iter().product();
+        Value::Array(
+            (0..*size)
+                .map(|i| array_output(&values[i * width..(i + 1) * width], rest))
+                .collect(),
+        )
+    } else {
+        json_scalar(values[0])
     }
 }

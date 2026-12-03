@@ -1,0 +1,69 @@
+{
+  "source_revision": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+  "parameter_types": {
+    "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.CalendarTime.zerTim": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.ZeroTime"
+  },
+  "enumerations": {
+    "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController": [
+      "P",
+      "PI",
+      "PD",
+      "PID"
+    ],
+    "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.Smoothness": [
+      "LinearSegments",
+      "ConstantSegments"
+    ],
+    "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.Extrapolation": [
+      "HoldLastPoint",
+      "LastTwoPoints",
+      "Periodic"
+    ],
+    "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.ZeroTime": [
+      "UnixTimeStamp",
+      "UnixTimeStampGMT",
+      "Custom",
+      "NY2010",
+      "NY2011",
+      "NY2012",
+      "NY2013",
+      "NY2014",
+      "NY2015",
+      "NY2016",
+      "NY2017",
+      "NY2018",
+      "NY2019",
+      "NY2020",
+      "NY2021",
+      "NY2022",
+      "NY2023",
+      "NY2024",
+      "NY2025",
+      "NY2026",
+      "NY2027",
+      "NY2028",
+      "NY2029",
+      "NY2030",
+      "NY2031",
+      "NY2032",
+      "NY2033",
+      "NY2034",
+      "NY2035",
+      "NY2036",
+      "NY2037",
+      "NY2038",
+      "NY2039",
+      "NY2040",
+      "NY2041",
+      "NY2042",
+      "NY2043",
+      "NY2044",
+      "NY2045",
+      "NY2046",
+      "NY2047",
+      "NY2048",
+      "NY2049",
+      "NY2050"
+    ]
+  }
+}

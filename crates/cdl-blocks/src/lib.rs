@@ -11,15 +11,18 @@ mod config;
 mod conformance;
 mod defaults;
 mod kernel;
+mod parameters;
 mod registry;
 mod rules;
 mod slots;
+mod standard;
+pub use standard::StandardMemory;
 
 pub use config::{ConfiguredInstance, ParameterAccess, ParameterRead};
 pub use defaults::implicit_assignment_unchanged;
 pub use kernel::{BlockMemory, BlockSnapshot, Kernel};
 pub use registry::{BlockImpl, Definition, Registry, LEGACY_NAMES};
-pub use slots::{Slot, SlotAlloc};
+pub use slots::{element_names, Slot, SlotAlloc};
 use std::fmt;
 
 /// Validated duration for a single evaluation, including initialization at dt=0.

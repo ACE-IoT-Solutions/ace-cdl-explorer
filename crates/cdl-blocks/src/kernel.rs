@@ -4,7 +4,7 @@ use crate::slots::Slot;
 use crate::{KernelError, Step, StepCtx};
 use std::collections::VecDeque;
 #[path = "state.rs"]
-mod state;
+pub(crate) mod state;
 pub use state::{BlockMemory, BlockSnapshot};
 #[path = "tracking.rs"]
 mod tracking;
@@ -33,6 +33,7 @@ struct PreviousBoolean {
 
 #[derive(Clone)]
 enum Op {
+    Standard(Box<crate::standard::StandardKernel>),
     Constant {
         out: Slot,
         value: f64,
@@ -304,6 +305,9 @@ impl Op {
         // Preserve the production executor's event-checkpoint set, including
         // its omission of Greater/Less. Changing that set can alter hysteresis
         // during Pre iteration and requires a separate behavioral regression.
+        if let Self::Standard(kernel) = self {
+            return kernel.stateful();
+        }
         matches!(
             self,
             Self::UnitDelay(_)
@@ -336,6 +340,15 @@ pub struct Kernel {
     initial: Option<(Slot, f64)>,
 }
 impl Kernel {
+    /// Drain warning-level assertions emitted by this kernel since the last drain.
+    pub fn take_warnings(&mut self) -> Vec<String> {
+        if let Op::Standard(kernel) = &mut self.op {
+            std::mem::take(&mut kernel.warnings)
+        } else {
+            Vec::new()
+        }
+    }
+
     /// Whether initialization permanently determines this kernel's output.
     /// Compilers may omit such kernels from the stepping loop after initialization.
     pub fn is_constant(&self) -> bool {
@@ -374,6 +387,7 @@ impl Step for Kernel {
         let op = &mut self.op;
         let s = slots;
         match op {
+            Op::Standard(kernel) => kernel.step(s, dt)?,
             Op::Constant { out, value } => s[*out] = *value,
             Op::UnitDelay(_) | Op::Pre(_) => {}
             Op::Add { a, b, out, k1, k2 } => s[*out] = *k1 * s[*a] + *k2 * s[*b],

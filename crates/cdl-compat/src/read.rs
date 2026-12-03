@@ -682,6 +682,11 @@ impl Reader {
                 .find(|interface| interface.id == class.id.0)
             {
                 instance.connectors = class.inputs.iter().chain(&class.outputs).cloned().collect();
+                for port in &mut instance.connectors {
+                    if !port.meta.annotations.get("ace:compat:fields").is_some_and(|v|matches!(v,Annotation::Array(fields) if fields.iter().any(|f|matches!(f,Annotation::String(s) if s=="dimensions")))) {
+                        if let Some(standard)=interface.definition.connector(&port.name){port.dimensions=standard.dimensions.clone();}
+                    }
+                }
                 instance.parameters = class.parameters.clone();
                 for declaration in &mut instance.parameters {
                     if let Some(standard) = interface

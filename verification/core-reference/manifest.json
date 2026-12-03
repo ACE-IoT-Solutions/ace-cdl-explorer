@@ -1,0 +1,30 @@
+{
+  "revision": "d3d8e6f76514dfbc7d65574c6b5a777b686fe1b7",
+  "files": [
+    {
+      "file": "Psychrometrics_Validation_DewPoint_TDryBulPhi.txt",
+      "source": "Buildings/Resources/ReferenceResults/Dymola/Buildings_Controls_OBC_CDL_Psychrometrics_Validation_DewPoint_TDryBulPhi.txt",
+      "sha256": "3c04041d5fa3f1d94d1c7e76093930abe2415ab58c5711c928225f735167e8a1"
+    },
+    {
+      "file": "Psychrometrics_Validation_SpecificEnthalpy_TDryBulPhi.txt",
+      "source": "Buildings/Resources/ReferenceResults/Dymola/Buildings_Controls_OBC_CDL_Psychrometrics_Validation_SpecificEnthalpy_TDryBulPhi.txt",
+      "sha256": "5260b4f4979a01db57e88358078c4cce5ca2a62591dbeeeabed93ab851c89349"
+    },
+    {
+      "file": "Psychrometrics_Validation_WetBulb_TDryBulPhi.txt",
+      "source": "Buildings/Resources/ReferenceResults/Dymola/Buildings_Controls_OBC_CDL_Psychrometrics_Validation_WetBulb_TDryBulPhi.txt",
+      "sha256": "e857a88c5d3a38cd50a010580ffa2ded8a369c75f5639bf440d8fac84937b949"
+    },
+    {
+      "file": "Utilities_Validation_SunRiseSet.txt",
+      "source": "Buildings/Resources/ReferenceResults/Dymola/Buildings_Controls_OBC_CDL_Utilities_Validation_SunRiseSet.txt",
+      "sha256": "e89d3729de38fef0d58d6a01c6445ee22ec146e560e97db861b053c4274bc422"
+    },
+    {
+      "file": "Logical_Validation_Proof.txt",
+      "source": "Buildings/Resources/ReferenceResults/Dymola/Buildings_Controls_OBC_CDL_Logical_Validation_Proof.txt",
+      "sha256": "e7829866a14257b32937d30d9a7ebcd2de19244ebd74bf07e0a8fd1d82b89d98"
+    }
+  ]
+}

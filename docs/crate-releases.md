@@ -1,7 +1,7 @@
 # CDL crate releases
 
-The core stays in this repository through 0.1.x so the Explorer and its libraries
-can evolve together. Reconsider splitting repositories at 0.2. The app consumes
+The core stays in this repository through 0.2.x so the Explorer and its libraries
+can evolve together. The app consumes
 workspace paths; all published dependencies carry matching registry versions.
 
 The first release is 0.1.0. The package names are `cdl-model`, `cdl-cxf`,
@@ -154,14 +154,28 @@ The browser fixture import assertion now allows 30 seconds; the G36 import took
 13 seconds locally and exceeded the prior five-second CI assertion limit.
 Source and tag publication use the release branch; GitHub Pages remains undeployed.
 
-## Release 0.1.3
+## Release 0.2.0
 
-Adds execution support for the standard `Reals.PID` class using the existing
-`PIDWithReset` kernel with reset triggering disabled. P, PI, PD and PID modes
-share parameter validation, error scaling, anti-windup and derivative behavior.
-The Explorer palette now offers the standard class, and CXF round trips preserve
-its standard identity without introducing an ACE extension. Existing legacy
-`LimPID` graphs retain their previous behavior.
+Implements all 132 bundled CXF-Core elementary classes, including trigger-free
+`Reals.PID`, vector reductions, matrix operations, typed routing, sampled and
+stateful blocks, psychrometrics, time sources and warning assertions. The original
+legacy behaviors remain available. All eight packages use 0.2.0; the pending
+0.1.3 candidate was superseded before any crates were published.
 
-All eight packages use 0.1.3. Regression coverage includes both control directions,
-saturation and recovery, CXF round trips, output tracking and checkpoint restore.
+The native executor supports arrays through `PortHandle::dimensions`,
+`State::set_values` and `State::get_values`, using row-major order and one-based
+indexed paths such as `u[1]` and `u[1,2]`. CSV replay accepts indexed columns.
+The WASM quick executor preserves canonical dimensions and accepts nested JSON
+arrays. The editor catalog includes validated presets for every standard class.
+CXF preserves indexed connectors and standard identities when array extents are
+instantiated, rather than creating ACE interface variants for those extents.
+
+`BlockMemory::Standard` adds serialized dynamic state for the new kernels. This
+new variant can affect downstream exhaustive Rust matches, so the release uses
+a pre-1.0 minor version bump. Existing scalar methods and legacy kernel behaviors
+remain available. Snapshots still require matching program fingerprints and
+kernel configuration identities; migrate controllers by recompiling their source.
+
+Verification includes an executable 132-class conformance gate, deterministic
+numerical and event tests, array wiring and validation, checkpoint continuation,
+and pinned Dymola proof-latch, psychrometric and polar/nonpolar sunrise/sunset results.

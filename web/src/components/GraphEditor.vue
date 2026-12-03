@@ -22,8 +22,8 @@
           <article v-for="child in graph.blocks ?? []" :key="child.name" class="graph-node" :class="{ selected: selected===child.name, 'has-tooltip':activeTooltip===child.name }" :style="position(child.name)" @click="selected=child.name;activeTooltip=null" @mouseenter="activeTooltip=child.name" @mouseleave="!isMobile && (activeTooltip=null)" @focusin="activeTooltip=child.name" @focusout="hideTooltipOnBlur($event,child.name)">
             <div class="node-head" @pointerdown="startDrag($event,child.name)"><BlockSymbol :type="child.block_type" :composite="child.category==='composite' || !!child.blocks?.length"/><span>{{ child.name }}</span><span class="node-kind">{{ shortType(child.block_type) }}</span><button class="node-info" type="button" :aria-label="`About ${child.name}`" :aria-describedby="activeTooltip===child.name ? tooltipId(child.name) : undefined" @pointerdown.stop @click.stop="activeTooltip=child.name">i</button></div>
             <div class="node-ports">
-              <div class="input-ports"><button v-for="port in child.inputs ?? []" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="chooseInput(child.name,port.name)"><i class="port-dot input-dot"/>{{ port.name }}</button></div>
-              <div class="output-ports"><button v-for="port in child.outputs ?? []" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="pending={node:child.name,port:port.name}">{{ port.name }}<i class="port-dot output-dot"/></button></div>
+              <div class="input-ports"><button v-for="port in expandedConnectors(child,child.inputs)" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="chooseInput(child.name,port.name)"><i class="port-dot input-dot"/>{{ port.name }}</button></div>
+              <div class="output-ports"><button v-for="port in expandedConnectors(child,child.outputs)" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="pending={node:child.name,port:port.name}">{{ port.name }}<i class="port-dot output-dot"/></button></div>
             </div>
             <div v-if="equationsByName.get(child.name)?.length" class="node-equation" :title="equationsByName.get(child.name)?.join(' · ')"><span>ƒ</span><code>{{ equationsByName.get(child.name)?.[0] }}</code></div>
             <button v-if="child.category==='composite' || child.blocks?.length" class="node-open" @click.stop="path=[...path,child.name];selected=null">Open composite ↗</button>
@@ -33,8 +33,8 @@
               <p>{{ blockDescription(child) }}</p>
               <div v-if="equationsByName.get(child.name)?.length" class="tooltip-equations"><b>{{ equationsByName.get(child.name)?.length===1 ? 'EQUATION' : 'EQUATIONS' }}</b><code v-for="equation in equationsByName.get(child.name)" :key="equation">{{ equation }}</code></div>
               <div v-if="child.notes?.trim()" class="tooltip-notes"><b>EXAMPLE NOTE</b><span>{{ child.notes }}</span></div>
-              <div class="tooltip-group"><b>INPUTS · {{ child.inputs?.length ?? 0 }}</b><div v-if="!child.inputs?.length" class="tooltip-empty">No input ports</div><div v-for="port in child.inputs ?? []" :key="`in-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(child,'input',port) }}</em></div></div>
-              <div class="tooltip-group"><b>OUTPUTS · {{ child.outputs?.length ?? 0 }}</b><div v-if="!child.outputs?.length" class="tooltip-empty">No output ports</div><div v-for="port in child.outputs ?? []" :key="`out-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(child,'output',port) }}</em></div></div>
+              <div class="tooltip-group"><b>INPUTS · {{ child.inputs?.length ?? 0 }}</b><div v-if="!child.inputs?.length" class="tooltip-empty">No input ports</div><div v-for="port in expandedConnectors(child,child.inputs)" :key="`in-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(child,'input',port) }}</em></div></div>
+              <div class="tooltip-group"><b>OUTPUTS · {{ child.outputs?.length ?? 0 }}</b><div v-if="!child.outputs?.length" class="tooltip-empty">No output ports</div><div v-for="port in expandedConnectors(child,child.outputs)" :key="`out-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(child,'output',port) }}</em></div></div>
             </div></Teleport>
           </article>
           <div v-if="!graph.blocks?.length" class="empty-canvas">Add a block from the library to begin.</div>
@@ -55,7 +55,8 @@
         <label class="field"><span>Notes / comments</span><textarea :key="`${prefix}${selectedBlock.name}`" :value="selectedBlock.notes ?? ''" rows="5" placeholder="Explain this block’s role in the control sequence…" @change="setNotes(($event.target as HTMLTextAreaElement).value)"/></label>
         <div class="section-label">Parameters</div>
         <p v-if="!selectedBlock.parameters?.length" class="muted small">No parameters</p>
-        <label v-for="p in selectedBlock.parameters ?? []" :key="p.name" class="field"><span>{{ p.name }} <small>{{ p.unit }}</small></span><select v-if="typeof p.value === 'boolean'" :value="String(p.value)" @change="setParameter(p.name,($event.target as HTMLSelectElement).value==='true')"><option value="true">True</option><option value="false">False</option></select><select v-else-if="p.name === 'controllerType'" :value="String(p.value).split('.').at(-1)" @change="setParameter(p.name,($event.target as HTMLSelectElement).value)"><option v-for="kind in ['P','PI','PD','PID']" :key="kind" :value="kind">{{ kind }}</option></select><input v-else-if="typeof p.value === 'string'" type="text" :value="p.value" @change="setParameter(p.name,($event.target as HTMLInputElement).value)"/><input v-else type="number" step="any" :value="p.value" @change="setParameter(p.name,Number(($event.target as HTMLInputElement).value))"/></label>
+        <label v-for="p in selectedBlock.parameters ?? []" :key="p.name" class="field"><span>{{ p.name }} <small>{{ p.unit }}</small></span><textarea v-if="Array.isArray(p.value)" :value="JSON.stringify(p.value)" rows="3" @change="setArrayParameter(p.name,($event.target as HTMLTextAreaElement).value)"/><select v-else-if="typeof p.value === 'boolean'" :value="String(p.value)" @change="setParameter(p.name,($event.target as HTMLSelectElement).value==='true')"><option value="true">True</option><option value="false">False</option></select><select v-else-if="p.name === 'controllerType'" :value="String(p.value).split('.').at(-1)" @change="setParameter(p.name,($event.target as HTMLSelectElement).value)"><option v-for="kind in ['P','PI','PD','PID']" :key="kind" :value="kind">{{ kind }}</option></select><input v-else-if="typeof p.value === 'string'" type="text" :value="p.value" @change="setParameter(p.name,($event.target as HTMLInputElement).value)"/><input v-else type="number" step="any" :value="p.value" @change="setParameter(p.name,Number(($event.target as HTMLInputElement).value))"/></label>
+        <p v-if="parameterError" role="alert" class="muted small">{{ parameterError }}</p>
         <template v-if="selectedBlock.category==='composite'"><div class="section-label">Composite boundary</div><p class="muted small">{{ selectedBlock.inputs?.length ?? 0 }} inputs · {{ selectedBlock.outputs?.length ?? 0 }} outputs</p><label class="field"><span>New port name</span><input v-model="newPortName" placeholder="e.g. room_temp"/></label><label class="field"><span>Direction</span><select v-model="newPortDirection"><option value="input">Input</option><option value="output">Output</option></select></label><label class="field"><span>Signal type</span><select v-model="newPortType"><option>Real</option><option>Boolean</option><option>Integer</option><option>String</option></select></label><button class="outline-button" @click="addPort">Add port</button></template>
         <button class="danger-button" @click="removeBlock">Remove block</button>
       </template>
@@ -65,8 +66,8 @@
         <div class="section-label">Graph connections</div>
         <div class="edge-list"><div v-for="(edge,index) in graph.connections ?? []" :key="index" class="edge-item"><span>{{ edgeEndpoints(edge).join(' → ') }}</span><button :aria-label="`Remove connection ${index+1}`" @click="removeEdge(index)">×</button></div></div>
         <div class="section-label">Connect boundary ports</div>
-        <label class="field"><span>From</span><select v-model="boundarySource"><option value="">Select output</option><option v-for="port in graph.inputs ?? []" :key="port.name" :value="port.name">Input: {{ port.label ?? port.name }}</option><template v-for="child in graph.blocks ?? []" :key="child.name"><option v-for="port in child.outputs ?? []" :key="port.name" :value="`${child.name}.${port.name}`">{{ child.name }} · {{ port.label ?? port.name }}</option></template></select></label>
-        <label class="field"><span>To</span><select v-model="boundaryTarget"><option value="">Select input</option><option v-for="port in graph.outputs ?? []" :key="port.name" :value="port.name">Output: {{ port.label ?? port.name }}</option><template v-for="child in graph.blocks ?? []" :key="child.name"><option v-for="port in child.inputs ?? []" :key="port.name" :value="`${child.name}.${port.name}`">{{ child.name }} · {{ port.label ?? port.name }}</option></template></select></label>
+        <label class="field"><span>From</span><select v-model="boundarySource"><option value="">Select output</option><option v-for="port in expandedConnectors(graph,graph.inputs)" :key="port.name" :value="port.name">Input: {{ port.label ?? port.name }}</option><template v-for="child in graph.blocks ?? []" :key="child.name"><option v-for="port in expandedConnectors(child,child.outputs)" :key="port.name" :value="`${child.name}.${port.name}`">{{ child.name }} · {{ port.label ?? port.name }}</option></template></select></label>
+        <label class="field"><span>To</span><select v-model="boundaryTarget"><option value="">Select input</option><option v-for="port in expandedConnectors(graph,graph.outputs)" :key="port.name" :value="port.name">Output: {{ port.label ?? port.name }}</option><template v-for="child in graph.blocks ?? []" :key="child.name"><option v-for="port in expandedConnectors(child,child.inputs)" :key="port.name" :value="`${child.name}.${port.name}`">{{ child.name }} · {{ port.label ?? port.name }}</option></template></select></label>
         <button class="solid-button" :disabled="!boundarySource || !boundaryTarget" @click="connectBoundary">Add connection</button>
       </template>
     </aside>
@@ -75,6 +76,8 @@
 
 <script setup lang="ts">
 import BlockSymbol from './BlockSymbol.vue'
+import { expandedConnectors, parseArrayValue } from '../lib/arrayPorts'
+import type { ParameterValue } from '../lib/types'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { edgeEndpoints, layoutFor, palette, type Block, type Connector, type Project } from '../lib/types'
 import { blockDescription, blockEquations, portDescription } from '../lib/blockHelp'
@@ -82,6 +85,7 @@ import { routeWirePoints, roundedWire, wireBridges, type GraphBox, type GraphPoi
 import { resolveSignalUnits, signalColor } from '../lib/signalUnits'
 import BrickPoint from './BrickPoint.vue'
 
+const parameterError = ref('')
 const props = defineProps<{ project: Project }>()
 const emit = defineEmits<{ change: [project: Project] }>()
 const path = ref<string[]>([])
@@ -109,7 +113,7 @@ const columnScale = computed(()=>1)
 const columnOffset = computed(()=>brickBoundary.value?240:0)
 function displayX(name:string){const x=props.project.layout[`${prefix.value}${name}`]?.x??60;return x*columnScale.value+columnOffset.value}
 const canvasWidth = computed(() => Math.max(900,...(graph.value.blocks ?? []).map(b => displayX(b.name)+390),...boundaryCards.value.map(card=>card.x+240)))
-const canvasHeight = computed(() => Math.max(660,...(graph.value.blocks ?? []).map(b => (props.project.layout[`${prefix.value}${b.name}`]?.y ?? 0)+350),...boundaryCards.value.map(card=>card.y+80)))
+const canvasHeight = computed(() => Math.max(660,...(graph.value.blocks ?? []).map(b => (props.project.layout[`${prefix.value}${b.name}`]?.y ?? 0)+Math.max(350,120+Math.max(expandedConnectors(b,b.inputs).length,expandedConnectors(b,b.outputs).length)*28)),...boundaryCards.value.map(card=>card.y+80)))
 function position(name: string) {const p=props.project.layout[`${prefix.value}${name}`] ?? {x:60,y:80};return {left:`${displayX(name)}px`,top:`${p.y}px`}}
 function shortType(type: string) {return type.split('.').at(-1) ?? type}
 function tooltipId(name:string){return `help-${[...path.value,name].join('-').replace(/[^A-Za-z0-9_-]/g,'-')}`}
@@ -143,7 +147,8 @@ async function addBlock(item: typeof palette[number]) {
 function addPort(){const name=newPortName.value.trim();if(!name||!selected.value||!/^[A-Za-z][A-Za-z0-9_]*$/.test(name))return;edit(g=>{const b=g.blocks?.find(b=>b.name===selected.value);if(!b||[...(b.inputs??[]),...(b.outputs??[])].some(p=>p.name===name))return;const key=newPortDirection.value==='input'?'inputs':'outputs';(b[key]??=[]).push({name,type:newPortType.value,...(b.category==='composite'?{brick_class:'Point'}:{})})});newPortName.value=''}
 function removeBlock(){if(!selected.value)return;const name=selected.value;edit(g=>{g.blocks=(g.blocks??[]).filter(b=>b.name!==name);g.connections=(g.connections??[]).filter(e=>{const [a,b]=edgeEndpoints(e);return a.split('.')[0]!==name&&b.split('.')[0]!==name})});selected.value=null}
 function renameBlock(name:string){if(!selected.value||!name.trim()||graph.value.blocks?.some(b=>b.name===name&&b.name!==selected.value))return;const old=selected.value;edit((g,p)=>{const b=g.blocks!.find(b=>b.name===old)!;b.name=name;for(const e of g.connections??[]){const [a,z]=edgeEndpoints(e);if(a.startsWith(`${old}.`)){e.from=`${name}.${a.split('.').slice(1).join('.')}`;delete e.from_block;delete e.from_output}if(z.startsWith(`${old}.`)){e.to=`${name}.${z.split('.').slice(1).join('.')}`;delete e.to_block;delete e.to_input}}p.layout[`${prefix.value}${name}`]=p.layout[`${prefix.value}${old}`];delete p.layout[`${prefix.value}${old}`]});selected.value=name}
-function setParameter(name:string,value:number|boolean|string){edit(g=>{const p=g.blocks?.find(b=>b.name===selected.value)?.parameters?.find(p=>p.name===name);if(p)p.value=value})}
+function setParameter(name:string,value:ParameterValue){edit(g=>{const p=g.blocks?.find(b=>b.name===selected.value)?.parameters?.find(p=>p.name===name);if(p)p.value=value})}
+function setArrayParameter(name:string,text:string){try{const value=parseArrayValue(text);setParameter(name,value);parameterError.value=''}catch(error){parameterError.value=`${name}: ${error instanceof Error?error.message:String(error)}`}}
 function setNotes(value:string){edit(g=>{const b=g.blocks?.find(b=>b.name===selected.value);if(b)b.notes=value})}
 function setGraphNotes(value:string){edit(g=>{g.notes=value})}
 function chooseInput(node:string,port:string){if(!pending.value)return;const source=pending.value;if(source.node===node)return;edit(g=>{(g.connections??=[]).push({from:`${source.node}.${source.port}`,to:`${node}.${port}`})});pending.value=null;selected.value=null}
@@ -153,7 +158,7 @@ interface BrickView {key:string;direction:'input'|'output';port:Connector;x:numb
 interface VisibleEdge {path:string;points:GraphPoint[];source:string;unit:string;x:number;y:number;terminal?:{x:number;y:number;direction:string;title:string}}
 function portIndex(name:string,port:string,direction:'input'|'output'){
   const block=graph.value.blocks?.find(item=>item.name===name)
-  const row=(direction==='input'?block?.inputs:block?.outputs)?.findIndex(item=>item.name===port)??0
+  const row=block?expandedConnectors(block,direction==='input'?block.inputs:block.outputs).findIndex(item=>item.name===port):0
   return Math.max(0,row)
 }
 function portY(name:string,port:string,direction:'input'|'output'){
@@ -169,14 +174,14 @@ const boundaryCards=computed<BrickView[]>(()=>{
     const [from,fromPort]=source.split('.'),[to,toPort]=target.split('.')
     if(!nodes.has(from)&&nodes.has(to)){
       const key=`input:${source}`,desired=portY(to,toPort,'input')
-      const port=graph.value.inputs?.find(item=>item.name===source)??{name:source,type:'Real' as const}
+      const port=expandedConnectors(graph.value,graph.value.inputs).find(item=>item.name===source)??{name:source,type:'Real' as const}
       const x=path.value.length?40:Math.max(20,displayX(to)-250)
       const old=grouped.get(key)
       grouped.set(key,{direction:'input',port,desired:old?(old.desired+desired)/2:desired,x:old?Math.min(old.x,x):x})
     }
     if(nodes.has(from)&&!nodes.has(to)){
       const key=`output:${target}`,desired=portY(from,fromPort,'output')
-      const port=graph.value.outputs?.find(item=>item.name===target)??{name:target,type:'Real' as const}
+      const port=expandedConnectors(graph.value,graph.value.outputs).find(item=>item.name===target)??{name:target,type:'Real' as const}
       const x=displayX(from)+330
       const old=grouped.get(key)
       grouped.set(key,{direction:'output',port,desired:old?(old.desired+desired)/2:desired,x:old?Math.max(old.x,x):x})
@@ -196,7 +201,7 @@ const visibleEdges=computed<VisibleEdge[]>(()=>{
   const cards=new Map(boundaryCards.value.map(card=>[card.key,card]))
   const boxes=new Map<string,GraphBox>((graph.value.blocks??[]).map(block=>{
     const top=props.project.layout[`${prefix.value}${block.name}`]?.y??80
-    const rows=Math.max(block.inputs?.length??0,block.outputs?.length??0)
+    const rows=Math.max(expandedConnectors(block,block.inputs).length,expandedConnectors(block,block.outputs).length)
     return [block.name,{x:displayX(block.name),y:top,width:280,height:Math.max(140,68+rows*28+(block.category==='composite'?30:0)+(blockEquations(block).length?38:0))}]
   }))
   const obstacles=(exclude:string[],cardKey?:string):GraphBox[]=>[

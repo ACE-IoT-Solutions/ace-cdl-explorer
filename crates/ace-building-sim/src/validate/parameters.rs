@@ -2,7 +2,7 @@
 //! semantics belong to cdl-blocks; this module only translates value containers.
 use crate::model::Block;
 use cdl_blocks::{BlockImpl, ConfiguredInstance, Registry};
-use cdl_model::{Annotation, Assignment, BlockClass, BlockKind, Instance, Library, Meta, Value};
+use cdl_model::{Annotation, Assignment, BlockClass, BlockKind, Instance, Meta, Value};
 use std::sync::OnceLock;
 
 fn value(source: &serde_json::Value) -> Value {
@@ -21,12 +21,19 @@ fn value(source: &serde_json::Value) -> Value {
 
 pub(super) fn check(block: &Block, path: &str, errors: &mut Vec<String>) {
     static REGISTRY: OnceLock<Registry> = OnceLock::new();
-    let registry = REGISTRY.get_or_init(|| Registry::new(Library::default()));
+    let registry = REGISTRY.get_or_init(|| Registry::new(cdl_compat::pinned_core_library()));
     let family = block.block_type.rsplit('.').next().unwrap();
     let Some(definition) = registry.legacy(family) else {
         return;
     };
-    let mut class = BlockClass::new(definition.class().clone(), BlockKind::Extension);
+    let canonical: cdl_model::ClassId =
+        format!("http://data.ashrae.org/S231#{}", block.block_type).into();
+    let mut class = registry
+        .library()
+        .classes
+        .get(&canonical)
+        .cloned()
+        .unwrap_or_else(|| BlockClass::new(definition.class().clone(), BlockKind::Extension));
     class.meta.annotations.insert(
         "ace:blockType".into(),
         Annotation::String(block.block_type.clone()),

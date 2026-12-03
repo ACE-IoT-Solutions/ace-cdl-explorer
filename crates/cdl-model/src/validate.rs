@@ -7,29 +7,48 @@ fn diagnostic(out: &mut Vec<Diagnostic>, path: &str, code: Code, message: impl I
     out.push(Diagnostic::new(path, code, message));
 }
 
-fn resolve<'a>(
-    class: &'a BlockClass,
-    library: &'a Library,
-    end: &Endpoint,
-) -> Option<(&'a Connector, bool)> {
-    if let Some(owner) = &end.instance {
+fn resolve(class: &BlockClass, library: &Library, end: &Endpoint) -> Option<(Connector, bool)> {
+    let (base, indices) = if let Some((base, rest)) = end.connector.split_once('[') {
+        let rest = rest.strip_suffix(']')?;
+        let indices = rest
+            .split(',')
+            .map(|v| v.trim().parse::<usize>().ok().filter(|v| *v > 0))
+            .collect::<Option<Vec<_>>>()?;
+        (base, indices)
+    } else {
+        (end.connector.as_str(), Vec::new())
+    };
+    let (port, source) = if let Some(owner) = &end.instance {
         let child = class
             .body
             .as_ref()?
             .instances
             .iter()
-            .find(|child| &child.name == owner)?;
+            .find(|c| &c.name == owner)?;
         let declaration = library.classes.get(&child.class)?;
         let port = child
             .connectors
             .iter()
-            .find(|port| port.name == end.connector)
-            .or_else(|| declaration.connector(&end.connector))?;
-        Some((port, port.direction == Direction::Output))
+            .find(|p| p.name == base)
+            .or_else(|| declaration.connector(base))?;
+        (port, port.direction == Direction::Output)
     } else {
-        let port = class.connector(&end.connector)?;
-        Some((port, port.direction == Direction::Input))
+        let port = class.connector(base)?;
+        (port, port.direction == Direction::Input)
+    };
+    let mut port = port.clone();
+    if !indices.is_empty() {
+        if indices.len() != port.dimensions.len()
+            || indices
+                .iter()
+                .zip(&port.dimensions)
+                .any(|(i, d)| matches!(d,Dimension::Size(n) if *i as u64 > *n))
+        {
+            return None;
+        }
+        port.dimensions.clear();
     }
+    Some((port, source))
 }
 
 fn oriented<'a>(
@@ -206,14 +225,6 @@ fn check_class(class: &BlockClass, path: &str, library: &Library, out: &mut Vec<
                     format!("wrong declared direction for {}", port.name),
                 );
             }
-            if port.dimensions.contains(&Dimension::Size(0)) {
-                diagnostic(
-                    out,
-                    path,
-                    Code::InvalidValue,
-                    format!("zero array dimension for {}", port.name),
-                );
-            }
             check_type(&port.data_type, path, library, out);
         }
     }
@@ -264,7 +275,7 @@ fn check_class(class: &BlockClass, path: &str, library: &Library, out: &mut Vec<
     for wire in &body.connections {
         let a = resolve(class, library, &wire.a);
         let b = resolve(class, library, &wire.b);
-        for (end, port) in [(&wire.a, a), (&wire.b, b)] {
+        for (end, port) in [(&wire.a, &a), (&wire.b, &b)] {
             if port.is_none() {
                 diagnostic(
                     out,
@@ -286,7 +297,13 @@ fn check_class(class: &BlockClass, path: &str, library: &Library, out: &mut Vec<
             );
             continue;
         }
-        if a.data_type != b.data_type || a.dimensions != b.dimensions {
+        if a.data_type != b.data_type
+            || a.dimensions.len() != b.dimensions.len()
+            || a.dimensions
+                .iter()
+                .zip(&b.dimensions)
+                .any(|(a, b)| matches!((a,b),(Dimension::Size(a),Dimension::Size(b)) if a!=b))
+        {
             diagnostic(
                 out,
                 path,
@@ -322,7 +339,13 @@ fn check_class(class: &BlockClass, path: &str, library: &Library, out: &mut Vec<
                 }));
             for port in ports {
                 let target = Endpoint::child(&child.name, &port.name);
-                if port.required && !driven.contains(&target) {
+                if port.required
+                    && !driven.contains(&target)
+                    && !driven.iter().any(|end| {
+                        end.instance == target.instance
+                            && end.connector.starts_with(&format!("{}[", port.name))
+                    })
+                {
                     diagnostic(
                         out,
                         path,
@@ -334,7 +357,12 @@ fn check_class(class: &BlockClass, path: &str, library: &Library, out: &mut Vec<
         }
     }
     for port in &class.outputs {
-        if port.required && !driven.contains(&Endpoint::boundary(&port.name)) {
+        if port.required
+            && !driven.contains(&Endpoint::boundary(&port.name))
+            && !driven.iter().any(|end| {
+                end.instance.is_none() && end.connector.starts_with(&format!("{}[", port.name))
+            })
+        {
             diagnostic(
                 out,
                 path,

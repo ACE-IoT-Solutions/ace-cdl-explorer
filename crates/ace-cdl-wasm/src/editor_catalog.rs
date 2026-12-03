@@ -93,14 +93,7 @@ fn preset(
             let Some(raw) = overrides.get(&p.name) else {
                 continue;
             };
-            let value = match &p.data_type {
-                DataType::Boolean => raw.as_bool().map(Value::Boolean),
-                DataType::Integer => raw.as_i64().map(Value::Integer),
-                DataType::Enumeration(_) => raw.as_str().map(|v| Value::Enum(v.into())),
-                DataType::String => raw.as_str().map(|v| Value::String(v.into())),
-                DataType::Real => raw.as_f64().map(Value::Real),
-            }
-            .ok_or_else(|| {
+            let value = preset_value(raw, &p.data_type).ok_or_else(|| {
                 Diagnostic::new(
                     format!("{}.{}", class.id.0, p.name),
                     DiagnosticCode::TypeMismatch,
@@ -144,15 +137,8 @@ fn preset(
             };
             candidate.assignments.push(assignment(&p.name, value));
         }
-        let mut io = SlotAlloc::default();
-        for (slot, p) in class.inputs.iter().chain(&class.outputs).enumerate() {
-            if p.direction == cdl_model::Direction::Input {
-                io.bind_input(&p.name, slot);
-            } else {
-                io.bind_output(&p.name, slot);
-            }
-        }
         let config = ConfiguredInstance::new(&candidate, class, &class.id.0);
+        let (io, _) = SlotAlloc::for_instance(&config)?;
         match registry.build(&config, &io) {
             Ok(_) => {
                 let values = config.effective_parameters();
@@ -210,7 +196,7 @@ mod tests {
                 if value.is_number() {
                     assert_eq!(actual.as_f64(), value.as_f64(), "{id}.{name}");
                 } else {
-                    assert_eq!(actual, value, "{id}.{name}");
+                    assert_json_value(actual, value, &format!("{id}.{name}"));
                 }
             }
         }
@@ -230,15 +216,52 @@ mod tests {
                 let value = match handle.data_type() {
                     DataType::Boolean => Scalar::Boolean(true),
                     DataType::Integer => Scalar::Integer(index as i64 + 1),
-                    _ => Scalar::Real(index as f64 + 1.0),
+                    _ => Scalar::Real(match name {
+                        "TDryBul" => 293.15,
+                        "phi" => 0.5,
+                        _ => index as f64 + 1.0,
+                    }),
                 };
-                state.set(&handle, value).unwrap();
+                state
+                    .set_values(&handle, &vec![value; handle.dimensions().iter().product()])
+                    .unwrap();
             }
             state
                 .step(15.0)
                 .unwrap_or_else(|e| panic!("{}: {e}", template["id"]));
             count += 1;
         }
-        assert_eq!(count, 60);
+        assert_eq!(count, 139);
+    }
+}
+
+fn preset_value(value: &Json, kind: &DataType) -> Option<Value> {
+    if let Some(values) = value.as_array() {
+        return values
+            .iter()
+            .map(|v| preset_value(v, kind))
+            .collect::<Option<Vec<_>>>()
+            .map(Value::Array);
+    }
+    match kind {
+        DataType::Boolean => value.as_bool().map(Value::Boolean),
+        DataType::Integer => value.as_i64().map(Value::Integer),
+        DataType::Real => value.as_f64().map(Value::Real),
+        DataType::Enumeration(_) => value.as_str().map(|s| Value::Enum(s.into())),
+        DataType::String => value.as_str().map(|s| Value::String(s.into())),
+    }
+}
+
+#[cfg(test)]
+fn assert_json_value(actual: &Json, expected: &Json, path: &str) {
+    if let (Some(actual), Some(expected)) = (actual.as_f64(), expected.as_f64()) {
+        assert_eq!(actual, expected, "{path}");
+    } else if let (Some(actual), Some(expected)) = (actual.as_array(), expected.as_array()) {
+        assert_eq!(actual.len(), expected.len(), "{path}");
+        for (a, b) in actual.iter().zip(expected) {
+            assert_json_value(a, b, path);
+        }
+    } else {
+        assert_eq!(actual, expected, "{path}");
     }
 }

@@ -125,6 +125,8 @@ fn run(args: Args) -> Result<bool> {
             }
             let doc = document(&graph)?;
             let class = &doc.library.classes[&doc.root.class];
+            let program =
+                cdl_exec::Program::compile(&doc, &cdl_blocks::Registry::new(doc.library.clone()))?;
             let names = if trace.is_empty() {
                 class
                     .outputs
@@ -134,12 +136,22 @@ fn run(args: Args) -> Result<bool> {
             } else {
                 trace
             };
+            let names = names
+                .into_iter()
+                .map(|name| {
+                    program
+                        .output(&name)
+                        .or_else(|_| program.trace(&name))
+                        .map(|handle| cdl_blocks::element_names(&name, handle.dimensions()))
+                })
+                .collect::<std::result::Result<Vec<_>, _>>()?
+                .into_iter()
+                .flatten()
+                .collect::<Vec<_>>();
             if names.is_empty() {
                 return Err("graph has no outputs; select a --trace path".into());
             }
             let trend = cdl_verify::read_csv(inputs)?;
-            let program =
-                cdl_exec::Program::compile(&doc, &cdl_blocks::Registry::new(doc.library.clone()))?;
             let output_handles = names
                 .iter()
                 .map(|name| program.output(name).or_else(|_| program.trace(name)))
@@ -147,8 +159,11 @@ fn run(args: Args) -> Result<bool> {
             let input_handles = class
                 .inputs
                 .iter()
-                .map(|p| Ok((p.name.clone(), program.input(&p.name)?)))
-                .collect::<Result<Vec<_>>>()?;
+                .map(|p| program.input_elements(&p.name))
+                .collect::<std::result::Result<Vec<_>, _>>()?
+                .into_iter()
+                .flatten()
+                .collect::<Vec<_>>();
             let mut state = program.instantiate();
             let mut writer = csv::Writer::from_writer(io::stdout().lock());
             writer
@@ -172,6 +187,9 @@ fn run(args: Args) -> Result<bool> {
                     state.set(handle, scalar)?;
                 }
                 state.step(duration)?;
+                for (path, message) in state.take_warnings() {
+                    eprintln!("{path}: warning: {message}");
+                }
                 for handle in &output_handles {
                     let value = match state.get(handle)? {
                         cdl_exec::Scalar::Real(v) => v,

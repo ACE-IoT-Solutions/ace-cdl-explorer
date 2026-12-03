@@ -68,7 +68,7 @@ test('generated glossary and palette expose availability and retain weighted Add
   await page.getByRole('button',{name:'Glossary',exact:true}).click()
   await page.getByLabel('Find a block').fill('MatrixMax')
   await expect(page.locator('.block-glossary-card')).toHaveCount(1)
-  await expect(page.getByText('Import only',{exact:true})).toBeVisible()
+  await expect(page.getByText('Import only',{exact:true})).toHaveCount(0)
   await page.getByRole('button',{name:'Visual editor',exact:true}).click()
   await page.locator('.palette-item').filter({hasText:'Weighted add'}).click()
   await expect(page.getByLabel('k1',{exact:true})).toHaveValue('1')

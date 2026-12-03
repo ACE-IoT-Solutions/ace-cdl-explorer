@@ -240,6 +240,34 @@ impl Writer<'_> {
                 };
                 let a = endpoint(&wire.a)?;
                 let b = endpoint(&wire.b)?;
+                for (key, end) in [(&a, &wire.a), (&b, &wire.b)] {
+                    if let Some((base, _)) = end.connector.split_once('[') {
+                        if !self.nodes.contains_key(key) {
+                            let owner = if let Some(child) = &end.instance {
+                                ids[child].as_str()
+                            } else {
+                                id.as_str()
+                            };
+                            let base_id = format!("{owner}.{}", encode(base));
+                            let mut element = self
+                                .nodes
+                                .get(&base_id)
+                                .cloned()
+                                .ok_or_else(|| error(&base_id, "missing array connector"))?;
+                            element.insert("@id".into(), Json::String(key.clone()));
+                            for field in [
+                                "S231:isArray",
+                                "S231:numberDimensions",
+                                "S231:sizeOfDimensions",
+                                "S231:isConnectedTo",
+                                "S231:connectedTo",
+                            ] {
+                                element.remove(field);
+                            }
+                            self.add(key, element)?;
+                        }
+                    }
+                }
                 if !self.nodes.contains_key(&b) {
                     return Err(error(&b, "missing connector while exporting wire"));
                 }

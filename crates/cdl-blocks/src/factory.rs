@@ -38,6 +38,13 @@ fn diagnostic(block: &ConfiguredInstance<'_>, message: &str) -> Diagnostic {
     Diagnostic::new(block.path, DiagnosticCode::InvalidValue, message)
 }
 pub(crate) fn build(block: &ConfiguredInstance<'_>, io: &SlotAlloc) -> Result<Kernel, Diagnostic> {
+    if crate::standard::local(block.class).is_some() {
+        let kernel = crate::standard::StandardKernel::build(block, io)?;
+        return Ok(Kernel {
+            op: Op::Standard(Box::new(kernel)),
+            initial: None,
+        });
+    }
     let kind = block.family();
     let input = |name: &str| io.input(name, block.path);
     let out = io.output("y", block.path)?;

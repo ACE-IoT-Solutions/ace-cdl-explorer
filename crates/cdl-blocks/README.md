@@ -2,10 +2,19 @@
 
 `cdl-blocks` owns elementary parameter checks and numeric-slot behavior. Its only
 production dependency is `cdl-model`; JSON, wasm, Arrow and simulation stay in hosts.
-The registry implements **53 of 132** pinned CXF-Core classes and **44 behavior
-families**, including the original 43 legacy families. `Reals.PID` shares the
-`PIDWithReset` kernel with reset triggering disabled. Unsupported interfaces remain
-visible in the catalog with `ace:implemented: false` and fail compilation explicitly.
+The registry implements **all 132 pinned CXF-Core classes**, plus the original
+legacy behavior aliases. `Reals.PID` shares the `PIDWithReset` kernel with reset
+triggering disabled. Scalar, vector and matrix interfaces use numeric slots;
+array elements are bound in row-major order. Unsupported foreign or incompatible
+interfaces remain visible with `ace:implemented: false` and fail compilation.
+
+Additional standard equations follow the repository's pinned Modelica Buildings
+revision. Time integration uses the supplied step duration and piecewise constant
+sampled inputs; callers initialize experiments with a zero-duration first step.
+MovingAverage retains time-weighted input intervals, derivative and slew filters
+use their state equations, and scheduled solar events are processed even when a
+host step crosses several events. Warning-level assertions are available through
+`Kernel::take_warnings` and `State::take_warnings` without stopping execution.
 
 Hosts supply the authoritative `Library` to `Registry::new`. Currently
 `cxf::core_library()` loads it; `cdl_compat::pinned_core_library()` remains a convenience

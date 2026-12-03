@@ -471,7 +471,7 @@ for (const diagnostic of invalid) {
 const catalog = JSON.parse(block_catalog())
 const standard = Object.entries(catalog.classes).filter(([id]) => id.startsWith('http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.'))
 assert.equal(standard.length, 132)
-assert.equal(standard.filter(([, value]) => value.meta.annotations['ace:implemented']).length, 53)
+assert.equal(standard.filter(([, value]) => value.meta.annotations['ace:implemented']).length, 132)
 assert.throws(() => cxf_import('{"@context":"https://example.org/remote","@graph":[]}'), error => {
   assert.equal(JSON.parse(String(error))[0].code, 'invalid_document')
   return true

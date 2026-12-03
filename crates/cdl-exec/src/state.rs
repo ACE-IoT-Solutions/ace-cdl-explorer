@@ -17,7 +17,7 @@ impl State {
         Self {
             slots: data.slots.clone(),
             kernels: data.kernels.clone(),
-            inputs_set: vec![false; data.inputs.len()],
+            inputs_set: vec![false; data.inputs.values().filter(|h| h.shape.is_empty()).count()],
             data,
         }
     }
@@ -33,8 +33,11 @@ impl State {
     }
     /// Assign a previously resolved root input with no string lookup.
     pub fn set(&mut self, handle: &PortHandle, value: Scalar) -> Result<(), Error> {
-        if handle.program != self.data.id || handle.input.is_none() {
+        if handle.program != self.data.id || !handle.writable {
             return Err(Error::InvalidHandle);
+        }
+        if !handle.shape.is_empty() {
+            return Err(Error::TypeMismatch);
         }
         let value = match (value, &handle.data_type) {
             (Scalar::Real(v), DataType::Real) if v.is_finite() => v,
@@ -53,6 +56,53 @@ impl State {
         self.inputs_set[handle.input.unwrap()] = true;
         Ok(())
     }
+    /// Assign every element of an array atomically, in row-major order.
+    pub fn set_values(&mut self, handle: &PortHandle, values: &[Scalar]) -> Result<(), Error> {
+        if handle.program != self.data.id
+            || !handle.writable
+            || handle.input_indices.len() != handle.slots.len()
+        {
+            return Err(Error::InvalidHandle);
+        }
+        if values.len() != handle.slots.len() {
+            return Err(Error::TypeMismatch);
+        }
+        let converted: Vec<f64> = values
+            .iter()
+            .map(|v| match (v, &handle.data_type) {
+                (Scalar::Real(v), DataType::Real) if v.is_finite() => Ok(*v),
+                (Scalar::Real(_), DataType::Real) => Err(Error::InvalidValue),
+                (Scalar::Integer(v), DataType::Integer | DataType::Real) => Ok(*v as f64),
+                (Scalar::Boolean(v), DataType::Boolean) => Ok(if *v { 1.0 } else { 0.0 }),
+                _ => Err(Error::TypeMismatch),
+            })
+            .collect::<Result<_, _>>()?;
+        for ((slot, input), value) in handle
+            .slots
+            .iter()
+            .zip(&handle.input_indices)
+            .zip(converted)
+        {
+            self.slots[*slot] = value;
+            self.inputs_set[*input] = true;
+        }
+        Ok(())
+    }
+    /// Read all elements of a connector in row-major order.
+    pub fn get_values(&self, handle: &PortHandle) -> Result<Vec<Scalar>, Error> {
+        if handle.program != self.data.id {
+            return Err(Error::InvalidHandle);
+        }
+        Ok(handle
+            .slots
+            .iter()
+            .map(|slot| match handle.data_type {
+                DataType::Boolean => Scalar::Boolean(self.slots[*slot] != 0.0),
+                DataType::Integer => Scalar::Integer(self.slots[*slot] as i64),
+                _ => Scalar::Real(self.slots[*slot]),
+            })
+            .collect())
+    }
     /// Read a root output by name.
     pub fn output(&self, name: &str) -> Result<Scalar, Error> {
         let h = self
@@ -66,6 +116,9 @@ impl State {
     pub fn get(&self, handle: &PortHandle) -> Result<Scalar, Error> {
         if handle.program != self.data.id {
             return Err(Error::InvalidHandle);
+        }
+        if !handle.shape.is_empty() {
+            return Err(Error::TypeMismatch);
         }
         let value = self.slots[handle.slot];
         Ok(match handle.data_type {
@@ -82,7 +135,7 @@ impl State {
                 .data
                 .inputs
                 .iter()
-                .find(|(_, h)| !self.inputs_set[h.input.unwrap()])
+                .find(|(_, h)| h.shape.is_empty() && !self.inputs_set[h.input.unwrap()])
                 .unwrap()
                 .0;
             return Err(Error::MissingInput(name.clone()));
@@ -125,6 +178,23 @@ impl State {
         }
         self.restore_event_checkpoint(&slots, &checkpoint);
         Err(Error::NonConvergent)
+    }
+    /// Drain warning-level assertions, paired with their instance paths.
+    pub fn take_warnings(&mut self) -> Vec<(String, String)> {
+        let mut warnings = Vec::new();
+        for (path, instruction) in self.data.paths.iter().zip(&mut self.kernels) {
+            match instruction {
+                Instruction::Builtin(kernel) => warnings.extend(
+                    kernel
+                        .take_warnings()
+                        .into_iter()
+                        .map(|message| (path.clone(), message)),
+                ),
+                #[cfg(feature = "equations")]
+                Instruction::Equations(_) => {}
+            }
+        }
+        warnings
     }
     /// Track a PI/PID instance to an actuator output using the currently assigned inputs.
     /// This initializes memory for a handover; it does not relax checkpoint compatibility.

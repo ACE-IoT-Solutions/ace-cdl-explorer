@@ -72,6 +72,7 @@ impl State {
             .data
             .inputs
             .iter()
+            .filter(|(_, h)| h.shape.is_empty())
             .map(|(name, h)| (name.clone(), self.inputs_set[h.input.unwrap()]))
             .collect();
         Ok(StateSnapshot {
@@ -89,7 +90,13 @@ impl State {
             return Err(invalid("schema or program configuration differs"));
         }
         if snapshot.signals.len() != self.data.signal_paths.len()
-            || snapshot.inputs_initialized.len() != self.data.inputs.len()
+            || snapshot.inputs_initialized.len()
+                != self
+                    .data
+                    .inputs
+                    .values()
+                    .filter(|h| h.shape.is_empty())
+                    .count()
         {
             return Err(invalid("signal or input set differs"));
         }
@@ -119,7 +126,7 @@ impl State {
             }
         }
         let mut inputs_set = self.inputs_set.clone();
-        for (name, handle) in &self.data.inputs {
+        for (name, handle) in self.data.inputs.iter().filter(|(_, h)| h.shape.is_empty()) {
             inputs_set[handle.input.unwrap()] = *snapshot
                 .inputs_initialized
                 .get(name)

@@ -1,6 +1,5 @@
 //! Pinned modelica-json interface index shared by format adapters.
 use serde_json::Value;
-#[cfg(feature = "bundled-core")]
 use std::sync::OnceLock;
 
 /// Canonical ASHRAE 231 namespace.
@@ -75,7 +74,7 @@ pub fn interfaces() -> &'static [Interface] {
                         .filter(|node| node["@type"] == "S231:EnumerationType")
                         .map(|node| cdl_model::Enumeration {
                             id: node["@id"].as_str().unwrap().into(),
-                            members: Vec::new(),
+                            members: enumeration_members(node["@id"].as_str().unwrap()),
                             meta: meta(node),
                         })
                         .collect(),
@@ -139,10 +138,21 @@ pub(crate) fn definition(
                     .as_str()
                     .map(data_type)
                     .unwrap_or_else(|| {
+                        // The pinned CXF export omits the CalendarTime enum type.
+                        if let Some(kind) = supplements()["parameter_types"][id].as_str() {
+                            return DataType::Enumeration(kind.into());
+                        }
                         let expression = source["S231:value"].as_str().unwrap_or("");
-                        let candidate = expression
-                            .rsplit_once('.')
-                            .map(|(class, _)| format!("{STANDARD}{class}"));
+                        let candidate = expression.rsplit_once('.').map(|(class, _)| {
+                            format!(
+                                "{STANDARD}{}",
+                                if class.starts_with("CDL.") {
+                                    format!("Buildings.Controls.OBC.{class}")
+                                } else {
+                                    class.into()
+                                }
+                            )
+                        });
                         candidate
                             .filter(|id| {
                                 index
@@ -247,4 +257,24 @@ pub(crate) fn meta(node: &Value) -> cdl_model::Meta {
         description: node["S231:description"].as_str().map(str::to_owned),
         annotations: cdl_model::IndexMap::new(),
     }
+}
+
+fn supplements() -> &'static Value {
+    static DATA: OnceLock<Value> = OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::from_str(include_str!("../resources/core-type-supplements.json"))
+            .expect("pinned source type supplements")
+    })
+}
+pub(crate) fn enumeration_members(id: &str) -> Vec<String> {
+    supplements()["enumerations"][id]
+        .as_array()
+        .map(|values| {
+            values
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_owned)
+                .collect()
+        })
+        .unwrap_or_default()
 }

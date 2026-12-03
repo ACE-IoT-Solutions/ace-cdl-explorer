@@ -12,6 +12,14 @@ fn numeric(block: &ConfiguredInstance<'_>, name: &str) -> Option<f64> {
     })
 }
 pub(crate) fn check(block: &ConfiguredInstance<'_>, out: &mut Vec<Diagnostic>) {
+    if crate::standard::local(block.class).is_some() {
+        let result = crate::SlotAlloc::for_instance(block)
+            .and_then(|(io, _)| crate::standard::StandardKernel::build(block, &io));
+        if let Err(error) = result {
+            out.push(error);
+        }
+        return;
+    }
     let mut issue = |message: String| {
         out.push(Diagnostic::new(
             block.path,

@@ -20,6 +20,8 @@ pub struct BlockSnapshot {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(tag = "kind", deny_unknown_fields))]
 pub enum BlockMemory {
+    /// Memory for the additional pinned standard kernels.
+    Standard(crate::StandardMemory),
     /// A kernel without internal memory (held output values remain executor signals).
     Stateless,
     /// Sampled transport delay memory.
@@ -194,6 +196,13 @@ impl Kernel {
     /// Export all internal memory, including comparators omitted from event rollback.
     pub fn snapshot(&self) -> BlockSnapshot {
         let memory = match &self.op {
+            Op::Standard(kernel) => {
+                if kernel.stateful() {
+                    BlockMemory::Standard(kernel.memory.clone())
+                } else {
+                    BlockMemory::Stateless
+                }
+            }
             Op::UnitDelay(s) => BlockMemory::UnitDelay {
                 elapsed: s.elapsed,
                 state: s.state,
@@ -301,6 +310,7 @@ impl Kernel {
     }
     fn state_configuration(&self) -> String {
         match &self.op {
+            Op::Standard(kernel) => kernel.configuration(),
             Op::UnitDelay(s) => format!("UnitDelay:{:?}", s.period),
             Op::Pre(_) => "Pre".into(),
             Op::Constant { value, .. } => format!("Constant:{:?}", (value,)),
@@ -424,6 +434,9 @@ impl Kernel {
         }
         let stateless = matches!(self.snapshot().memory, BlockMemory::Stateless);
         match (&mut self.op, &snapshot.memory) {
+            (Op::Standard(kernel), BlockMemory::Standard(memory)) if kernel.stateful() => {
+                kernel.restore(memory)?;
+            }
             (
                 Op::UnitDelay(s),
                 BlockMemory::UnitDelay {
@@ -674,6 +687,7 @@ impl BlockMemory {
     fn valid(&self) -> bool {
         match self {
             Self::Stateless => true,
+            Self::Standard(memory) => memory.valid(),
             Self::UnitDelay {
                 elapsed,
                 state,
@@ -713,7 +727,7 @@ impl BlockMemory {
 // Decimal strings use Rust's correctly rounded parser, avoiding loss through JSON
 // implementations that round intermediate f64 values. This also preserves -0.
 #[cfg(feature = "serde")]
-mod wire {
+pub(crate) mod wire {
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
     fn parse<E: serde::de::Error>(s: String) -> Result<f64, E> {
         let v = s.parse::<f64>().map_err(E::custom)?;

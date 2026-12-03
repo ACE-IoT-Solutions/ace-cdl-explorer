@@ -88,6 +88,18 @@ fn external_user_validate_convert_run_and_failure_codes() {
     assert_eq!(failed.status.code(), Some(1));
     let reports: serde_json::Value = serde_json::from_slice(&failed.stdout).unwrap();
     assert_eq!(reports[0]["comparison"]["max_value_excess"], 1.0);
+    fs::write(f.0.join("sum.json"),r#"{"name":"sum","block_type":"Buildings.Controls.OBC.CDL.Reals.MultiSum","inputs":[{"name":"u","type":"Real"}],"outputs":[{"name":"y","type":"Real"}],"parameters":[{"name":"nin","value":3},{"name":"k","value":[1,2,3]}]}"#).unwrap();
+    fs::write(
+        f.0.join("arrays.csv"),
+        "time_s,u[1],u[2],u[3]\n0,-4,-2,7\n1,1,2,3\n",
+    )
+    .unwrap();
+    let replay = f.command(&["run", "sum.json", "--inputs", "arrays.csv", "--dt", "1"]);
+    assert!(replay.status.success(), "{:?}", replay);
+    assert_eq!(
+        String::from_utf8(replay.stdout).unwrap(),
+        "time_s,y\n0,13\n1,14\n"
+    );
     let blocks = f.command(&["blocks", "--format", "json"]);
     assert!(blocks.status.success());
     let catalog: serde_json::Value = serde_json::from_slice(&blocks.stdout).unwrap();

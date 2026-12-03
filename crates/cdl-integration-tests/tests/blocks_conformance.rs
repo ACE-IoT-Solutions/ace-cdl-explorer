@@ -1,7 +1,9 @@
+#[path = "support/core.rs"]
+mod core;
 use cdl_blocks::{
     BlockImpl, ConfiguredInstance, ParameterAccess, Registry, SlotAlloc, LEGACY_NAMES,
 };
-use cdl_model::{Annotation, Assignment, DataType, Instance, Meta, Value};
+use cdl_model::{Annotation, DataType, Instance};
 use std::collections::HashSet;
 #[test]
 fn all_legacy_names_resolve_uniquely() {
@@ -27,30 +29,26 @@ fn every_registered_standard_builder_conforms_to_the_pinned_core() {
         implemented += 1;
         let definition = registry.get(&class.id).unwrap();
         assert_eq!(definition.class(), &class.id);
-        let mut instance = Instance::new("probe", class.id.clone());
-        for parameter in &class.parameters {
-            if parameter.default.is_none() {
-                instance.assignments.push(Assignment {
-                    name: parameter.name.clone(),
-                    value: match parameter.data_type {
-                        DataType::Boolean => Value::Boolean(false),
-                        DataType::Integer => Value::Integer(1),
-                        _ => Value::Real(1.0),
-                    },
-                    meta: Meta::default(),
-                });
-            }
-        }
+        let instance = core::instance(class);
         let config = ConfiguredInstance::new(&instance, class, "probe");
         let mut io = SlotAlloc::default();
         let mut index = 0;
-        for port in &class.inputs {
-            io.bind_input(&port.name, index);
-            index += 1;
-        }
-        for port in &class.outputs {
-            io.bind_output(&port.name, index);
-            index += 1;
+        for port in class.inputs.iter().chain(&class.outputs) {
+            let shape = config.connector_shape(port).unwrap();
+            let count: usize = shape.iter().product();
+            let slots = (index..index + count).collect();
+            index += count;
+            if shape.is_empty() {
+                if port.direction == cdl_model::Direction::Input {
+                    io.bind_input(&port.name, index - 1);
+                } else {
+                    io.bind_output(&port.name, index - 1);
+                }
+            } else if port.direction == cdl_model::Direction::Input {
+                io.bind_input_array(&port.name, slots);
+            } else {
+                io.bind_output_array(&port.name, slots);
+            }
         }
         definition
             .build(&config, &io)
@@ -80,7 +78,7 @@ fn every_registered_standard_builder_conforms_to_the_pinned_core() {
             );
         }
     }
-    assert!(implemented >= 50);
+    assert_eq!(implemented, 132);
     println!("standard implementation coverage: {implemented}/132");
     let catalog = registry.catalog();
     assert_eq!(catalog.classes.len(), 132);

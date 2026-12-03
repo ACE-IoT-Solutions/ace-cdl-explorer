@@ -44,5 +44,193 @@
   "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.TrueFalseHold": {
     "trueHoldDuration": 60,
     "falseHoldDuration": 60
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.FirstOrderHold": {
+    "samplePeriod": 60
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.ZeroOrderHold": {
+    "samplePeriod": 60
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.MultiSum": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Pulse": {
+    "period": 180
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable": {
+    "period": 180,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        120,
+        0
+      ]
+    ]
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Stage": {
+    "holdDuration": 60,
+    "n": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.MultiAnd": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.MultiOr": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Proof": {
+    "debounce": 15,
+    "feedbackDelay": 60
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.Pulse": {
+    "period": 180
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable": {
+    "period": 180,
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        120,
+        0
+      ]
+    ]
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.VariablePulse": {
+    "period": 180
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.LimitSlewRate": {
+    "raisingSlewRate": 0.1
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MatrixMax": {
+    "nCol": 3,
+    "nRow": 2
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MatrixMin": {
+    "nCol": 3,
+    "nRow": 2
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MovingAverage": {
+    "delta": 60
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiMax": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiMin": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiSum": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Ramp": {
+    "raisingSlewRate": 0.1
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Round": {
+    "n": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sort": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.CalendarTime": {
+    "zerTim": "NY2016"
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Pulse": {
+    "period": 180
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Ramp": {
+    "duration": 60
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Sin": {
+    "freqHz": 0.016666666666666666
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.TimeTable": {
+    "table": [
+      [
+        0,
+        0
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        120,
+        0
+      ]
+    ]
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanExtractSignal": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanExtractor": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator": {
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanVectorFilter": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanVectorReplicator": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerExtractSignal": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerExtractor": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator": {
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerVectorFilter": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerVectorReplicator": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealExtractSignal": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealExtractor": {
+    "nin": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator": {
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealVectorFilter": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealVectorReplicator": {
+    "nin": 3,
+    "nout": 3
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Utilities.Assert": {
+    "message": "CDL assertion violated"
+  },
+  "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Utilities.SunRiseSet": {
+    "lat": 0.7853981633974483,
+    "lon": 0,
+    "timZon": 0
   }
 }

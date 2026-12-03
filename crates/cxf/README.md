@@ -91,3 +91,9 @@ npm --prefix web run test:cxf
 The MSRV is Rust 1.85, checked with all features and locked dependencies.
 Repository-wide fixture, compatibility and execution checks live in the unpublished
 `cdl-integration-tests` package; they remain part of workspace CI.
+
+The pinned CXF export omits enumeration memberships and the CalendarTime `zerTim`
+type. `resources/core-type-supplements.json` restores those declarations from the
+same pinned Buildings source revision, for both bundled and external core loaders.
+Array references are preserved as indexed connector records under CXF §8.6;
+parameterized extents retain the standard elementary class identity.

@@ -2,9 +2,11 @@ use crate::model::*;
 use std::collections::HashSet;
 
 pub(crate) fn known_type(kind: &str) -> bool {
-    cdl_blocks::LEGACY_NAMES
-        .iter()
-        .any(|n| kind == *n || kind.ends_with(&format!(".{n}")))
+    static REGISTRY: std::sync::OnceLock<cdl_blocks::Registry> = std::sync::OnceLock::new();
+    REGISTRY
+        .get_or_init(|| cdl_blocks::Registry::new(Default::default()))
+        .legacy(kind.rsplit('.').next().unwrap_or(kind))
+        .is_some()
 }
 
 fn validate_block(block: &Block, path: &str, errors: &mut Vec<String>) {

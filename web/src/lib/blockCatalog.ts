@@ -126,7 +126,7 @@ const declarations = [
     "title": "First Order Hold",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -150,7 +150,7 @@ const declarations = [
     "title": "Triggered Max",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "trigger: Boolean; u: Real",
@@ -197,7 +197,7 @@ const declarations = [
     "title": "Zero Order Hold",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -209,7 +209,7 @@ const declarations = [
     "title": "Abs",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer",
@@ -243,7 +243,7 @@ const declarations = [
     "title": "Change",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer",
@@ -277,7 +277,7 @@ const declarations = [
     "title": "Greater Equal",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Integer; u2: Integer",
@@ -288,7 +288,7 @@ const declarations = [
     "title": "Greater Equal Threshold",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer",
@@ -323,7 +323,7 @@ const declarations = [
     "title": "Less Equal",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Integer; u2: Integer",
@@ -334,7 +334,7 @@ const declarations = [
     "title": "Less Equal Threshold",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer",
@@ -380,7 +380,7 @@ const declarations = [
     "title": "Multi Sum",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer[nin]",
@@ -403,7 +403,7 @@ const declarations = [
     "title": "On Counter",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "reset: Boolean; trigger: Boolean",
@@ -427,7 +427,7 @@ const declarations = [
     "title": "Pulse",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -439,7 +439,7 @@ const declarations = [
     "title": "Time Table",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -451,7 +451,7 @@ const declarations = [
     "title": "Stage",
     "qualifier": "Integer",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -496,7 +496,7 @@ const declarations = [
     "title": "Change",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean",
@@ -543,7 +543,7 @@ const declarations = [
     "title": "Multi And",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean[nin]",
@@ -555,7 +555,7 @@ const declarations = [
     "title": "Multi Or",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean[nin]",
@@ -567,7 +567,7 @@ const declarations = [
     "title": "Nand",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Boolean; u2: Boolean",
@@ -578,7 +578,7 @@ const declarations = [
     "title": "Nor",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Boolean; u2: Boolean",
@@ -623,7 +623,7 @@ const declarations = [
     "title": "Proof",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u_m: Boolean; u_s: Boolean",
@@ -647,7 +647,7 @@ const declarations = [
     "title": "Pulse",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -671,7 +671,7 @@ const declarations = [
     "title": "Time Table",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -706,7 +706,7 @@ const declarations = [
     "title": "Timer Accumulating",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "reset: Boolean; u: Boolean",
@@ -718,7 +718,7 @@ const declarations = [
     "title": "Toggle",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "clr: Boolean; u: Boolean",
@@ -753,7 +753,7 @@ const declarations = [
     "title": "Variable Pulse",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -765,7 +765,7 @@ const declarations = [
     "title": "Xor",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Boolean; u2: Boolean",
@@ -776,7 +776,7 @@ const declarations = [
     "title": "Dew Point_TDry Bul Phi",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "phi: Real; TDryBul: Real",
@@ -787,7 +787,7 @@ const declarations = [
     "title": "Specific Enthalpy_TDry Bul Phi",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "phi: Real; TDryBul: Real",
@@ -799,7 +799,7 @@ const declarations = [
     "title": "Wet Bulb_TDry Bul Phi",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "phi: Real; TDryBul: Real",
@@ -810,7 +810,7 @@ const declarations = [
     "title": "Abs",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -821,7 +821,7 @@ const declarations = [
     "title": "Acos",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -855,7 +855,7 @@ const declarations = [
     "title": "Asin",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -866,7 +866,7 @@ const declarations = [
     "title": "Atan",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -877,7 +877,7 @@ const declarations = [
     "title": "Atan2",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Real; u2: Real",
@@ -888,7 +888,7 @@ const declarations = [
     "title": "Average",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Real; u2: Real",
@@ -899,7 +899,7 @@ const declarations = [
     "title": "Cos",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -910,7 +910,7 @@ const declarations = [
     "title": "Derivative",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "k: Real; T: Real; u: Real",
@@ -933,7 +933,7 @@ const declarations = [
     "title": "Exp",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -980,7 +980,7 @@ const declarations = [
     "title": "Integrator With Reset",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "trigger: Boolean; u: Real; y_reset_in: Real",
@@ -1016,7 +1016,7 @@ const declarations = [
     "title": "Limit Slew Rate",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1052,7 +1052,7 @@ const declarations = [
     "title": "Log",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1063,7 +1063,7 @@ const declarations = [
     "title": "Log10",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1074,7 +1074,7 @@ const declarations = [
     "title": "Matrix Gain",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1086,7 +1086,7 @@ const declarations = [
     "title": "Matrix Max",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nRow, nCol]",
@@ -1098,7 +1098,7 @@ const declarations = [
     "title": "Matrix Min",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nRow, nCol]",
@@ -1132,7 +1132,7 @@ const declarations = [
     "title": "Modulo",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u1: Real; u2: Real",
@@ -1143,7 +1143,7 @@ const declarations = [
     "title": "Moving Average",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1155,7 +1155,7 @@ const declarations = [
     "title": "Multi Max",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1167,7 +1167,7 @@ const declarations = [
     "title": "Multi Min",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1179,7 +1179,7 @@ const declarations = [
     "title": "Multi Sum",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1238,7 +1238,7 @@ const declarations = [
     "title": "Ramp",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "active: Boolean; u: Real",
@@ -1250,7 +1250,7 @@ const declarations = [
     "title": "Round",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1262,7 +1262,7 @@ const declarations = [
     "title": "Sin",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1273,7 +1273,7 @@ const declarations = [
     "title": "Sort",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1285,7 +1285,7 @@ const declarations = [
     "title": "Calendar Time",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -1297,7 +1297,7 @@ const declarations = [
     "title": "Civil Time",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -1320,7 +1320,7 @@ const declarations = [
     "title": "Pulse",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -1332,7 +1332,7 @@ const declarations = [
     "title": "Ramp",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -1344,7 +1344,7 @@ const declarations = [
     "title": "Sin",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -1356,7 +1356,7 @@ const declarations = [
     "title": "Time Table",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -1368,7 +1368,7 @@ const declarations = [
     "title": "Sqrt",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1401,7 +1401,7 @@ const declarations = [
     "title": "Tan",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1412,7 +1412,7 @@ const declarations = [
     "title": "Boolean Extract Signal",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean[nin]",
@@ -1424,7 +1424,7 @@ const declarations = [
     "title": "Boolean Extractor",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "index: Integer; u: Boolean[nin]",
@@ -1436,7 +1436,7 @@ const declarations = [
     "title": "Boolean Scalar Replicator",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean",
@@ -1448,7 +1448,7 @@ const declarations = [
     "title": "Boolean Vector Filter",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean[nin]",
@@ -1460,7 +1460,7 @@ const declarations = [
     "title": "Boolean Vector Replicator",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean[nin]",
@@ -1472,7 +1472,7 @@ const declarations = [
     "title": "Integer Extract Signal",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer[nin]",
@@ -1484,7 +1484,7 @@ const declarations = [
     "title": "Integer Extractor",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "index: Integer; u: Integer[nin]",
@@ -1496,7 +1496,7 @@ const declarations = [
     "title": "Integer Scalar Replicator",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer",
@@ -1508,7 +1508,7 @@ const declarations = [
     "title": "Integer Vector Filter",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer[nin]",
@@ -1520,7 +1520,7 @@ const declarations = [
     "title": "Integer Vector Replicator",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Integer[nin]",
@@ -1532,7 +1532,7 @@ const declarations = [
     "title": "Real Extract Signal",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1544,7 +1544,7 @@ const declarations = [
     "title": "Real Extractor",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "index: Integer; u: Real[nin]",
@@ -1556,7 +1556,7 @@ const declarations = [
     "title": "Real Scalar Replicator",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real",
@@ -1568,7 +1568,7 @@ const declarations = [
     "title": "Real Vector Filter",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1580,7 +1580,7 @@ const declarations = [
     "title": "Real Vector Replicator",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Real[nin]",
@@ -1592,7 +1592,7 @@ const declarations = [
     "title": "Assert",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u: Boolean",
@@ -1604,7 +1604,7 @@ const declarations = [
     "title": "Sun Rise Set",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "None",
@@ -1849,6 +1849,40 @@ const presets = [
     "parameters": []
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Discrete.FirstOrderHold",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.FirstOrderHold",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be sampled",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "First order hold of input signal",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Sample period of component",
+        "label": "samplePeriod",
+        "min": 0.001,
+        "name": "samplePeriod",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 60
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Discrete.Sampler",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.Sampler",
     "label": "",
@@ -1881,6 +1915,34 @@ const presets = [
         "value": 120
       }
     ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Discrete.TriggeredMax",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.TriggeredMax",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for trigger that causes u to be sampled",
+        "label": "trigger",
+        "name": "trigger",
+        "type": "Boolean"
+      },
+      {
+        "description": "Input signal to be sampled",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Maximum of input signal over all trigger instants",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
   },
   {
     "type": "Buildings.Controls.OBC.CDL.Discrete.TriggeredMovingMean",
@@ -1997,6 +2059,62 @@ const presets = [
     ]
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Discrete.ZeroOrderHold",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Discrete.ZeroOrderHold",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be sampled",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Zero order hold of the input signal",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Sample period of component",
+        "label": "samplePeriod",
+        "min": 0.001,
+        "name": "samplePeriod",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 60
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.Abs",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Abs",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for absolute function",
+        "label": "u",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Absolute value of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Integers.Add",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Add",
     "label": "",
@@ -2051,6 +2169,48 @@ const presets = [
         "name": "p",
         "type": "Integer",
         "value": 1
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.Change",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Change",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Integer to be monitored for a change in value",
+        "label": "u",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output that is true when the input decreased its value",
+        "label": "down",
+        "name": "down",
+        "type": "Boolean"
+      },
+      {
+        "description": "Output that is true when the input increased its value",
+        "label": "up",
+        "name": "up",
+        "type": "Boolean"
+      },
+      {
+        "description": "Output that is true when the input changes its value",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Start value of pre(u) at initial time",
+        "label": "pre_u_start",
+        "name": "pre_u_start",
+        "type": "Integer",
+        "value": 0
       }
     ]
   },
@@ -2111,6 +2271,64 @@ const presets = [
     "parameters": []
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Integers.GreaterEqual",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.GreaterEqual",
+    "label": "",
+    "inputs": [
+      {
+        "description": "First input u1",
+        "label": "u1",
+        "name": "u1",
+        "type": "Integer"
+      },
+      {
+        "description": "Second input u2",
+        "label": "u2",
+        "name": "u2",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Outputs true if u1 is greater or equal than u2",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.GreaterEqualThreshold",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.GreaterEqualThreshold",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to be compared against the threshold",
+        "label": "u",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Outputs true if u is greater or equal than the threshold",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Threshold against which the input is compared to",
+        "label": "t",
+        "name": "t",
+        "type": "Integer",
+        "value": 0
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Integers.GreaterThreshold",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.GreaterThreshold",
     "label": "",
@@ -2167,6 +2385,64 @@ const presets = [
       }
     ],
     "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.LessEqual",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.LessEqual",
+    "label": "",
+    "inputs": [
+      {
+        "description": "First input",
+        "label": "u1",
+        "name": "u1",
+        "type": "Integer"
+      },
+      {
+        "description": "Second input",
+        "label": "u2",
+        "name": "u2",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Outputs true if u1 is less or equal than u2",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.LessEqualThreshold",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.LessEqualThreshold",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to be compared",
+        "label": "u",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Outputs true if u is less or equal than the threshold",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Threshold for comparison",
+        "label": "t",
+        "name": "t",
+        "type": "Integer",
+        "value": 0
+      }
+    ]
   },
   {
     "type": "Buildings.Controls.OBC.CDL.Integers.LessThreshold",
@@ -2255,6 +2531,54 @@ const presets = [
     "parameters": []
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Integers.MultiSum",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.MultiSum",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Inputs to be multipled with gain and added",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Sum of inputs multiplied by the gain",
+        "label": "y",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of input connections",
+        "label": "nin",
+        "min": 0,
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Input gains",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "k[nin]",
+        "name": "k",
+        "type": "Integer",
+        "value": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Integers.Multiply",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Multiply",
     "label": "",
@@ -2283,6 +2607,42 @@ const presets = [
     "parameters": []
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Integers.OnCounter",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.OnCounter",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Reset, when true, the counter is set to y_start",
+        "label": "reset",
+        "name": "reset",
+        "type": "Boolean"
+      },
+      {
+        "description": "Trigger, when set to true, the counter increases",
+        "label": "trigger",
+        "name": "trigger",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Counter value",
+        "label": "y",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Initial and reset value of y if input reset switches to true",
+        "label": "y_start",
+        "name": "y_start",
+        "type": "Integer",
+        "value": 0
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Integers.Sources.Constant",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Constant",
     "label": "",
@@ -2302,6 +2662,189 @@ const presets = [
         "name": "k",
         "type": "Integer",
         "value": 1
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.Sources.Pulse",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.Pulse",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Output connector with pulse value",
+        "label": "y",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time for one period",
+        "label": "period",
+        "min": "Constants.small",
+        "name": "period",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 180
+      },
+      {
+        "description": "Amplitude of pulse",
+        "label": "amplitude",
+        "name": "amplitude",
+        "type": "Integer",
+        "value": 1
+      },
+      {
+        "description": "Offset of output signals",
+        "label": "offset",
+        "name": "offset",
+        "type": "Integer",
+        "value": 0
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Shift time for output",
+        "label": "shift",
+        "name": "shift",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Width of pulse in fraction of period",
+        "label": "width",
+        "max": 1,
+        "min": "Constants.small",
+        "name": "width",
+        "type": "Real",
+        "unit": "UNITLESS",
+        "value": 0.5
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Output with tabulated values",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Periodicity of table",
+        "label": "period",
+        "min": 0.000001,
+        "name": "period",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 180
+      },
+      {
+        "description": "Table matrix with time as a first table column (in seconds, unless timeScale is not 1) and Integers in all other columns",
+        "dimensions": [
+          ":",
+          ":"
+        ],
+        "label": "table[:,:]",
+        "name": "table",
+        "type": "Real",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            120,
+            0
+          ]
+        ]
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Time scale of first table column. Set to 3600 if time in table is in hours",
+        "label": "timeScale",
+        "name": "timeScale",
+        "type": "Real",
+        "unit": "UNITLESS",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Integers.Stage",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Integers.Stage",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input between 0 and 1 for specifying stages",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Total number of stages that should be enabled",
+        "label": "y",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Minimum time that the output needs to be held constant. Set to 0 to disable hold time",
+        "label": "holdDuration",
+        "min": 0,
+        "name": "holdDuration",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 60
+      },
+      {
+        "description": "Number of stages that could be enabled",
+        "label": "n",
+        "min": 1,
+        "name": "n",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Hysteresis for comparing input with threshold",
+        "label": "h",
+        "max": "0.5/n",
+        "min": "0.001/n",
+        "name": "h",
+        "type": "Real",
+        "value": 0.006666666666666667
+      },
+      {
+        "description": "Value of pre(y) at initial time",
+        "label": "pre_y_start",
+        "name": "pre_y_start",
+        "type": "Integer",
+        "value": 0
       }
     ]
   },
@@ -2396,6 +2939,36 @@ const presets = [
     "parameters": []
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Change",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Change",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to be monitored for a change",
+        "label": "u",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with true when the input changes",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Start value of pre(u) at initial time",
+        "label": "pre_u_start",
+        "name": "pre_u_start",
+        "type": "Boolean",
+        "value": false
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Logical.Edge",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Edge",
     "label": "",
@@ -2484,6 +3057,130 @@ const presets = [
     "parameters": []
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Logical.MultiAnd",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.MultiAnd",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with true if all input signals are true",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of input connections",
+        "label": "nin",
+        "min": 0,
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.MultiOr",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.MultiOr",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with true if at least one input is true",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of input connections",
+        "label": "nin",
+        "min": 0,
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Nand",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Nand",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal for 'nand'",
+        "label": "u1",
+        "name": "u1",
+        "type": "Boolean"
+      },
+      {
+        "description": "Input signal for 'nand'",
+        "label": "u2",
+        "name": "u2",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with false if both inputs are true",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Nor",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Nor",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal for 'nor'",
+        "label": "u1",
+        "name": "u1",
+        "type": "Boolean"
+      },
+      {
+        "description": "Input signal for 'nor'",
+        "label": "u2",
+        "name": "u2",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with false if at least one of the inputs is true",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Logical.Not",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Not",
     "label": "",
@@ -2564,6 +3261,61 @@ const presets = [
     ]
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Proof",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Proof",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Measured status",
+        "label": "u_m",
+        "name": "u_m",
+        "type": "Boolean"
+      },
+      {
+        "description": "Commanded status setpoint",
+        "label": "u_s",
+        "name": "u_s",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with true if the measured input is locked to false even after the setpoint has changed to true",
+        "label": "yLocFal",
+        "name": "yLocFal",
+        "type": "Boolean"
+      },
+      {
+        "description": "Output with true if the measured input is locked to true even after the setpoint has changed to false",
+        "label": "yLocTru",
+        "name": "yLocTru",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time during which input must remain unchanged for signal to considered valid and used in checks",
+        "label": "debounce",
+        "name": "debounce",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 15
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Delay after which the two inputs are checked for equality once they become valid",
+        "label": "feedbackDelay",
+        "name": "feedbackDelay",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 60
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Logical.Sources.Constant",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.Constant",
     "label": "",
@@ -2583,6 +3335,54 @@ const presets = [
         "name": "k",
         "type": "Boolean",
         "value": false
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Sources.Pulse",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.Pulse",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Output with pulse value",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time for one period",
+        "label": "period",
+        "min": "Constants.small",
+        "name": "period",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 180
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Shift time for output",
+        "label": "shift",
+        "name": "shift",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Width of pulse in fraction of period",
+        "label": "width",
+        "max": 1,
+        "min": "Constants.small",
+        "name": "width",
+        "type": "Real",
+        "unit": "UNITLESS",
+        "value": 0.5
       }
     ]
   },
@@ -2620,6 +3420,68 @@ const presets = [
         "type": "Real",
         "unit": "s",
         "value": 0
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Output with tabulated values",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Periodicity of table",
+        "label": "period",
+        "name": "period",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 180
+      },
+      {
+        "description": "Table matrix with time as a first column (in seconds, unless timeScale is not 1) and 0 for False or 1 for True in all other columns",
+        "dimensions": [
+          ":",
+          ":"
+        ],
+        "label": "table[:,:]",
+        "name": "table",
+        "type": "Real",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            120,
+            0
+          ]
+        ]
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Time scale of first table column. Set to 3600 if time in table is in hours",
+        "label": "timeScale",
+        "name": "timeScale",
+        "type": "Real",
+        "unit": "UNITLESS",
+        "value": 1
       }
     ]
   },
@@ -2698,6 +3560,82 @@ const presets = [
         "value": 3600
       }
     ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.TimerAccumulating",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.TimerAccumulating",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Connector for signal that sets timer to zero if it switches to true",
+        "label": "reset",
+        "name": "reset",
+        "type": "Boolean"
+      },
+      {
+        "description": "Input that switches timer on if true, and off if false",
+        "label": "u",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with true if the elapsed time is greater than threshold",
+        "label": "passed",
+        "name": "passed",
+        "type": "Boolean"
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Elapsed time",
+        "label": "y",
+        "name": "y",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Threshold time for comparison",
+        "label": "t",
+        "name": "t",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Toggle",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Toggle",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Clear input",
+        "label": "clr",
+        "name": "clr",
+        "type": "Boolean"
+      },
+      {
+        "description": "Toggle input",
+        "label": "u",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with toggled signal",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": []
   },
   {
     "type": "Buildings.Controls.OBC.CDL.Logical.TrueDelay",
@@ -2783,6 +3721,253 @@ const presets = [
     ]
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Logical.VariablePulse",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.VariablePulse",
+    "label": "",
+    "inputs": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Ratio of the period that the output should be true",
+        "label": "u",
+        "name": "u",
+        "type": "Real",
+        "unit": "UNITLESS"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Boolean pulse when the input is greater than zero",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time for one pulse period",
+        "label": "period",
+        "name": "period",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 180
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Increment of u that triggers recomputation of output",
+        "label": "deltaU",
+        "max": 0.5,
+        "min": 0.001,
+        "name": "deltaU",
+        "type": "Real",
+        "unit": "UNITLESS",
+        "value": 0.01
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Minimum time to hold true or false",
+        "label": "minTruFalHol",
+        "min": "Constants.small",
+        "name": "minTruFalHol",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 1.8
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Logical.Xor",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Logical.Xor",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for logical 'xor'",
+        "label": "u1",
+        "name": "u1",
+        "type": "Boolean"
+      },
+      {
+        "description": "Input for logical 'xor'",
+        "label": "u2",
+        "name": "u2",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with u1 xor u2",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Psychrometrics.DewPoint_TDryBulPhi",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Psychrometrics.DewPoint_TDryBulPhi",
+    "label": "",
+    "inputs": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Relative air humidity",
+        "label": "phi",
+        "name": "phi",
+        "type": "Real",
+        "unit": "UNITLESS"
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#K",
+        "description": "Dry bulb temperature",
+        "label": "TDryBul",
+        "name": "TDryBul",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#ThermodynamicTemperature",
+        "type": "Real",
+        "unit": "K"
+      }
+    ],
+    "outputs": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#K",
+        "description": "Dew point temperature",
+        "label": "TDewPoi",
+        "name": "TDewPoi",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#ThermodynamicTemperature",
+        "type": "Real",
+        "unit": "K"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Psychrometrics.SpecificEnthalpy_TDryBulPhi",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Psychrometrics.SpecificEnthalpy_TDryBulPhi",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Relative air humidity",
+        "label": "phi",
+        "name": "phi",
+        "type": "Real"
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#K",
+        "description": "Dry bulb temperature",
+        "label": "TDryBul",
+        "name": "TDryBul",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#ThermodynamicTemperature",
+        "type": "Real",
+        "unit": "K"
+      }
+    ],
+    "outputs": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#J-PER-KiloGM",
+        "description": "Specific enthalpy",
+        "label": "h",
+        "name": "h",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#SpecificEnergy",
+        "type": "Real",
+        "unit": "J-PER-KiloGM"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#PA",
+        "description": "Atmospheric pressure",
+        "label": "pAtm",
+        "name": "pAtm",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Pressure",
+        "type": "Real",
+        "unit": "Pa",
+        "value": 101325
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Psychrometrics.WetBulb_TDryBulPhi",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Psychrometrics.WetBulb_TDryBulPhi",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Relative air humidity",
+        "label": "phi",
+        "name": "phi",
+        "type": "Real"
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#K",
+        "description": "Dry bulb temperature",
+        "label": "TDryBul",
+        "name": "TDryBul",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#ThermodynamicTemperature",
+        "type": "Real",
+        "unit": "K"
+      }
+    ],
+    "outputs": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#K",
+        "description": "Wet bulb temperature",
+        "label": "TWetBul",
+        "name": "TWetBul",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#ThermodynamicTemperature",
+        "type": "Real",
+        "unit": "K"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Abs",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Abs",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for absolute function",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Absolute value of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Acos",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Acos",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for arc cosine function",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Arc cosine of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real",
+        "unit": "DEG"
+      }
+    ],
+    "parameters": []
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Reals.Add",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Add",
     "label": "",
@@ -2841,6 +4026,185 @@ const presets = [
     ]
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Asin",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Asin",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for the arc sine function",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Arc sin of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real",
+        "unit": "DEG"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Atan",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Atan",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for the arc tangent function",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Arc tangent of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real",
+        "unit": "DEG"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Atan2",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Atan2",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input u1 for the atan2(u1/u2) function",
+        "label": "u1",
+        "name": "u1",
+        "type": "Real"
+      },
+      {
+        "description": "Input u2 for the atan2(u1/u2) function",
+        "label": "u2",
+        "name": "u2",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Output with atan2(u1/u2)",
+        "label": "y",
+        "name": "y",
+        "type": "Real",
+        "unit": "DEG"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Average",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Average",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for average function",
+        "label": "u1",
+        "name": "u1",
+        "type": "Real"
+      },
+      {
+        "description": "Input for average function",
+        "label": "u2",
+        "name": "u2",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with the average of the two inputs",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Cos",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Cos",
+    "label": "",
+    "inputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Input for the cosine function",
+        "label": "u",
+        "name": "u",
+        "type": "Real",
+        "unit": "DEG"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Cosine of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Derivative",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Derivative",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for the gain",
+        "label": "k",
+        "name": "k",
+        "type": "Real"
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Input for the time constant (T>0 required; T=0 is ideal derivative block)",
+        "label": "T",
+        "name": "T",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s"
+      },
+      {
+        "description": "Input to be differentiated",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Approximation of derivative du/dt",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Initial value of output (= state)",
+        "label": "y_start",
+        "name": "y_start",
+        "type": "Real",
+        "value": 0
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Reals.Divide",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Divide",
     "label": "",
@@ -2861,6 +4225,28 @@ const presets = [
     "outputs": [
       {
         "description": "Output with the quotient",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Exp",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Exp",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for the base e exponential function",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Base e exponential value of the input",
         "label": "y",
         "name": "y",
         "type": "Real"
@@ -3002,6 +4388,55 @@ const presets = [
     ]
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Reals.IntegratorWithReset",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.IntegratorWithReset",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input that resets the integrator output when it becomes true",
+        "label": "trigger",
+        "name": "trigger",
+        "type": "Boolean"
+      },
+      {
+        "description": "Input to be integrated",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      },
+      {
+        "description": "Input signal for state to which integrator is reset",
+        "label": "y_reset_in",
+        "name": "y_reset_in",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Value of the integrator",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Integrator gain",
+        "label": "k",
+        "name": "k",
+        "type": "Real",
+        "value": 1
+      },
+      {
+        "description": "Initial or guess value of output (= state)",
+        "label": "y_start",
+        "name": "y_start",
+        "type": "Real",
+        "value": 0
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Reals.Less",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Less",
     "label": "",
@@ -3087,6 +4522,67 @@ const presets = [
         "name": "pre_y_start",
         "type": "Boolean",
         "value": false
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.LimitSlewRate",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.LimitSlewRate",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be rate of change limited",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Rate of change limited output signal",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://data.ashrae.org/S231#1/s",
+        "description": "Speed with which to increase the output",
+        "label": "raisingSlewRate",
+        "min": "Constants.small",
+        "name": "raisingSlewRate",
+        "type": "Real",
+        "unit": "1/s",
+        "value": 0.1
+      },
+      {
+        "description": "Set to false to disable rate limiter",
+        "label": "enable",
+        "name": "enable",
+        "type": "Boolean",
+        "value": true
+      },
+      {
+        "cxf_unit": "http://data.ashrae.org/S231#1/s",
+        "description": "Speed with which to decrease the output",
+        "label": "fallingSlewRate",
+        "max": "-Constants.small",
+        "name": "fallingSlewRate",
+        "type": "Real",
+        "unit": "1/s",
+        "value": -0.1
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Derivative time constant",
+        "label": "Td",
+        "min": "Constants.eps",
+        "name": "Td",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 1
       }
     ]
   },
@@ -3189,6 +4685,205 @@ const presets = [
     ]
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Log",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Log",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for base e logarithm",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Base e logarithm of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Log10",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Log10",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for base 10 logarithm",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Base 10 logarithm of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.MatrixGain",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MatrixGain",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to be multiplied with the gain matrix",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Product of gain matrix times the input",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Gain matrix which is multiplied with the input",
+        "dimensions": [
+          ":",
+          ":"
+        ],
+        "label": "K[:,:]",
+        "name": "K",
+        "type": "Real",
+        "value": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.MatrixMax",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MatrixMax",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for the matrix max function",
+        "dimensions": [
+          "nRow",
+          "nCol"
+        ],
+        "label": "u[nRow,nCol]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with vector of row- or colum-wise maximum of the input matrix",
+        "dimensions": [
+          "if rowMax then size(u,1) else size(u,2)"
+        ],
+        "label": "y[ if rowMax then size(u,1) else size(u,2)]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of columns in input matrix",
+        "label": "nCol",
+        "min": 1,
+        "name": "nCol",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of rows in input matrix",
+        "label": "nRow",
+        "min": 1,
+        "name": "nRow",
+        "type": "Integer",
+        "value": 2
+      },
+      {
+        "description": "If true, outputs row-wise maximum, otherwise column-wise",
+        "label": "rowMax",
+        "name": "rowMax",
+        "type": "Boolean",
+        "value": true
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.MatrixMin",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MatrixMin",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input for the matrix min function",
+        "dimensions": [
+          "nRow",
+          "nCol"
+        ],
+        "label": "u[nRow,nCol]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with vector of row- or colum-wise minimum of the input matrix",
+        "dimensions": [
+          "if rowMin then size(u,1) else size(u,2)"
+        ],
+        "label": "y[ if rowMin then size(u,1) else size(u,2)]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of columns in input matrix",
+        "label": "nCol",
+        "min": 1,
+        "name": "nCol",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of rows in input matrix",
+        "label": "nRow",
+        "min": 1,
+        "name": "nRow",
+        "type": "Integer",
+        "value": 2
+      },
+      {
+        "description": "If true, outputs row-wise minimum, otherwise column-wise",
+        "label": "rowMin",
+        "name": "rowMin",
+        "type": "Boolean",
+        "value": true
+      }
+    ]
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Reals.Max",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Max",
     "label": "",
@@ -3243,6 +4938,184 @@ const presets = [
       }
     ],
     "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Modulo",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Modulo",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Dividend of the modulus function",
+        "label": "u1",
+        "name": "u1",
+        "type": "Real"
+      },
+      {
+        "description": "Divisor of the modulus function",
+        "label": "u2",
+        "name": "u2",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Modulus u1 mod u2",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.MovingAverage",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MovingAverage",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to be averaged",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Moving average of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time horizon over which the input is averaged",
+        "label": "delta",
+        "min": 0.00001,
+        "name": "delta",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 60
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.MultiMax",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiMax",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to max function",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Largest element of the input vector",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of input signals",
+        "label": "nin",
+        "min": 0,
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.MultiMin",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiMin",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to the min function",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Smallest element of the input vector",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of input signals",
+        "label": "nin",
+        "min": 0,
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.MultiSum",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.MultiSum",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to multiplied by gain and then added",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Sum of inputs times gains",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of input signals",
+        "label": "nin",
+        "min": 0,
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Input gains",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "k[nin]",
+        "name": "k",
+        "type": "Real",
+        "value": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
   },
   {
     "type": "Buildings.Controls.OBC.CDL.Reals.Multiply",
@@ -3566,6 +5439,251 @@ const presets = [
     ]
   },
   {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Ramp",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Ramp",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Set to true to enable rate limiter",
+        "label": "active",
+        "name": "active",
+        "type": "Boolean"
+      },
+      {
+        "description": "Input that is being rate limited",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Rate limited output if active is true, else output is equal to input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://data.ashrae.org/S231#1/s",
+        "description": "Maximum speed with which to increase the output",
+        "label": "raisingSlewRate",
+        "min": "Constants.small",
+        "name": "raisingSlewRate",
+        "type": "Real",
+        "unit": "1/s",
+        "value": 0.1
+      },
+      {
+        "cxf_unit": "http://data.ashrae.org/S231#1/s",
+        "description": "Maximum speed with which to decrease the output",
+        "label": "fallingSlewRate",
+        "max": "-Constants.small",
+        "name": "fallingSlewRate",
+        "type": "Real",
+        "unit": "1/s",
+        "value": -0.1
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Derivative time constant",
+        "label": "Td",
+        "min": "Constants.eps",
+        "name": "Td",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0.0001
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Round",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Round",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to be rounded",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with rounded input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of digits to be round to",
+        "label": "n",
+        "name": "n",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sin",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sin",
+    "label": "",
+    "inputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Input for the sine function",
+        "label": "u",
+        "name": "u",
+        "type": "Real",
+        "unit": "DEG"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Sine of input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sort",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sort",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to be sorted",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with sorted input",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "y[nin]",
+        "name": "y",
+        "type": "Real"
+      },
+      {
+        "description": "Indices of the sorted vector with respect to the original vector",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "yIdx[nin]",
+        "name": "yIdx",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of input signals",
+        "label": "nin",
+        "min": 0,
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Set to true if ascending order, otherwise order is descending",
+        "label": "ascending",
+        "name": "ascending",
+        "type": "Boolean",
+        "value": true
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sources.CalendarTime",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.CalendarTime",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Day of the month",
+        "label": "day",
+        "name": "day",
+        "type": "Integer"
+      },
+      {
+        "description": "Hour of the day",
+        "label": "hour",
+        "name": "hour",
+        "type": "Integer"
+      },
+      {
+        "description": "Minute of the hour",
+        "label": "minute",
+        "name": "minute",
+        "type": "Real"
+      },
+      {
+        "description": "Integer output representing week day (monday = 1, sunday = 7)",
+        "label": "weekDay",
+        "name": "weekDay",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Enumeration for choosing how reference time (time = 0) should be defined",
+        "label": "zerTim",
+        "name": "zerTim",
+        "type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.ZeroTime",
+        "value": "NY2016"
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Offset that is added to 'time', may be used for computing time in different time zone",
+        "label": "offset",
+        "name": "offset",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0
+      },
+      {
+        "description": "Year when time = 0, used if zerTim=Custom",
+        "label": "yearRef",
+        "max": "lastYear",
+        "min": "firstYear",
+        "name": "yearRef",
+        "type": "Integer",
+        "value": 2016
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sources.CivilTime",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.CivilTime",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Civil time",
+        "label": "y",
+        "name": "y",
+        "type": "Real",
+        "unit": "s"
+      }
+    ],
+    "parameters": []
+  },
+  {
     "type": "Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
     "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
     "label": "",
@@ -3587,6 +5705,280 @@ const presets = [
         "value": 1
       }
     ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sources.Pulse",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Pulse",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Pulse output signal",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time for one period",
+        "label": "period",
+        "min": "Constants.small",
+        "name": "period",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 180
+      },
+      {
+        "description": "Amplitude of pulse",
+        "label": "amplitude",
+        "name": "amplitude",
+        "type": "Real",
+        "value": 1
+      },
+      {
+        "description": "Offset of output signals",
+        "label": "offset",
+        "name": "offset",
+        "type": "Real",
+        "value": 0
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Shift time for output",
+        "label": "shift",
+        "name": "shift",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Width of pulse in fraction of period",
+        "label": "width",
+        "max": 1,
+        "min": "Constants.small",
+        "name": "width",
+        "type": "Real",
+        "unit": "UNITLESS",
+        "value": 0.5
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sources.Ramp",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Ramp",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Ramp output signal",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Duration of ramp (= 0.0 gives a Step)",
+        "label": "duration",
+        "min": "Constants.small",
+        "name": "duration",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 60
+      },
+      {
+        "description": "Height of ramps",
+        "label": "height",
+        "name": "height",
+        "type": "Real",
+        "value": 1
+      },
+      {
+        "description": "Offset of output signal",
+        "label": "offset",
+        "name": "offset",
+        "type": "Real",
+        "value": 0
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Output = offset for time < startTime",
+        "label": "startTime",
+        "name": "startTime",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sources.Sin",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.Sin",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Sine output signal",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#HZ",
+        "description": "Frequency of sine wave",
+        "label": "freqHz",
+        "name": "freqHz",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Frequency",
+        "type": "Real",
+        "unit": "HZ",
+        "value": 0.016666666666666666
+      },
+      {
+        "description": "Amplitude of sine wave",
+        "label": "amplitude",
+        "name": "amplitude",
+        "type": "Real",
+        "value": 1
+      },
+      {
+        "description": "Offset of output signal",
+        "label": "offset",
+        "name": "offset",
+        "type": "Real",
+        "value": 0
+      },
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Phase of sine wave",
+        "label": "phase",
+        "name": "phase",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Angle",
+        "type": "Real",
+        "unit": "DEG",
+        "value": 0
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Output = offset for time < startTime",
+        "label": "startTime",
+        "name": "startTime",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sources.TimeTable",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sources.TimeTable",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "description": "Output with tabulated values",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Table matrix (time = first column is time in seconds, unless timeScale <> 1)",
+        "dimensions": [
+          ":",
+          ":"
+        ],
+        "label": "table[:,:]",
+        "name": "table",
+        "type": "Real",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            120,
+            0
+          ]
+        ]
+      },
+      {
+        "description": "Extrapolation of data outside the definition range",
+        "label": "extrapolation",
+        "name": "extrapolation",
+        "type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.Extrapolation",
+        "value": "Periodic"
+      },
+      {
+        "description": "Offsets of output signals as a vector with length equal to number of table matrix columns less one",
+        "dimensions": [
+          ":"
+        ],
+        "label": "offset[:]",
+        "name": "offset",
+        "type": "Real",
+        "value": [
+          0
+        ]
+      },
+      {
+        "description": "Smoothness of table interpolation",
+        "label": "smoothness",
+        "name": "smoothness",
+        "type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.Smoothness",
+        "value": "LinearSegments"
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#UNITLESS",
+        "description": "Time scale of first table column. Set to 3600 if time in table is in hours",
+        "label": "timeScale",
+        "name": "timeScale",
+        "type": "Real",
+        "unit": "UNITLESS",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Sqrt",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Sqrt",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input to square root function",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with square root of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
   },
   {
     "type": "Buildings.Controls.OBC.CDL.Reals.Subtract",
@@ -3649,6 +6041,813 @@ const presets = [
       }
     ],
     "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.Tan",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.Tan",
+    "label": "",
+    "inputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Input for the tangent function",
+        "label": "u",
+        "name": "u",
+        "type": "Real",
+        "unit": "DEG"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Tangent of the input",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.BooleanExtractSignal",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanExtractSignal",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Boolean input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Boolean signals extracted from the input vector with the extraction scheme specified by the integer vector",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of inputs",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of outputs",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Extracting vector",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "extract[nout]",
+        "name": "extract",
+        "type": "Integer",
+        "value": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.BooleanExtractor",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanExtractor",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Index of input vector element to be extracted out",
+        "label": "index",
+        "name": "index",
+        "type": "Integer"
+      },
+      {
+        "description": "Boolean input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Boolean signal extracted from input vector, u[index]",
+        "label": "y",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of inputs",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be replicated",
+        "label": "u",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with replicated input signal",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of outputs",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.BooleanVectorFilter",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanVectorFilter",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signals from which values are extracted",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with extracted input signals",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Size of input vector",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Size of output vector",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Array mask",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "msk[nin]",
+        "name": "msk",
+        "type": "Boolean",
+        "value": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.BooleanVectorReplicator",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.BooleanVectorReplicator",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be replicated",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with replicated input signal",
+        "dimensions": [
+          "nout",
+          "nin"
+        ],
+        "label": "y[nout,nin]",
+        "name": "y",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Size of input vector",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of row in output",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.IntegerExtractSignal",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerExtractSignal",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Integer input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Integer signals extracted from the input vector with the extraction scheme specified by the integer vector",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of inputs",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of outputs",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Extracting vector",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "extract[nout]",
+        "name": "extract",
+        "type": "Integer",
+        "value": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.IntegerExtractor",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerExtractor",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Index of input vector element to be extracted out",
+        "label": "index",
+        "name": "index",
+        "type": "Integer"
+      },
+      {
+        "description": "Integer input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Integer signal extracted from input vector, u[index]",
+        "label": "y",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of inputs",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be replicated",
+        "label": "u",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with replicated input signal",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of outputs",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.IntegerVectorFilter",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerVectorFilter",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signals from which values are extracted",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with extracted input signals",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Size of input vector",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Size of output vector",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Array mask",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "msk[nin]",
+        "name": "msk",
+        "type": "Boolean",
+        "value": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.IntegerVectorReplicator",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.IntegerVectorReplicator",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be replicated",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with replicated input signal",
+        "dimensions": [
+          "nout",
+          "nin"
+        ],
+        "label": "y[nout,nin]",
+        "name": "y",
+        "type": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Size of input vector",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of row in output",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.RealExtractSignal",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealExtractSignal",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Real input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Real signals extracted from the input vector with the extraction scheme specified by the integer vector",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of inputs",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of outputs",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Extracting vector",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "extract[nout]",
+        "name": "extract",
+        "type": "Integer",
+        "value": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.RealExtractor",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealExtractor",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Index of input vector element to be extracted out",
+        "label": "index",
+        "name": "index",
+        "type": "Integer"
+      },
+      {
+        "description": "Real input signals",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Real signal extracted from input vector, u[index]",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of inputs",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be replicated",
+        "label": "u",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with replicated input signal",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Number of outputs",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.RealVectorFilter",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealVectorFilter",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signals from which values are extracted",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with extracted input signals",
+        "dimensions": [
+          "nout"
+        ],
+        "label": "y[nout]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Size of input vector",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Size of output vector",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Array mask",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "msk[nin]",
+        "name": "msk",
+        "type": "Boolean",
+        "value": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Routing.RealVectorReplicator",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Routing.RealVectorReplicator",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Input signal to be replicated",
+        "dimensions": [
+          "nin"
+        ],
+        "label": "u[nin]",
+        "name": "u",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Output with replicated input signal",
+        "dimensions": [
+          "nout",
+          "nin"
+        ],
+        "label": "y[nout,nin]",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Size of input vector",
+        "label": "nin",
+        "name": "nin",
+        "type": "Integer",
+        "value": 3
+      },
+      {
+        "description": "Number of row in output",
+        "label": "nout",
+        "name": "nout",
+        "type": "Integer",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Utilities.Assert",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Utilities.Assert",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Boolean input that triggers assert when it becomes false",
+        "label": "u",
+        "name": "u",
+        "type": "Boolean"
+      }
+    ],
+    "outputs": [],
+    "parameters": [
+      {
+        "description": "Message written when u becomes false",
+        "label": "message",
+        "name": "message",
+        "type": "String",
+        "value": "CDL assertion violated"
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Utilities.SunRiseSet",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Utilities.SunRiseSet",
+    "label": "",
+    "inputs": [],
+    "outputs": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#HR",
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time of next sunrise",
+        "label": "nextSunRise",
+        "name": "nextSunRise",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "HR"
+      },
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#HR",
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time of next sunset",
+        "label": "nextSunSet",
+        "name": "nextSunSet",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "HR"
+      },
+      {
+        "description": "Output with true if the sun is up",
+        "label": "sunUp",
+        "name": "sunUp",
+        "type": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Latitude",
+        "label": "lat",
+        "name": "lat",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Angle",
+        "type": "Real",
+        "unit": "DEG",
+        "value": 0.7853981633974483
+      },
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#DEG",
+        "cxf_unit": "http://qudt.org/vocab/unit#RAD",
+        "description": "Longitude",
+        "label": "lon",
+        "name": "lon",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Angle",
+        "type": "Real",
+        "unit": "DEG",
+        "value": 0
+      },
+      {
+        "cxf_display_unit": "http://qudt.org/vocab/unit#HR",
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time zone",
+        "label": "timZon",
+        "name": "timZon",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "HR",
+        "value": 0
+      }
+    ]
   },
   {
     "type": "Composite",

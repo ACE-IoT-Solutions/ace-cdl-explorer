@@ -77,8 +77,25 @@ pub fn from_value_with_root(
 }
 fn read(input: &Json, library: &Library, selected: Option<&str>) -> Result<Document, Diagnostic> {
     let index = Index::parse(input)?;
+    let mut array_elements: BTreeMap<String, Vec<(String, String)>> = BTreeMap::new();
+    for candidate in index.nodes.keys() {
+        if candidate.contains('[') || candidate.contains("%5B") || candidate.contains("%5b") {
+            let local = name(candidate);
+            if let (Some((base, _)), Some((owner, _))) =
+                (local.split_once('['), candidate.rsplit_once('.'))
+            {
+                if local.ends_with(']') {
+                    array_elements
+                        .entry(format!("{owner}.{base}"))
+                        .or_default()
+                        .push((candidate.clone(), local));
+                }
+            }
+        }
+    }
     let mut reader = Reader {
         index,
+        array_elements,
         library: library.clone(),
         active: HashSet::new(),
     };
@@ -158,7 +175,7 @@ fn read(input: &Json, library: &Library, selected: Option<&str>) -> Result<Docum
                         .map(str::to_owned)
                         .collect()
                 })
-                .unwrap_or_default();
+                .unwrap_or_else(|| crate::core::enumeration_members(&expanded_class(&id)));
             let e = Enumeration {
                 id: expanded_class(&id).into(),
                 members,
@@ -179,6 +196,7 @@ fn read(input: &Json, library: &Library, selected: Option<&str>) -> Result<Docum
 }
 struct Reader {
     index: Index,
+    array_elements: BTreeMap<String, Vec<(String, String)>>,
     library: Library,
     active: HashSet<String>,
 }
@@ -663,7 +681,7 @@ impl Reader {
             definition.connector(&p.name).is_none_or(|base| {
                 base.data_type != p.data_type
                     || base.direction != p.direction
-                    || base.dimensions != p.dimensions
+                    || !compatible_shape(&base.dimensions, &p.dimensions)
             })
         });
         let changed_parameters = instance.parameters.iter().any(|p| {
@@ -671,7 +689,10 @@ impl Reader {
                 .parameters
                 .iter()
                 .find(|base| base.name == p.name)
-                .is_none_or(|base| base.data_type != p.data_type || base.dimensions != p.dimensions)
+                .is_none_or(|base| {
+                    base.data_type != p.data_type
+                        || !compatible_shape(&base.dimensions, &p.dimensions)
+                })
         });
         let changed_family = origin
             .as_ref()
@@ -777,6 +798,17 @@ impl Reader {
                     ));
             }
         }
+        // Array references may be preserved as u[1] in CXF (§8.6). Element
+        // records participate in wiring without redefining the array interface.
+        for (base, (endpoint, driver)) in endpoints.clone() {
+            if let Some(elements) = self.array_elements.get(&base) {
+                for (candidate, local) in elements {
+                    let mut element = endpoint.clone();
+                    element.connector = local.clone();
+                    endpoints.insert(candidate.clone(), (element, driver));
+                }
+            }
+        }
         let mut added = HashSet::new();
         let mut wires = Vec::new();
         for (left, (a, a_driver)) in &endpoints {
@@ -851,4 +883,13 @@ impl Reader {
         }
         Ok(wires)
     }
+}
+
+// Parameterized extents are instantiated at execution time; replacing a symbolic
+// extent with its numeric value does not create a different elementary interface.
+fn compatible_shape(a: &[Dimension], b: &[Dimension]) -> bool {
+    a.len() == b.len()
+        && a.iter()
+            .zip(b)
+            .all(|(a, b)| !matches!((a,b),(Dimension::Size(a),Dimension::Size(b)) if a!=b))
 }

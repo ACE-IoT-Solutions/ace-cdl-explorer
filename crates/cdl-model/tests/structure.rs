@@ -242,7 +242,7 @@ fn serde_preserves_open_namespaced_annotation_values() {
 }
 
 #[test]
-fn invalid_names_and_zero_dimensions_are_reported() {
+fn invalid_names_are_reported_and_zero_length_arrays_are_permitted() {
     let mut d = fixture();
     d.root.name = "".into();
     assert!(has(&d, DiagnosticCode::InvalidName));
@@ -251,7 +251,7 @@ fn invalid_names_and_zero_dimensions_are_reported() {
     assert!(has(&d, DiagnosticCode::InvalidName));
     let mut d = fixture();
     root(&mut d).inputs[0].dimensions = vec![Dimension::Size(0)];
-    assert!(has(&d, DiagnosticCode::InvalidValue));
+    assert!(!has(&d, DiagnosticCode::InvalidValue));
 }
 #[test]
 fn malformed_unused_classes_and_instance_overrides_are_not_hidden() {

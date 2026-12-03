@@ -89,10 +89,19 @@ impl std::error::Error for Error {}
 pub struct PortHandle {
     program: u64,
     slot: usize,
+    slots: Vec<usize>,
+    shape: Vec<usize>,
+    input_indices: Vec<usize>,
+    writable: bool,
     data_type: DataType,
     input: Option<usize>,
 }
 impl PortHandle {
+    /// Instantiated array dimensions; empty for a scalar or indexed element.
+    pub fn dimensions(&self) -> &[usize] {
+        &self.shape
+    }
+
     /// Declared scalar signal type.
     pub fn data_type(&self) -> &DataType {
         &self.data_type
@@ -139,6 +148,22 @@ impl Program {
             .get(name)
             .cloned()
             .ok_or_else(|| Error::UnknownPort(name.into()))
+    }
+    /// Resolve all scalar elements of a root input in row-major order.
+    pub fn input_elements(&self, name: &str) -> Result<Vec<(String, PortHandle)>, Error> {
+        let base = self.input(name)?;
+        cdl_blocks::element_names(name, base.dimensions())
+            .into_iter()
+            .map(|name| self.input(&name).map(|handle| (name, handle)))
+            .collect()
+    }
+    /// Resolve all scalar elements of a root output in row-major order.
+    pub fn output_elements(&self, name: &str) -> Result<Vec<(String, PortHandle)>, Error> {
+        let base = self.output(name)?;
+        cdl_blocks::element_names(name, base.dimensions())
+            .into_iter()
+            .map(|name| self.output(&name).map(|handle| (name, handle)))
+            .collect()
     }
     /// Resolve a root output once for repeated reads without string lookups.
     pub fn output(&self, name: &str) -> Result<PortHandle, Error> {

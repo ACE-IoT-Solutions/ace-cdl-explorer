@@ -78,14 +78,9 @@ fn effective_defaults(instance: &mut Instance, registry: &Registry) {
         return;
     };
     let config = ConfiguredInstance::new(instance, class, &instance.name);
-    let mut io = SlotAlloc::default();
-    for (slot, port) in class.inputs.iter().chain(&class.outputs).enumerate() {
-        if port.direction == cdl_model::Direction::Input {
-            io.bind_input(&port.name, slot);
-        } else {
-            io.bind_output(&port.name, slot);
-        }
-    }
+    let Ok((io, _)) = SlotAlloc::for_instance(&config) else {
+        return;
+    };
     if registry.build(&config, &io).is_err() {
         return;
     }
@@ -128,7 +123,7 @@ mod tests {
                 .iter()
                 .filter(|(_, class)| class["meta"]["annotations"]["ace:implemented"] == true)
                 .count(),
-            53
+            132
         );
     }
     #[test]

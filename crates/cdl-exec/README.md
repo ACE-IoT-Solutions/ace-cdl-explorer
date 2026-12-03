@@ -102,3 +102,17 @@ and preserves f64 values through JSON using exact decimal strings. The snapshot
 includes input initialization and all mutable block memory. `State::track_output(path, target)` independently
 initializes PI/PID memory for bumpless handover after current inputs are assigned.
 See `docs/controller-state-and-plant-api.md` in the repository for the protocol.
+
+## Array connectors
+
+All 132 bundled core classes can be compiled. Root array handles expose their
+instantiated shape through `PortHandle::dimensions()`. Use `set_values` and
+`get_values` for row-major bulk access, or resolve individual one-based elements
+with `program.input("u[1]")` and `program.output("y[1,2]")`. Bulk writes validate
+every value before changing slots; element writes require every required element
+to be initialized. `input_elements` and `output_elements` enumerate scalar handles
+for CSV or other scalar hosts. Scalar methods retain their existing behavior.
+
+Warning assertions can be drained with `State::take_warnings()`. Checkpoints
+include per-element initialization flags and portable memory for the additional
+stateful blocks. Compile the same document before restoring a snapshot.
