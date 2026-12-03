@@ -2,7 +2,7 @@ use crate::{ConfiguredInstance, Kernel, SlotAlloc};
 use cdl_model::IndexMap;
 use cdl_model::{Annotation, BlockClass, BlockKind, ClassId, Diagnostic, DiagnosticCode, Library};
 
-/// The 43 behavior families supported by the original runtime.
+/// Behavior families supported by the runtime, including legacy aliases.
 pub const LEGACY_NAMES: &[&str] = &[
     "Constant",
     "Add",
@@ -16,6 +16,7 @@ pub const LEGACY_NAMES: &[&str] = &[
     "MultiplyByParameter",
     "Limiter",
     "LimPID",
+    "PID",
     "PIDWithReset",
     "Filter",
     "LimRateLimiter",
@@ -148,7 +149,7 @@ pub struct Registry {
     entries: IndexMap<ClassId, Definition>,
 }
 impl Registry {
-    /// Load authoritative interfaces and the 43 legacy behavior families.
+    /// Load authoritative interfaces and supported behavior families.
     pub fn new(library: Library) -> Self {
         let definitions: Vec<_> = LEGACY_NAMES
             .iter()

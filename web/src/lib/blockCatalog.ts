@@ -1214,7 +1214,7 @@ const declarations = [
     "title": "PID",
     "qualifier": "",
     "group": "Elementary blocks",
-    "implemented": false,
+    "implemented": true,
     "standard": true,
     "description": "A declared CDL block interface.",
     "inputs": "u_m: Real; u_s: Real",
@@ -3299,6 +3299,131 @@ const presets = [
         "name": "k",
         "type": "Real",
         "value": 1
+      }
+    ]
+  },
+  {
+    "type": "Buildings.Controls.OBC.CDL.Reals.PID",
+    "classId": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Reals.PID",
+    "label": "",
+    "inputs": [
+      {
+        "description": "Measurement input signal",
+        "label": "u_m",
+        "name": "u_m",
+        "type": "Real"
+      },
+      {
+        "description": "Setpoint input signal",
+        "label": "u_s",
+        "name": "u_s",
+        "type": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "description": "Actuator output signal",
+        "label": "y",
+        "name": "y",
+        "type": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "description": "Type of controller",
+        "label": "controllerType",
+        "name": "controllerType",
+        "type": "http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.Types.SimpleController",
+        "value": "PI"
+      },
+      {
+        "description": "Lower limit of output",
+        "label": "yMin",
+        "name": "yMin",
+        "type": "Real",
+        "value": 0
+      },
+      {
+        "description": "Upper limit of output",
+        "label": "yMax",
+        "name": "yMax",
+        "type": "Real",
+        "value": 1
+      },
+      {
+        "description": "Set to true for reverse acting, or false for direct acting control action",
+        "label": "reverseActing",
+        "name": "reverseActing",
+        "type": "Boolean",
+        "value": true
+      },
+      {
+        "description": "Gain of controller",
+        "label": "k",
+        "min": "100*Constants.eps",
+        "name": "k",
+        "type": "Real",
+        "value": 1
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time constant of integrator block",
+        "label": "Ti",
+        "min": "100*Constants.eps",
+        "name": "Ti",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0.5
+      },
+      {
+        "description": "Typical range of control error, used for scaling the control error",
+        "label": "r",
+        "min": "100*Constants.eps",
+        "name": "r",
+        "type": "Real",
+        "value": 1
+      },
+      {
+        "description": "Ni*Ti is time constant of anti-windup compensation",
+        "label": "Ni",
+        "min": "100*Constants.eps",
+        "name": "Ni",
+        "type": "Real",
+        "value": 0.9
+      },
+      {
+        "cxf_unit": "http://qudt.org/vocab/unit#SEC",
+        "description": "Time constant of derivative block",
+        "label": "Td",
+        "min": "100*Constants.eps",
+        "name": "Td",
+        "quantity_kind": "http://qudt.org/vocab/quantitykind#Time",
+        "type": "Real",
+        "unit": "s",
+        "value": 0.1
+      },
+      {
+        "description": "The higher Nd, the more ideal the derivative block",
+        "label": "Nd",
+        "min": "100*Constants.eps",
+        "name": "Nd",
+        "type": "Real",
+        "value": 10
+      },
+      {
+        "description": "Initial value of derivative output",
+        "label": "yd_start",
+        "name": "yd_start",
+        "type": "Real",
+        "value": 0
+      },
+      {
+        "description": "Initial value of integrator state",
+        "label": "xi_start",
+        "name": "xi_start",
+        "type": "Real",
+        "value": 0
       }
     ]
   },

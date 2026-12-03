@@ -2,9 +2,10 @@
 
 `cdl-blocks` owns elementary parameter checks and numeric-slot behavior. Its only
 production dependency is `cdl-model`; JSON, wasm, Arrow and simulation stay in hosts.
-The registry implements **52 of 132** pinned CXF-Core classes and all **43 legacy
-behavior families**. Unsupported interfaces remain visible in the catalog with
-`ace:implemented: false` and fail compilation explicitly.
+The registry implements **53 of 132** pinned CXF-Core classes and **44 behavior
+families**, including the original 43 legacy families. `Reals.PID` shares the
+`PIDWithReset` kernel with reset triggering disabled. Unsupported interfaces remain
+visible in the catalog with `ace:implemented: false` and fail compilation explicitly.
 
 Hosts supply the authoritative `Library` to `Registry::new`. Currently
 `cxf::core_library()` loads it; `cdl_compat::pinned_core_library()` remains a convenience

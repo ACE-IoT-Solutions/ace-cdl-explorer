@@ -7,7 +7,7 @@ use std::collections::HashSet;
 fn all_legacy_names_resolve_uniquely() {
     let registry = Registry::new(cdl_compat::pinned_core_library());
     let mut ids = HashSet::new();
-    assert_eq!(LEGACY_NAMES.len(), 43);
+    assert_eq!(LEGACY_NAMES.len(), 44);
     for name in LEGACY_NAMES {
         let definition = registry.legacy(name).unwrap();
         assert_eq!(definition.name(), *name);

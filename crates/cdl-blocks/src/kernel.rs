@@ -142,7 +142,7 @@ enum Op {
     PiWithReset {
         setpoint: Slot,
         measured: Slot,
-        trigger: Slot,
+        trigger: Option<Slot>,
         out: Slot,
         reverse: bool,
         k: f64,
@@ -521,7 +521,7 @@ impl Step for Kernel {
                     0.0
                 };
                 let feedforward = proportional + derivative;
-                let triggered = s[*trigger] != 0.0;
+                let triggered = trigger.is_some_and(|slot| s[slot] != 0.0);
                 if !*trigger_initialized {
                     *previous_trigger = triggered;
                     *trigger_initialized = true;

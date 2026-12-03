@@ -35,7 +35,7 @@ pub(crate) fn check(block: &ConfiguredInstance<'_>, out: &mut Vec<Diagnostic>) {
     }
     for parameter in &block.instance.assignments {
         if matches!(parameter.value, Value::String(_) | Value::Expr(_))
-            && !(name == "PIDWithReset" && parameter.name == "controllerType")
+            && !(matches!(name, "PID" | "PIDWithReset") && parameter.name == "controllerType")
         {
             issue(format!("unsupported parameter value {}", parameter.name));
         }
@@ -75,7 +75,7 @@ pub(crate) fn check(block: &ConfiguredInstance<'_>, out: &mut Vec<Diagnostic>) {
     {
         issue("TriggeredMovingMean requires a positive integer n".into());
     }
-    if name == "PIDWithReset" {
+    if matches!(name, "PID" | "PIDWithReset") {
         let controller = pid_controller_type(block);
         if controller.is_none() {
             issue("controllerType must be P, PI, PD, or PID".into());

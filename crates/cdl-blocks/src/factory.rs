@@ -277,10 +277,14 @@ pub(crate) fn build(block: &ConfiguredInstance<'_>, io: &SlotAlloc) -> Result<Ke
             high: param(block, "yMax", 1.0),
             integral: 0.0,
         }),
-        "PIDWithReset" => Some(Op::PiWithReset {
+        "PID" | "PIDWithReset" => Some(Op::PiWithReset {
             setpoint: input("u_s")?,
             measured: input("u_m")?,
-            trigger: input("trigger")?,
+            trigger: if kind == "PIDWithReset" {
+                Some(input("trigger")?)
+            } else {
+                None
+            },
             out,
             reverse: block.boolean("reverseActing", true),
             k: param(block, "k", 1.0),
@@ -295,7 +299,11 @@ pub(crate) fn build(block: &ConfiguredInstance<'_>, io: &SlotAlloc) -> Result<Ke
             nd: param(block, "Nd", 10.0),
             derivative_x: None,
             derivative_start: param(block, "yd_start", 0.0),
-            reset: param(block, "y_reset", param(block, "xi_start", 0.0)),
+            reset: if kind == "PIDWithReset" {
+                param(block, "y_reset", param(block, "xi_start", 0.0))
+            } else {
+                0.0
+            },
             integral: param(block, "xi_start", 0.0),
             previous_trigger: false,
             trigger_initialized: false,

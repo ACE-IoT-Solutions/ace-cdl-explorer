@@ -156,6 +156,17 @@ const editorialHelp: Record<string, EditorialHelp> = {
       "I_next = clip(I + k·e·Δt/Ti, yMin − k·e, yMax − k·e)"
     ]
   },
+  "PID": {
+    "title": "PID controller",
+    "description": "Selectable P, PI, PD, or PID control with output limits, anti-windup compensation, and an OBC first-order derivative filter.",
+    "settings": "controllerType: P/PI/PD/PID; k: gain; Ti/Td: integral/derivative time; r: error scale; Ni/Nd: anti-windup/derivative filter; yMin/yMax: limits",
+    "equations": [
+      "e = (reverseActing ? u_s − u_m : u_m − u_s)/r",
+      "P = k·e; D = k·Td·(e − x)/(Td/Nd), with dx/dt = (e − x)/(Td/Nd)",
+      "PI/PID: I_next = I + k·Δt/Ti·(e − (y_raw − clip(y_raw))/(k·Ni))",
+      "y = clip(P + (PI/PID ? I : 0) + (PD/PID ? D : 0), yMin, yMax)"
+    ]
+  },
   "PIDWithReset": {
     "title": "PID with output reset",
     "description": "Selectable P, PI, PD, or PID control. A rising trigger resets the integral term when present; derivative action uses an OBC first-order filter.",

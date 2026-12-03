@@ -69,7 +69,10 @@ impl Kernel {
                 }
                 let e = (read(*setpoint)? - read(*measured)?) * if *reverse { 1. } else { -1. }
                     / *scale;
-                let triggered = read(*trigger)? != 0.;
+                let triggered = trigger
+                    .map(|slot| read(slot))
+                    .transpose()?
+                    .is_some_and(|value| value != 0.);
                 let tracked = target - *k * e;
                 if !tracked.is_finite()
                     || ((*k * e + tracked) - target).abs() > 1e-12 * target.abs().max(1.)

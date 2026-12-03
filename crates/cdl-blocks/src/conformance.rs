@@ -79,6 +79,7 @@ pub(crate) fn supported(class: &BlockClass, family: &str) -> bool {
         "Line" => ["x1", "f1", "u", "x2", "f2", "y"]
             .iter()
             .all(|name| real(name)),
+        "PID" => real("u_s") && real("u_m") && real("y"),
         "PIDWithReset" => real("u_s") && real("u_m") && real("y") && boolean("trigger"),
         "Sampler" | "UnitDelay" => real("u") && real("y"),
         "TriggeredSampler" | "TriggeredMovingMean" => real("u") && real("y") && boolean("trigger"),
