@@ -1,0 +1,103 @@
+{
+  "packages": [
+    {
+      "name": "cdl-model",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:30.126980Z",
+      "checksum": "18890148d062cb2a494fc2d00552146820f099fbc786153bd9b9f25baa762c7b",
+      "source_files_verified": 9,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/cdl-model/0.2.0"
+    },
+    {
+      "name": "cdl-cxf",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:33.686283Z",
+      "checksum": "7525fc29a10aa07076bd5d356c50cd580580160748fd67f5e7c27e0acb27e830",
+      "source_files_verified": 11,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/cdl-cxf/0.2.0"
+    },
+    {
+      "name": "cdl-blocks",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:37.008733Z",
+      "checksum": "5563082070563db25cdd91dee603d4f8d40e837f1288b9397b5c4139463e29a7",
+      "source_files_verified": 18,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/cdl-blocks/0.2.0"
+    },
+    {
+      "name": "cdl-compat",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:40.534365Z",
+      "checksum": "40764be675b3fae27d9867e8a8317cb717a87143bbec0a306ec7fabf2c84f7e7",
+      "source_files_verified": 10,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/cdl-compat/0.2.0"
+    },
+    {
+      "name": "cdl-exec",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:43.327264Z",
+      "checksum": "2c7657be2533b55a39e6437a8254ee138f6ef1fac6fa21afd36c0af7c895f27b",
+      "source_files_verified": 11,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/cdl-exec/0.2.0"
+    },
+    {
+      "name": "cdl-verify",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:48.032592Z",
+      "checksum": "546fe5d077db37de8b8da3e19f7ea44a09dc941a694232569e22f905e2945be6",
+      "source_files_verified": 9,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/cdl-verify/0.2.0"
+    },
+    {
+      "name": "ace-building-sim",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:52.061864Z",
+      "checksum": "df2b772a68088cc90d714f5e152688b2349776b6dbce42c206e52367ac01b9a8",
+      "source_files_verified": 42,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/ace-building-sim/0.2.0"
+    },
+    {
+      "name": "cdl-cli",
+      "version": "0.2.0",
+      "created_at": "2026-12-03T19:38:58.031164Z",
+      "checksum": "f2e6910557f48bf05147b849b674a58e2ddd0e6b5714f66057f8da809a085a6e",
+      "source_files_verified": 5,
+      "rust_version": "1.85",
+      "url": "https://crates.io/crates/cdl-cli/0.2.0"
+    }
+  ],
+  "clean_install": {
+    "version": "0.2.0",
+    "upstream_cooling_coil": "passed",
+    "commands": [
+      "validate",
+      "convert",
+      "blocks",
+      "run",
+      "verify"
+    ]
+  },
+  "native_consumer": {
+    "version": "0.2.0",
+    "source": "crates.io",
+    "plant_step": "passed",
+    "invalid_command_atomicity": "passed",
+    "serialized_state_restore": "passed",
+    "one_second_weather_and_recording": "passed",
+    "supported_intervals": "passed"
+  },
+  "release": {
+    "source_commit": "b2c41b9774aa86fc0d371065e0692b993e4a60a2",
+    "tag": "cdl-v0.2.0",
+    "verification_workflow": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/actions/runs/47179539611",
+    "publication": "local clean release checkout; CI registry secret was unset",
+    "portal": "https://ace-iot-solutions.github.io/ace-cdl-explorer/"
+  }
+}

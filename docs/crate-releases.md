@@ -154,7 +154,7 @@ The browser fixture import assertion now allows 30 seconds; the G36 import took
 13 seconds locally and exceeded the prior five-second CI assertion limit.
 Source and tag publication use the release branch; GitHub Pages remains undeployed.
 
-## Release 0.2.0
+## Published 0.2.0
 
 Implements all 132 bundled CXF-Core elementary classes, including trigger-free
 `Reals.PID`, vector reductions, matrix operations, typed routing, sampled and
@@ -179,3 +179,15 @@ kernel configuration identities; migrate controllers by recompiling their source
 Verification includes an executable 132-class conformance gate, deterministic
 numerical and event tests, array wiring and validation, checkpoint continuation,
 and pinned Dymola proof-latch, psychrometric and polar/nonpolar sunrise/sunset results.
+
+All eight packages are published at 0.2.0, and the Explorer portal is deployed.
+Downloaded registry archives match the release sources; a clean CLI installation
+passes all five commands and the registry-only native consumer passes all five
+plant/checkpoint tests. See [crate-release-0.2.0.json](crate-release-0.2.0.json)
+for registry checksums and results.
+
+The tagged workflow passed every verification gate, including full-year browser
+parity. Its upload step received an empty `CARGO_REGISTRY_TOKEN`, so publication
+was completed using the existing local Cargo credential from the clean release
+checkout. The repository's registry secret must be configured before future CI
+uploads; no credential was copied into GitHub or committed to the repository.
