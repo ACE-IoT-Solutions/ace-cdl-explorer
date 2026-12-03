@@ -49,6 +49,12 @@ assert.deepEqual(JSON.parse(validate_json(JSON.stringify(pidWithReset))), [], 'P
 assert.equal(JSON.parse(execute_json(JSON.stringify(pidWithReset),JSON.stringify({u_s:1,u_m:0,trigger:false}),1)).y,0.5)
 console.log('WASM CDL PIDWithReset P passed')
 
+const pid = { ...pidWithReset, block_type:'Buildings.Controls.OBC.CDL.Reals.PID',
+  inputs:pidWithReset.inputs.filter(port => port.name !== 'trigger') }
+assert.deepEqual(JSON.parse(validate_json(JSON.stringify(pid))), [], 'PID P validation')
+assert.equal(JSON.parse(execute_json(JSON.stringify(pid),JSON.stringify({u_s:1,u_m:0}),1)).y,0.5)
+console.log('WASM CDL PID without trigger passed')
+
 const weather = readFileSync(new URL('../web/public/examples/weather_2025.json', import.meta.url), 'utf8')
 for (const file of ['four_pipe_building.json', 'four_pipe_g36.json']) {
   const graph = readFileSync(new URL(`../web/public/examples/${file}`, import.meta.url), 'utf8')
@@ -465,7 +471,7 @@ for (const diagnostic of invalid) {
 const catalog = JSON.parse(block_catalog())
 const standard = Object.entries(catalog.classes).filter(([id]) => id.startsWith('http://data.ashrae.org/S231#Buildings.Controls.OBC.CDL.'))
 assert.equal(standard.length, 132)
-assert.equal(standard.filter(([, value]) => value.meta.annotations['ace:implemented']).length, 52)
+assert.equal(standard.filter(([, value]) => value.meta.annotations['ace:implemented']).length, 53)
 assert.throws(() => cxf_import('{"@context":"https://example.org/remote","@graph":[]}'), error => {
   assert.equal(JSON.parse(String(error))[0].code, 'invalid_document')
   return true
