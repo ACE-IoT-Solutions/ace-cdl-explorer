@@ -153,3 +153,15 @@ All four browser tests pass, including the exact full-year G36 summary compariso
 The browser fixture import assertion now allows 30 seconds; the G36 import took
 13 seconds locally and exceeded the prior five-second CI assertion limit.
 Source and tag publication use the release branch; GitHub Pages remains undeployed.
+
+## Release 0.1.3
+
+Adds execution support for the standard `Reals.PID` class using the existing
+`PIDWithReset` kernel with reset triggering disabled. P, PI, PD and PID modes
+share parameter validation, error scaling, anti-windup and derivative behavior.
+The Explorer palette now offers the standard class, and CXF round trips preserve
+its standard identity without introducing an ACE extension. Existing legacy
+`LimPID` graphs retain their previous behavior.
+
+All eight packages use 0.1.3. Regression coverage includes both control directions,
+saturation and recovery, CXF round trips, output tracking and checkpoint restore.

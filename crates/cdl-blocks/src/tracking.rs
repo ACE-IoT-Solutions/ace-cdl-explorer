@@ -70,7 +70,7 @@ impl Kernel {
                 let e = (read(*setpoint)? - read(*measured)?) * if *reverse { 1. } else { -1. }
                     / *scale;
                 let triggered = trigger
-                    .map(|slot| read(slot))
+                    .map(read)
                     .transpose()?
                     .is_some_and(|value| value != 0.);
                 let tracked = target - *k * e;
