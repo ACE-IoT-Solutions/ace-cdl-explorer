@@ -239,6 +239,6 @@ mod tests {
                 .unwrap_or_else(|e| panic!("{}: {e}", template["id"]));
             count += 1;
         }
-        assert_eq!(count, 59);
+        assert_eq!(count, 60);
     }
 }

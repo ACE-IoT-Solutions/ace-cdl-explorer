@@ -128,7 +128,7 @@ mod tests {
                 .iter()
                 .filter(|(_, class)| class["meta"]["annotations"]["ace:implemented"] == true)
                 .count(),
-            52
+            53
         );
     }
     #[test]
