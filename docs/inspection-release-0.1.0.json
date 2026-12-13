@@ -33,5 +33,28 @@
       "version": "0.1.0",
       "status": "awaiting_registry_authentication"
     }
+  ],
+  "releaseUrl": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-inspect-v0.1.0",
+  "assets": [
+    {
+      "file": "ace-iot-cdl-diagram-0.1.0.tgz",
+      "bytes": 64412,
+      "sha256": "482c9a5b6b9b94b88b09ee0e4f93d03bb22dbd899a5f3fbfcbce50dc72a830f4"
+    },
+    {
+      "file": "ace-iot-cdl-diagram-vue-0.1.0.tgz",
+      "bytes": 15152,
+      "sha256": "9687d4b219ee549662b32fe7310089a11573b65bde9a94153a05ab554c6a3991"
+    },
+    {
+      "file": "ace-iot-cdl-inspector-0.1.0.tgz",
+      "bytes": 393643,
+      "sha256": "14d3f1c17067b5f6f450464d66aa985f6686db2a586ce64e15605cb0efe52459"
+    },
+    {
+      "file": "cdl-inspect-0.1.0.crate",
+      "bytes": 40588,
+      "sha256": "3824a2fba529ad92680664f74e0a7306bb6662fd93517fc1a5c498ddb93ec892"
+    }
   ]
 }

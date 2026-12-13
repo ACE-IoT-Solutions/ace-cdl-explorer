@@ -228,7 +228,9 @@ new inspection crate has its own 0.1.0 lifecycle; it does not change the existin
 runtime family release tags or force execution consumers to upgrade. Registry
 commands are ordinary `cargo publish -p cdl-inspect` and `npm publish <tarball>`
 (diagram first, then Vue and inspector). The native crate was published and verified from a clean registry-only consumer.
-The three npm tarballs are ready; npm publication is awaiting authentication.
+The three npm tarballs are attached to the
+[GitHub release](https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-inspect-v0.1.0)
+with checksums; npm registry publication is awaiting authentication.
 
 ## Acceptance evidence
 
