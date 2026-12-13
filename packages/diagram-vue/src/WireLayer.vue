@@ -7,7 +7,7 @@
     </g>
     <g v-for="(bridge,index) in scene.bridges" :key="`bridge-${index}`" class="wire-bridge">
       <circle :cx="bridge.x" :cy="bridge.y" r="7" fill="var(--cdl-background, #171b24)"/>
-      <path :d="`M${bridge.x} ${bridge.y-7} C${bridge.x+8} ${bridge.y-7} ${bridge.x+8} ${bridge.y+7} ${bridge.x} ${bridge.y+7}`" fill="none" :stroke="color(bridge.unit)" stroke-width="2.5"/>
+      <path :d="`M${bridge.x} ${bridge.y-7} C${bridge.x+8} ${bridge.y-7} ${bridge.x+8} ${bridge.y+7} ${bridge.x} ${bridge.y+7}`" fill="none" :stroke="color(bridge.unit)" stroke-width="2.5" opacity=".9"/>
     </g>
   </svg>
 </template>

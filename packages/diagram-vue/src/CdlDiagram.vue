@@ -24,6 +24,7 @@ function wheel(event:WheelEvent){zoom.value=Math.max(.1,Math.min(3,zoom.value*(e
 function pan(event:PointerEvent){
   if(event.button!==0||(event.target as HTMLElement).closest('button,article'))return
   const element=viewport.value;if(!element)return
+  event.preventDefault()
   element.setPointerCapture(event.pointerId);let x=event.clientX,y=event.clientY
   const move=(e:PointerEvent)=>{element.scrollLeft-=e.clientX-x;element.scrollTop-=e.clientY-y;x=e.clientX;y=e.clientY}
   const stop=()=>{element.removeEventListener('pointermove',move);element.removeEventListener('pointerup',stop);element.removeEventListener('pointercancel',stop)}
@@ -33,6 +34,6 @@ defineExpose({fit})
 </script>
 <style scoped>
 .cdl-diagram{--cdl-background:#171b24;--cdl-surface:#242a38;--cdl-text:#edf0f7;--cdl-muted:#aeb9ca;--cdl-border:#596278;--cdl-accent:#c1d301;color:var(--cdl-text);font:13px system-ui}
-.cdl-diagram nav{display:flex;gap:6px;padding:8px}.cdl-diagram nav button{background:var(--cdl-surface);color:inherit;border:1px solid var(--cdl-border);border-radius:4px;padding:5px 12px;cursor:pointer}.cdl-viewport{overflow:auto;height:var(--cdl-height,600px);background:var(--cdl-background);touch-action:none}.cdl-canvas{position:relative;transform-origin:0 0}.cdl-boundary{position:absolute;width:200px;height:22px;box-sizing:border-box;background:var(--cdl-surface);color:var(--cdl-text);border:1px solid var(--cdl-border);border-radius:5px;padding:2px 6px;font-size:11px;overflow:hidden;white-space:nowrap}
+.cdl-diagram nav{display:flex;gap:6px;padding:8px}.cdl-diagram nav button{background:var(--cdl-surface);color:inherit;border:1px solid var(--cdl-border);border-radius:4px;padding:5px 12px;cursor:pointer}.cdl-viewport{overflow:auto;height:var(--cdl-height,600px);background:var(--cdl-background);touch-action:none;-webkit-user-select:none;user-select:none}.cdl-canvas{position:relative;transform-origin:0 0}.cdl-boundary{position:absolute;width:200px;height:22px;box-sizing:border-box;background:var(--cdl-surface);color:var(--cdl-text);border:1px solid var(--cdl-border);border-radius:5px;padding:2px 6px;font-size:11px;overflow:hidden;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.cdl-diagram *{scroll-behavior:auto;transition:none}}
 </style>

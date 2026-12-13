@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { orthogonalWire, routeWirePoints, wireBridges, type GraphBox } from '../src/lib/graphRouting'
+import { orthogonalWire, routeWirePoints, wireBridges, wireBridgeCrossings, type GraphBox } from '../src/lib/graphRouting'
 
 function clearOf(box:GraphBox,a:{x:number;y:number},b:{x:number;y:number}):boolean {
   const left=box.x-12,right=box.x+box.width+12,top=box.y-12,bottom=box.y+box.height+12
@@ -48,4 +48,12 @@ test('avoids reusing a long vertical track from another signal',()=>{
   const first=routeWirePoints(from,to,{targetLane:176})
   const second=routeWirePoints(from,to,{targetLane:176,source:'signal_b',tracks:[{source:'signal_a',points:first}]})
   assert.notEqual(second.at(-2)?.x,first.at(-2)?.x)
+})
+
+test('bridge ownership follows the vertical signal regardless of connection order',()=>{
+  const vertical={source:'temperature',points:[{x:40,y:0},{x:40,y:100}]}
+  const horizontal={source:'enable',points:[{x:0,y:50},{x:100,y:50}]}
+  assert.deepEqual(wireBridgeCrossings([vertical,horizontal]),[{x:40,y:50,wireIndex:0}])
+  assert.deepEqual(wireBridgeCrossings([horizontal,vertical]),[{x:40,y:50,wireIndex:1}])
+  assert.deepEqual(wireBridgeCrossings([vertical,{...horizontal,source:vertical.source}]),[])
 })

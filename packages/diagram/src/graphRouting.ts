@@ -71,7 +71,13 @@ export function roundedWire(points:GraphPoint[],radius=10):string { return round
 
 /** Crossings between distinct signals get a bridge; branches of one signal remain joined. */
 export function wireBridges(wires:Array<{source:string;points:GraphPoint[]}>):GraphPoint[] {
-  const result:GraphPoint[]=[],seen=new Set<string>()
+  return wireBridgeCrossings(wires).map(({x,y})=>({x,y}))
+}
+
+/** The vertical wire carries the bump; retain its index for signal presentation. */
+export interface WireBridge extends GraphPoint { wireIndex:number }
+export function wireBridgeCrossings(wires:Array<{source:string;points:GraphPoint[]}>):WireBridge[] {
+  const result:WireBridge[]=[],seen=new Set<string>()
   for(let i=0;i<wires.length;i++)for(let j=i+1;j<wires.length;j++){
     if(wires[i].source===wires[j].source)continue
     const first=wires[i].points,second=wires[j].points
@@ -84,7 +90,7 @@ export function wireBridges(wires:Array<{source:string;points:GraphPoint[]}>):Gr
       if(x<=Math.min(h1.x,h2.x)+10||x>=Math.max(h1.x,h2.x)-10)continue
       if(y<=Math.min(v1.y,v2.y)+10||y>=Math.max(v1.y,v2.y)-10)continue
       const key=`${Math.round(x)}:${Math.round(y)}`
-      if(!seen.has(key)){seen.add(key);result.push({x,y})}
+      if(!seen.has(key)){seen.add(key);result.push({x,y,wireIndex:vertical?i:j})}
     }
   }
   return result

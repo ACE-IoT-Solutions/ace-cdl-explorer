@@ -38,3 +38,22 @@ test('elementary roots render their real identity and typed array anchors',()=>{
  assert.equal(scene.nodes.length,1);assert.equal(scene.nodes[0].id,JSON.stringify(['source']))
  assert.equal(scene.nodes[0].outputs[2].id,JSON.stringify(['source','y[2]']))
 })
+
+test('a vertical bridge keeps its own unit and color across a differently typed horizontal wire',()=>{
+ const real={name:'y',type:'Real' as const,unit:'°C'},logical={name:'y',type:'Boolean' as const}
+ const crossing:Block={name:'crossing',block_type:'Composite',category:'composite',blocks:[
+  {name:'temperature',block_type:'Constant',outputs:[real]},
+  {name:'enable',block_type:'Constant',outputs:[logical]},
+  {name:'temperatureSink',block_type:'Gain',inputs:[{...real,name:'u'}]},
+  {name:'enableSink',block_type:'Pre',inputs:[{...logical,name:'u'}]},
+ ],connections:[{from:'temperature.y',to:'temperatureSink.u'},{from:'enable.y',to:'enableSink.u'}]}
+ const positions={temperature:{x:0,y:0},enable:{x:300,y:100},temperatureSink:{x:800,y:300},enableSink:{x:1200,y:100}}
+ for(const connections of [crossing.connections,[...crossing.connections!].reverse()]){
+  const scene=buildDiagram({...crossing,connections},{savedPositions:positions})
+  assert(scene.bridges.length>0,'fixture must contain a crossing')
+  for(const bridge of scene.bridges){
+   assert.equal(bridge.unit,'°C')
+   assert.equal(bridge.color,'#ff9d72')
+  }
+ }
+})

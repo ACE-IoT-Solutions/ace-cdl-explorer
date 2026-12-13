@@ -47,6 +47,41 @@ try {
    }))
  }))
  assert(anchorsMatch,'Viewer connector dots must coincide with upstream scene anchors')
+ const bridgeColorsMatch=await page.locator('.edge-layer').evaluate(svg=>{
+  const wires=[...svg.querySelectorAll(':scope > g:not(.wire-bridge) > path')]
+  const bridges=[...svg.querySelectorAll('.wire-bridge')]
+  return bridges.length>0&&bridges.every(bridge=>{
+   const circle=bridge.querySelector('circle'),bump=bridge.querySelector('path')
+   const x=Number(circle.getAttribute('cx')),y=Number(circle.getAttribute('cy'))
+   const vertical=wires.find(path=>path.isPointInStroke(new DOMPoint(x,y-8))&&path.isPointInStroke(new DOMPoint(x,y+8)))
+   return vertical&&getComputedStyle(bump).stroke===getComputedStyle(vertical).stroke&&getComputedStyle(bump).opacity===getComputedStyle(vertical).opacity
+  })
+ })
+ assert(bridgeColorsMatch,'Bridge strokes must keep the color and opacity of their vertical wire')
+ // Start a real drag on a boundary label: it should pan, never select text,
+ // including when pointer capture carries the drag outside the viewport.
+ const viewport=page.locator('.cdl-viewport')
+ const boundary=page.locator('.cdl-boundary').first()
+ await boundary.scrollIntoViewIfNeeded()
+ await page.evaluate(()=>window.getSelection()?.removeAllRanges())
+ const label=await boundary.boundingBox();assert(label)
+ const panBefore=await viewport.evaluate(element=>({x:element.scrollLeft,y:element.scrollTop}))
+ await page.mouse.move(label.x+10,label.y+label.height/2)
+ await page.mouse.down()
+ await page.mouse.move(label.x-110,label.y-70,{steps:12})
+ await page.mouse.up()
+ const panAfter=await viewport.evaluate(element=>({x:element.scrollLeft,y:element.scrollTop}))
+ assert(panAfter.x>panBefore.x||panAfter.y>panBefore.y,'Dragging must pan the diagram')
+ assert.equal(await page.evaluate(()=>window.getSelection()?.toString()??''),'','Panning must not select diagram text')
+ // Dragging directly across a block title also must not start text selection.
+ const title=page.locator('.cdl-node strong').first()
+ await title.scrollIntoViewIfNeeded()
+ const titleBox=await title.boundingBox();assert(titleBox)
+ await page.mouse.move(titleBox.x+2,titleBox.y+titleBox.height/2)
+ await page.mouse.down()
+ await page.mouse.move(titleBox.x+titleBox.width-2,titleBox.y+titleBox.height/2,{steps:10})
+ await page.mouse.up()
+ assert.equal(await page.evaluate(()=>window.getSelection()?.toString()??''),'','Block labels must not become text selections')
  await page.locator('.cdl-node').first().focus();await page.keyboard.press('Enter')
  await page.getByText(/Selection: \[/).waitFor()
  const before=await page.locator('.cdl-canvas').evaluate(element=>({style:element.getAttribute('style'),paths:[...element.querySelectorAll('path')].map(p=>p.getAttribute('d')),selection:element.querySelector('.selected')?.getAttribute('aria-label')}))
@@ -67,9 +102,9 @@ try {
  await page.getByRole('button',{name:'Back',exact:true}).click()
  await page.getByRole('button',{name:'Open composite'}).waitFor()
  assert.deepEqual(errors,[])
- const evidence={browser:browser.version(),method:`Production Vite build installed from ${registryMode?'npm registry packages':'npm tarballs'} outside source tree. Chromium worker initialization, keyboard selection, 10 telemetry updates, theme, narrow viewport and reduced motion.`,workerLoadAndInspectionMs,telemetry10UpdatesMs,packages:packages.map(({tarball,...record})=>record)}
+ const evidence={browser:browser.version(),method:`Production Vite build installed from ${registryMode?'npm registry packages':'npm tarballs'} outside source tree. Chromium worker initialization, keyboard selection, bridge stroke colors, drag panning without text selection, 10 telemetry updates, theme, narrow viewport and reduced motion.`,workerLoadAndInspectionMs,telemetry10UpdatesMs,packages:packages.map(({tarball,...record})=>record)}
  writeFileSync(join(root,registryMode?'docs/registry-consumer-evidence.json':'docs/consumer-evidence.json'),JSON.stringify(evidence,null,2)+'\n')
- console.log(`Clean ${registryMode?'registry':'tarball'} consumer: production worker WASM, keyboard selection, stable telemetry geometry/camera, themes and narrow viewport passed.`)
+ console.log(`Clean ${registryMode?'registry':'tarball'} consumer: production worker WASM, bridge colors, panning without text selection, keyboard selection, stable telemetry geometry/camera, themes and narrow viewport passed.`)
 }finally{
  await browser?.close();server?.httpServer.close();rmSync(temporary,{recursive:true,force:true})
 }

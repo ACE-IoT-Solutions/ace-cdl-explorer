@@ -240,6 +240,14 @@ The three npm tarballs are attached to the
 with checksums. All three are also published on npm; unauthenticated downloads
 and a clean registry-only production consumer have been verified.
 
+## Unreleased corrections
+
+The shared viewer suppresses browser text selection inside its pan viewport and
+prevents the native selection gesture when panning starts. Wire bridges retain
+the vertical wire's identity, color and opacity instead of borrowing the crossed
+horizontal wire's color. Browser consumer checks exercise both regressions.
+These corrections are committed in source and await an npm patch release.
+
 ## Acceptance evidence
 
 - Existing graph suite: 224 tests passed through package imports, including layout,

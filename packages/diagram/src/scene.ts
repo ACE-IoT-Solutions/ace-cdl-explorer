@@ -1,7 +1,7 @@
 import { edgeEndpoints, layoutFor, type Block, type Connector } from './types.js'
 import { expandedConnectors } from './arrayPorts.js'
 import { blockEquations } from './blockHelp.js'
-import { routeWirePoints, roundedWire, wireBridges, type GraphBox, type GraphPoint, type RoutedTrack } from './graphRouting.js'
+import { routeWirePoints, roundedWire, wireBridgeCrossings, type GraphBox, type GraphPoint, type RoutedTrack } from './graphRouting.js'
 import { resolveSignalUnits, signalColor } from './signalUnits.js'
 
 export const geometryVersion = 'explorer-1'
@@ -122,12 +122,9 @@ let visibleEdges:VisibleEdge[]=(()=>{
   }).filter((edge):edge is VisibleEdge=>edge!==null)
 })()
 const visibleUnits=[...new Set(visibleEdges.map(edge=>edge.unit))].sort()
-const makeBridges=(edges:VisibleEdge[])=>wireBridges(edges).map(bridge=>{
-  const horizontal=edges.find(edge=>edge.points.some((point,index)=>{
-    const next=edge.points[index+1]
-    return next&&Math.abs(point.y-next.y)<.5&&Math.abs(point.y-bridge.y)<.5&&bridge.x>Math.min(point.x,next.x)&&bridge.x<Math.max(point.x,next.x)
-  }))
-  return {...bridge,unit:horizontal?.unit,color:signalColor(horizontal?.unit)}
+const makeBridges=(edges:VisibleEdge[])=>wireBridgeCrossings(edges).map(({x,y,wireIndex})=>{
+  const unit=edges[wireIndex].unit
+  return {x,y,unit,color:signalColor(unit)}
 })
 let bridges=makeBridges(visibleEdges)
 
