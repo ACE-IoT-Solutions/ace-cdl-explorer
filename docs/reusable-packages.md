@@ -1,10 +1,11 @@
 # Reusable CDL inspection and diagrams
 
 This extraction implements the request in `ace-ng-bms/docs/upstream-cdl-packaging-spec.md`.
-The explorer consumes the shared package implementations. Diagram and Vue version 0.1.1 are prepared for patch publication.
+The explorer consumes the shared package implementations. Diagram and Vue version 0.1.1 are published on npm.
 The inspector npm wrapper and native crate remain published at version 0.1.0. Public tarball downloads match
 the tested release artifacts, and a standalone registry-only consumer passes.
-See the [release record](inspection-release-0.1.0.json).
+See the [0.1.1 diagram release record](diagram-release-0.1.1.json) and
+[0.1.0 inspection release record](inspection-release-0.1.0.json).
 
 | Package | Published version | Responsibility |
 | --- | --- | --- |
@@ -51,7 +52,8 @@ npm install --save-exact @ace-iot/cdl-diagram@0.1.1 @ace-iot/cdl-diagram-vue@0.1
 
 For vendoring, install all three release tarballs together. `check:consumer`
 tests that path in a temporary directory outside the repository. After publishing,
-`npm run check:npm-release` verifies unauthenticated registry downloads against the
+`npm run check:npm-release -- docs/diagram-release-0.1.1.json` verifies
+unauthenticated registry downloads against the
 release checksums; `npm run check:registry-consumer` installs from registry package
 coordinates and tests the production viewer and worker WASM. No sibling checkout,
 npm path override, source alias or CDN is required by the installed app.
@@ -210,7 +212,7 @@ scripts or runtime CDN. The library performs no controller execution.
 
 ## Compatibility and release policy
 
-| Input/consumer | Inspection 0.1.0 / npm 0.1.0 |
+| Input/consumer | Inspection 0.1.0 / diagrams 0.1.1 |
 | --- | --- |
 | BMS 0.1.2-generated compacted CXF AHU + VAV 01/02/03 | Tested; canonical metadata and native/WASM output agree; zero diagnostics on captured fixtures |
 | Current Rust 0.2.0 canonical CXF, typed/array connectors and parameter expressions | Supported by the same parser/projection as explorer |
@@ -246,7 +248,11 @@ The shared viewer suppresses browser text selection inside its pan viewport and
 prevents the native selection gesture when panning starts. Wire bridges retain
 the vertical wire's identity, color and opacity instead of borrowing the crossed
 horizontal wire's color. Browser consumer checks exercise both regressions.
-These corrections are the scope of the diagram and Vue 0.1.1 patch release.
+These corrections are published in diagram and Vue 0.1.1. The
+[GitHub patch release](https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-diagram-v0.1.1)
+includes the two vendoring tarballs and checksums;
+[registry consumer evidence](diagram-registry-consumer-0.1.1.json) verifies the
+production browser behavior. Inspectors remain at 0.1.0.
 
 ## Acceptance evidence
 

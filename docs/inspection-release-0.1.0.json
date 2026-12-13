@@ -74,7 +74,7 @@
   ],
   "npmRegistryConsumer": {
     "passed": true,
-    "evidence": "registry-consumer-evidence.json",
+    "evidence": "registry-consumer-0.1.0.json",
     "verifiedAt": "2026-12-13T19:12:08.989171+00:00"
   }
 }

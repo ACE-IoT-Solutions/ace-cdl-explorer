@@ -1,0 +1,52 @@
+{
+  "sourceCommit": "1afb216f7a0198368bd8660d43d81cdefcb92c58",
+  "sourceTag": "cdl-diagram-v0.1.1",
+  "sourceUrl": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/tree/cdl-diagram-v0.1.1",
+  "releaseUrl": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-diagram-v0.1.1",
+  "changes": [
+    "Suppress native text selection while dragging or panning diagram content",
+    "Use vertical wire identity, color and opacity for crossing bridges"
+  ],
+  "viewSchemaVersion": 1,
+  "geometryVersion": "explorer-1",
+  "compatibleInspectorVersion": "0.1.0",
+  "npm": [
+    {
+      "name": "@ace-iot/cdl-diagram",
+      "version": "0.1.1",
+      "status": "published",
+      "url": "https://www.npmjs.com/package/@ace-iot/cdl-diagram/v/0.1.1",
+      "tarball": "https://registry.npmjs.org/@ace-iot/cdl-diagram/-/cdl-diagram-0.1.1.tgz",
+      "integrity": "sha512-z2gI+epzvjFCmHuZkzZo7miIh1fRUupPQvbXRNrVN7UmnHrpwIlZJ27dtv86ia5HyuXyfr8GOOBRVYoMCdGvnw==",
+      "sha256": "0b07a20d51168f79b8ae0ebbdfc3f39d45fa3e0a4352edd154a8ae0f6c683666",
+      "publicDownloadVerified": true
+    },
+    {
+      "name": "@ace-iot/cdl-diagram-vue",
+      "version": "0.1.1",
+      "status": "published",
+      "url": "https://www.npmjs.com/package/@ace-iot/cdl-diagram-vue/v/0.1.1",
+      "tarball": "https://registry.npmjs.org/@ace-iot/cdl-diagram-vue/-/cdl-diagram-vue-0.1.1.tgz",
+      "integrity": "sha512-1QnK0p+ydx8d8OUAtnwfPWNokeiwrsYCkbB5n3+B9SU8wq8GnMghvQMslCzoza3Y8FvfJt0rrO5rjvb8+g2HEQ==",
+      "sha256": "1c1952220dc833e1f0c2fc06705d3b1e98b8491ee658dbd9e499a2cda7d3f651",
+      "publicDownloadVerified": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "ace-iot-cdl-diagram-0.1.1.tgz",
+      "bytes": 64434,
+      "sha256": "0b07a20d51168f79b8ae0ebbdfc3f39d45fa3e0a4352edd154a8ae0f6c683666"
+    },
+    {
+      "file": "ace-iot-cdl-diagram-vue-0.1.1.tgz",
+      "bytes": 15203,
+      "sha256": "1c1952220dc833e1f0c2fc06705d3b1e98b8491ee658dbd9e499a2cda7d3f651"
+    }
+  ],
+  "npmRegistryConsumer": {
+    "passed": true,
+    "evidence": "diagram-registry-consumer-0.1.1.json",
+    "verifiedAt": "2026-12-13T19:34:00.655084+00:00"
+  }
+}

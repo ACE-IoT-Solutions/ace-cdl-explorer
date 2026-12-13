@@ -1,18 +1,18 @@
 {
   "browser": "160.0.8195.19",
-  "method": "Production Vite build installed from npm registry packages outside source tree. Chromium worker initialization, keyboard selection, 10 telemetry updates, theme, narrow viewport and reduced motion.",
-  "workerLoadAndInspectionMs": 138.61020800000006,
-  "telemetry10UpdatesMs": 332.82124999999996,
+  "method": "Production Vite build installed from npm registry packages outside source tree. Chromium worker initialization, keyboard selection, bridge stroke colors, drag panning without text selection, 10 telemetry updates, theme, narrow viewport and reduced motion.",
+  "workerLoadAndInspectionMs": 140.35504199999968,
+  "telemetry10UpdatesMs": 356.7655410000002,
   "packages": [
     {
       "name": "@ace-iot/cdl-diagram",
-      "version": "0.1.0",
-      "integrity": "sha512-Al6PycICqoSnNzKCB+HVpIpJ/zKtzZ8upiMUhOYBusBMpUDSVM6kCJExi0MeB2KaCMMaVPKizMpbTwgfTfW7pQ=="
+      "version": "0.1.1",
+      "integrity": "sha512-z2gI+epzvjFCmHuZkzZo7miIh1fRUupPQvbXRNrVN7UmnHrpwIlZJ27dtv86ia5HyuXyfr8GOOBRVYoMCdGvnw=="
     },
     {
       "name": "@ace-iot/cdl-diagram-vue",
-      "version": "0.1.0",
-      "integrity": "sha512-T5BfjQQClNlCTzXZ/APpcf2QrOFiqV7NbF+C6Zby3hxalcUCoQg0FMVXqL0xvryzB6cJiaOJ0bGJkGRMA9xctQ=="
+      "version": "0.1.1",
+      "integrity": "sha512-1QnK0p+ydx8d8OUAtnwfPWNokeiwrsYCkbB5n3+B9SU8wq8GnMghvQMslCzoza3Y8FvfJt0rrO5rjvb8+g2HEQ=="
     },
     {
       "name": "@ace-iot/cdl-inspector",
