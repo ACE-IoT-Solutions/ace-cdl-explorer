@@ -1,6 +1,6 @@
 {
   "name": "@ace-iot/cdl-diagram",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Framework independent CDL diagram geometry, routing and symbols",
   "license": "SEE LICENSE IN LICENSE",

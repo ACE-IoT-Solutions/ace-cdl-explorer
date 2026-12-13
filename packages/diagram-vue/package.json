@@ -1,6 +1,6 @@
 {
   "name": "@ace-iot/cdl-diagram-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Read-only Vue 3 CDL diagrams",
   "license": "SEE LICENSE IN LICENSE",
@@ -29,7 +29,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@ace-iot/cdl-diagram": "0.1.0"
+    "@ace-iot/cdl-diagram": "0.1.1"
   },
   "peerDependencies": {
     "vue": "^3.5.0"

@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {setTimeout as delay} from 'node:timers/promises'
-const recordUrl=new URL('../docs/inspection-release-0.1.0.json',import.meta.url)
+const recordUrl=process.argv[2]?pathToFileURL(resolve(process.argv[2])):new URL('../docs/inspection-release-0.1.0.json',import.meta.url)
 const release=JSON.parse(readFileSync(recordUrl,'utf8'))
 for(const entry of release.npm){
  let metadata,archive

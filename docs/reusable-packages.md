@@ -1,15 +1,15 @@
 # Reusable CDL inspection and diagrams
 
 This extraction implements the request in `ace-ng-bms/docs/upstream-cdl-packaging-spec.md`.
-The explorer consumes the shared package implementations. The three npm packages
-and `cdl-inspect` are published at version 0.1.0. Public tarball downloads match
+The explorer consumes the shared package implementations. Diagram and Vue version 0.1.1 are prepared for patch publication.
+The inspector npm wrapper and native crate remain published at version 0.1.0. Public tarball downloads match
 the tested release artifacts, and a standalone registry-only consumer passes.
 See the [release record](inspection-release-0.1.0.json).
 
 | Package | Published version | Responsibility |
 | --- | --- | --- |
-| `@ace-iot/cdl-diagram` | 0.1.0 | DOM-free graph types, array ports, layout, geometry, router, bridges, symbols, signal presentation |
-| `@ace-iot/cdl-diagram-vue` | 0.1.0 | Vue 3 read-only viewer and shared node, symbol and wire rendering |
+| `@ace-iot/cdl-diagram` | 0.1.1 | DOM-free graph types, array ports, layout, geometry, router, bridges, symbols, signal presentation |
+| `@ace-iot/cdl-diagram-vue` | 0.1.1 | Vue 3 read-only viewer and shared node, symbol and wire rendering |
 | `@ace-iot/cdl-inspector` | 0.1.0 | Independent asynchronous inspection WASM instances, loader, WASM and declarations |
 | `cdl-inspect` | 0.1.0 | Native/WASM inspection, authoritative catalog and editor projection |
 
@@ -46,7 +46,7 @@ npm pack ./packages/inspector
 Install the published packages directly:
 
 ```sh
-npm install --save-exact @ace-iot/cdl-diagram@0.1.0 @ace-iot/cdl-diagram-vue@0.1.0 @ace-iot/cdl-inspector@0.1.0
+npm install --save-exact @ace-iot/cdl-diagram@0.1.1 @ace-iot/cdl-diagram-vue@0.1.1 @ace-iot/cdl-inspector@0.1.0
 ```
 
 For vendoring, install all three release tarballs together. `check:consumer`
@@ -240,13 +240,13 @@ The three npm tarballs are attached to the
 with checksums. All three are also published on npm; unauthenticated downloads
 and a clean registry-only production consumer have been verified.
 
-## Unreleased corrections
+## Diagram and Vue 0.1.1 corrections
 
 The shared viewer suppresses browser text selection inside its pan viewport and
 prevents the native selection gesture when panning starts. Wire bridges retain
 the vertical wire's identity, color and opacity instead of borrowing the crossed
 horizontal wire's color. Browser consumer checks exercise both regressions.
-These corrections are committed in source and await an npm patch release.
+These corrections are the scope of the diagram and Vue 0.1.1 patch release.
 
 ## Acceptance evidence
 
