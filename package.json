@@ -11,7 +11,9 @@
     "test:packages": "tsx --test packages/diagram/tests/*.test.ts",
     "dev": "npm run build:packages && npm run dev -w ace-cdl-explorer",
     "check:inspector": "node scripts/check-inspector.mjs",
-    "check:consumer": "node scripts/check-package-consumer.mjs"
+    "check:consumer": "node scripts/check-package-consumer.mjs",
+    "check:registry-consumer": "node scripts/check-package-consumer.mjs --registry",
+    "check:npm-release": "node scripts/check-npm-release.mjs"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",

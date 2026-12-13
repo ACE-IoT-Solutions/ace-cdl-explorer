@@ -9,10 +9,18 @@ import {createRequire} from 'node:module'
 import {chromium} from '@playwright/test'
 const root=resolve(import.meta.dirname,'..'),temporary=mkdtempSync(join(tmpdir(),'cdl-consumer-'))
 const command=(cmd,args,cwd=root)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:10*1024*1024})
+const registryMode=process.argv.includes('--registry')
 let server,browser
 try {
  const packages=[]
  for(const folder of ['diagram','diagram-vue','inspector']){
+  if(registryMode){
+   const local=JSON.parse(readFileSync(join(root,'packages',folder,'package.json'),'utf8'))
+   const published=JSON.parse(command('npm',['view',`${local.name}@${local.version}`,'--json']))
+   assert.equal(published.version,local.version)
+   packages.push({name:published.name,version:published.version,integrity:published.dist.integrity,tarball:`${published.name}@${published.version}`})
+   continue
+  }
   const result=JSON.parse(command('npm',['pack',`./packages/${folder}`,'--pack-destination',temporary,'--json']))[0]
   for(const file of result.files)assert(!file.path.includes('node_modules'))
   packages.push({name:result.name,version:result.version,packedBytes:result.size,unpackedBytes:result.unpackedSize,tarball:join(temporary,result.filename)})
@@ -59,9 +67,9 @@ try {
  await page.getByRole('button',{name:'Back',exact:true}).click()
  await page.getByRole('button',{name:'Open composite'}).waitFor()
  assert.deepEqual(errors,[])
- const evidence={browser:browser.version(),method:'Production Vite build installed from npm tarballs outside source tree. Chromium worker initialization, keyboard selection, 10 telemetry updates, theme, narrow viewport and reduced motion.',workerLoadAndInspectionMs,telemetry10UpdatesMs,packages:packages.map(({tarball,...record})=>record)}
- writeFileSync(join(root,'docs/consumer-evidence.json'),JSON.stringify(evidence,null,2)+'\n')
- console.log('Clean tarball consumer: production worker WASM, keyboard selection, stable telemetry geometry/camera, themes and narrow viewport passed.')
+ const evidence={browser:browser.version(),method:`Production Vite build installed from ${registryMode?'npm registry packages':'npm tarballs'} outside source tree. Chromium worker initialization, keyboard selection, 10 telemetry updates, theme, narrow viewport and reduced motion.`,workerLoadAndInspectionMs,telemetry10UpdatesMs,packages:packages.map(({tarball,...record})=>record)}
+ writeFileSync(join(root,registryMode?'docs/registry-consumer-evidence.json':'docs/consumer-evidence.json'),JSON.stringify(evidence,null,2)+'\n')
+ console.log(`Clean ${registryMode?'registry':'tarball'} consumer: production worker WASM, keyboard selection, stable telemetry geometry/camera, themes and narrow viewport passed.`)
 }finally{
  await browser?.close();server?.httpServer.close();rmSync(temporary,{recursive:true,force:true})
 }

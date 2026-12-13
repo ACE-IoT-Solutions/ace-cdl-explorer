@@ -1,12 +1,12 @@
 # Reusable CDL inspection and diagrams
 
 This extraction implements the request in `ace-ng-bms/docs/upstream-cdl-packaging-spec.md`.
-The explorer consumes the shared package implementations. `cdl-inspect` 0.1.0 is published on crates.io. npm publication is
-awaiting registry authentication; the npm coordinates below are prepared versions,
-not a claim that these names have been uploaded or reserved. See the
-[release record](inspection-release-0.1.0.json).
+The explorer consumes the shared package implementations. The three npm packages
+and `cdl-inspect` are published at version 0.1.0. Public tarball downloads match
+the tested release artifacts, and a standalone registry-only consumer passes.
+See the [release record](inspection-release-0.1.0.json).
 
-| Package | Prepared version | Responsibility |
+| Package | Published version | Responsibility |
 | --- | --- | --- |
 | `@ace-iot/cdl-diagram` | 0.1.0 | DOM-free graph types, array ports, layout, geometry, router, bridges, symbols, signal presentation |
 | `@ace-iot/cdl-diagram-vue` | 0.1.0 | Vue 3 read-only viewer and shared node, symbol and wire rendering |
@@ -43,11 +43,18 @@ npm pack ./packages/diagram-vue
 npm pack ./packages/inspector
 ```
 
-Install all three tarballs together before registry publication. `check:consumer`
-does exactly this in a temporary directory outside the repository, using only the
-archives and registry dependencies. It builds the example and runs Chromium
-against production assets, including inspection in a module worker. No sibling
-checkout, npm path override, source alias or CDN is required by the installed app.
+Install the published packages directly:
+
+```sh
+npm install --save-exact @ace-iot/cdl-diagram@0.1.0 @ace-iot/cdl-diagram-vue@0.1.0 @ace-iot/cdl-inspector@0.1.0
+```
+
+For vendoring, install all three release tarballs together. `check:consumer`
+tests that path in a temporary directory outside the repository. After publishing,
+`npm run check:npm-release` verifies unauthenticated registry downloads against the
+release checksums; `npm run check:registry-consumer` installs from registry package
+coordinates and tests the production viewer and worker WASM. No sibling checkout,
+npm path override, source alias or CDN is required by the installed app.
 
 The root npm workspace owns `package-lock.json`. Run `npm ci` at the repository
 root; build shared packages before running web scripts directly. `npm run dev`
@@ -230,7 +237,8 @@ commands are ordinary `cargo publish -p cdl-inspect` and `npm publish <tarball>`
 (diagram first, then Vue and inspector). The native crate was published and verified from a clean registry-only consumer.
 The three npm tarballs are attached to the
 [GitHub release](https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-inspect-v0.1.0)
-with checksums; npm registry publication is awaiting authentication.
+with checksums. All three are also published on npm; unauthenticated downloads
+and a clean registry-only production consumer have been verified.
 
 ## Acceptance evidence
 
@@ -253,6 +261,9 @@ with checksums; npm registry publication is awaiting authentication.
   [consumer-evidence.json](consumer-evidence.json). The telemetry browser timing
   includes Playwright clicks/paint; it is not a pure rendering benchmark. Node
   timings are single-run observations, not statistical performance guarantees.
+- The published npm packages passed `check:registry-consumer`;
+  [registry-consumer-evidence.json](registry-consumer-evidence.json) records the
+  browser result and registry integrity hashes.
 - The native crate archive also passed `cargo package` verification using the
   published CDL 0.2.0 registry dependencies.
 - Before registry release, repeat checks from a clean checkout and record the release commit/tag
