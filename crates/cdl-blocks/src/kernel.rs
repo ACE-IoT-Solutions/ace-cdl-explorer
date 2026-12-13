@@ -349,6 +349,34 @@ impl Kernel {
         }
     }
 
+    /// Whether this periodic sampler will fire on the next step.
+    /// Hosts use this to evaluate continuous pre-reinitialization values once at a clock event.
+    pub fn periodic_sample_event(&self, dt: f64) -> bool {
+        matches!(&self.op, Op::Sampler { elapsed, period, initialized: true, .. } if elapsed + dt + 1e-9 >= *period)
+    }
+
+    /// Suppress a continuous-state reinitialization in an event-preview copy only.
+    /// Modelica samples the left-limit continuous state before applying `reinit`.
+    pub fn suppress_reinitialization(&mut self, slots: &[f64]) {
+        if let Op::PiWithReset { trigger, previous_trigger, trigger_initialized: true, .. } = &mut self.op {
+            *previous_trigger = trigger.is_some_and(|slot| slots[slot] != 0.0);
+        }
+    }
+
+    /// Execute with a periodic sampler's input taken from the continuous event preview.
+    /// All other kernels use their ordinary inputs and update exactly once.
+    pub fn step_with_sample_preview(&mut self, slots: &mut [f64], preview: &[f64], ctx: &StepCtx) -> Result<(), KernelError> {
+        let input = match &self.op {
+            Op::Sampler { a, .. } if self.periodic_sample_event(ctx.dt()) => Some(*a),
+            _ => None,
+        };
+        let saved = input.map(|slot| (slot, slots[slot]));
+        if let Some(slot) = input { slots[slot] = preview[slot]; }
+        let result = self.step(slots, ctx);
+        if let Some((slot, value)) = saved { slots[slot] = value; }
+        result
+    }
+
     /// Whether initialization permanently determines this kernel's output.
     /// Compilers may omit such kernels from the stepping loop after initialization.
     pub fn is_constant(&self) -> bool {

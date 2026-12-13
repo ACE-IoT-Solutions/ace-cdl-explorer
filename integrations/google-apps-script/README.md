@@ -93,3 +93,28 @@ consent again if collection is later enabled on the same origin. Changing to a
 different participant starts a fresh round; existing round identity is not
 rewritten. Browser reset of learning history retains the separately saved email;
 use **Change email** to forget the saved participant.
+
+## Diagnose missing results without submitting a test contact
+
+A completed `doPost` execution is not a storage receipt: this handler returns a
+JSON error from its catch block, and the website cannot read that JSON in
+`no-cors` mode. The default results tab is **CDL Quiz Results**, which may differ
+from the tab currently visible in the workbook.
+
+Add [Diagnostics.gs](Diagnostics.gs) as another file in the existing Apps Script
+project and run `diagnoseQuizResults` from the editor. It prints the actual bound
+workbook link, configured results tab, row count, and whether an older file-ID
+setting or helper is present. It does not write rows, contact Pipedrive, or open
+other workbooks. It needs no scope beyond the existing manifest. This editor-only
+diagnostic does not require redeploying the web app.
+
+If the editor's target is correct but `/exec` still returns only `ok` and `service`,
+the published `doGet` differs from the checked-in code. Use **Deploy → Manage
+deployments → Edit → Version: New version → Deploy** for the deployment matching
+the configured URL. Saving editor files alone does not change a versioned `/exec`
+deployment. Its current health response also contains `storage: "bound_workbook"`.
+
+The results screen offers **Resend this result** for unconfirmed submissions.
+It reuses the saved session ID, so the receiver's deduplication prevents another
+Sheet row or Pipedrive note if the original was already stored. Keep the completed
+round open until it is recovered; starting a new round replaces the current session.

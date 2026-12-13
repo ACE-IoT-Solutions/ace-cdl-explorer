@@ -7,6 +7,23 @@ pub(crate) enum Instruction {
     Equations(crate::equations::Equations),
 }
 impl Instruction {
+    pub(crate) fn periodic_sample_event(&self, dt: f64) -> bool {
+        match self {
+            Self::Builtin(k) => k.periodic_sample_event(dt),
+            #[cfg(feature = "equations")]
+            Self::Equations(_) => false,
+        }
+    }
+    pub(crate) fn suppress_reinitialization(&mut self, slots: &[f64]) {
+        if let Self::Builtin(k) = self { k.suppress_reinitialization(slots); }
+    }
+    pub(crate) fn step_with_sample_preview(&mut self, slots: &mut [f64], preview: &[f64], ctx: &StepCtx) -> Result<(), KernelError> {
+        match self {
+            Self::Builtin(k) => k.step_with_sample_preview(slots, preview, ctx),
+            #[cfg(feature = "equations")]
+            Self::Equations(e) => e.step(slots),
+        }
+    }
     pub(crate) fn is_constant(&self) -> bool {
         match self {
             Self::Builtin(k) => k.is_constant(),

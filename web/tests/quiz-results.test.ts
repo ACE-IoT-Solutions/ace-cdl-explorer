@@ -103,7 +103,7 @@ test('quiz landing page has crawlable metadata and a 1200 by 627 PNG', () => {
 })
 function receiver() {
   const rows: unknown[][] = []
-  const ctx: Record<string, any> = { console: { error() {} },
+  const ctx: Record<string, any> = { console: { error() {}, log() {} },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text: string) => ({ text, setMimeType() { return this } }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (key: string) => key === 'SPREADSHEET_ID' ? 'test-workbook' : null }) },
@@ -201,5 +201,30 @@ test('bound receiver health check is read-only', () => {
   const health = JSON.parse(service.ctx.doGet().text)
   assert.equal(health.ok, true)
   assert.equal(health.storage, 'bound_workbook')
+  assert.equal(service.rows.length, 0)
+})
+
+test('editor diagnostic reports bound target and tab without writes or external requests', () => {
+  const service = receiver()
+  const workbook = service.ctx.SpreadsheetApp.getActiveSpreadsheet()
+  service.ctx.SpreadsheetApp.getActiveSpreadsheet = () => ({ ...workbook,
+    getName: () => 'Results workbook', getUrl: () => 'https://docs.google.com/spreadsheets/d/bound-file/edit', getId: () => 'bound-file' })
+  runInNewContext(readFileSync(new URL('../../integrations/google-apps-script/Diagnostics.gs', import.meta.url), 'utf8'), service.ctx)
+  const report = service.ctx.diagnoseQuizResults()
+  assert.equal(report.boundWorkbookName, 'Results workbook')
+  assert.equal(report.configuredResultsTab, 'CDL Quiz Results')
+  assert.equal(report.resultsRowsExcludingHeader, 0)
+  assert.equal(report.legacyFileTargetMatchesBoundWorkbook, false)
+  assert.equal(report.editorReceiverUsesLegacyFileLookup, false)
+  assert.equal(service.rows.length, 0)
+})
+
+test('editor diagnostic reports missing container without attempting another workbook', () => {
+  const service = receiver()
+  service.ctx.SpreadsheetApp.getActiveSpreadsheet = () => null
+  runInNewContext(readFileSync(new URL('../../integrations/google-apps-script/Diagnostics.gs', import.meta.url), 'utf8'), service.ctx)
+  const report = service.ctx.diagnoseQuizResults()
+  assert.equal(report.ok, false)
+  assert.match(report.error, /No bound workbook/)
   assert.equal(service.rows.length, 0)
 })

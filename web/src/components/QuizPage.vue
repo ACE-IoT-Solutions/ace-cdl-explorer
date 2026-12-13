@@ -53,11 +53,11 @@
       <h2 ref="stepHeading" tabindex="-1">{{ score }} of {{ session.questionIds.length }} correct.</h2>
       <p>Correct answers are saved. Your next round prioritizes new questions and missed answers.</p>
       <div class="quiz-delivery" role="status">
-        <p v-if="session.deliveryStatus==='sent'">Results submitted for processing for {{ participant?.email }}.</p>
+        <p v-if="session.deliveryStatus==='sent'">Results submitted for processing for {{ participant?.email }}. Spreadsheet storage has not been confirmed.</p>
         <p v-else-if="session.deliveryStatus==='failed'">Results are saved in this browser, but could not be sent.</p>
         <p v-else-if="session.deliveryStatus==='unavailable' || !session.completedAt">Results are saved in this browser. Remote collection is not connected here.</p>
         <p v-else>Submitting results…</p>
-        <button v-if="session.deliveryStatus==='failed' || session.deliveryStatus==='unavailable'" class="text-button" @click="deliverResult">Try again</button>
+        <button v-if="session.deliveryStatus==='failed' || session.deliveryStatus==='unavailable' || session.deliveryStatus==='sent'" class="text-button" @click="deliverResult">{{ session.deliveryStatus==='sent' ? 'Resend this result' : 'Try again' }}</button>
       </div>
       <QuizAchievements :key="session.sessionId" :score="score" :total="session.questionIds.length" :mastered-total="masteredCount" :bank-total="quizQuestions.length" />
       <button class="solid-button" @click="begin">Start another 15-question quiz</button>

@@ -153,3 +153,20 @@ test('social landing URL redirects to the quiz', async ({ page }) => {
   await expect(page).toHaveURL(/\/#quiz$/)
   await expect(page.getByRole('heading', { name: 'Put your CDL knowledge to work.' })).toBeVisible()
 })
+
+test('an unconfirmed submission can be resent without replacing its saved round', async ({ page }) => {
+  const selected = questions.slice(0, 15)
+  const round = { sessionId: 'unconfirmed-quiz-round', startedAt: '2026-11-16T12:00:00.000Z', completedAt: '2026-11-16T12:10:00.000Z', participantEmail: 'learner@example.com',
+    deliveryStatus: 'sent', deliveryAttemptedAt: '2026-11-16T12:10:00.000Z',
+    questionIds: selected.map(q => q.id), revisions: selected.map(q => q.revision), answers: Object.fromEntries(selected.map(q => [q.id, q.correctOptionId])), index: 15 }
+  await page.addInitScript(({ key, round }) => localStorage.setItem(key, JSON.stringify({ version: 1, history: {}, session: round })), { key, round })
+  await page.goto('/#quiz')
+  await expect(page.getByText('Spreadsheet storage has not been confirmed.', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Resend this result', exact: true }).click()
+  const restored = (await saved(page)).session!
+  expect(restored.sessionId).toBe(round.sessionId)
+  expect(restored.answers).toEqual(round.answers)
+  expect(restored.questionIds).toEqual(round.questionIds)
+  // Development builds send no network result; the retry still preserves data.
+  expect(restored.deliveryStatus).toBe('unavailable')
+})
