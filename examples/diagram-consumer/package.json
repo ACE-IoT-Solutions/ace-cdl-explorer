@@ -1,0 +1,6 @@
+{
+  "name":"cdl-diagram-consumer-example","private":true,"type":"module",
+  "scripts":{"build":"vite build","dev":"vite --host 127.0.0.1"},
+  "dependencies":{"@ace-iot/cdl-diagram":"0.1.0","@ace-iot/cdl-diagram-vue":"0.1.0","@ace-iot/cdl-inspector":"0.1.0","vue":"^3.5.0"},
+  "devDependencies":{"vite":"^7.0.0","@vitejs/plugin-vue":"^6.0.0","typescript":"^5.9.0"}
+}

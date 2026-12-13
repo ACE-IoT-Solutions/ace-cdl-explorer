@@ -1,0 +1,244 @@
+{
+  "@context": {
+    "S231": "http://data.ashrae.org/S231#",
+    "ace": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#",
+    "q": "http://qudt.org/vocab/quantitykind#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit#"
+  },
+  "@graph": [
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example",
+      "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example.u"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example.y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example.y"
+        }
+      ],
+      "ace:blockType": "Composite"
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce.u",
+      "@type": "S231:RealInput",
+      "ace:required": true
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce.y",
+      "@type": "S231:RealOutput",
+      "ace:required": false
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Integer"
+      }
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce",
+      "@type": "S231:ExtensionBlock",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce.u"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce.k"
+        }
+      ],
+      "ace:blockType": "Gain"
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.u",
+      "@type": "S231:RealInput",
+      "S231:isConnectedTo": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.u"
+        }
+      ],
+      "ace:required": true
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.y",
+      "@type": "S231:RealOutput",
+      "ace:required": false
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.u",
+      "@type": "S231:RealInput",
+      "ace:required": true
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.y",
+      "@type": "S231:RealOutput",
+      "S231:isConnectedTo": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.y"
+        }
+      ],
+      "ace:required": false
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.k",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "http://data.ashrae.org/S231#Integer"
+      },
+      "S231:value": 2
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain",
+      "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Gain.3dd70282bfef6fce",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.u"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.y"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.k"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.y"
+        }
+      ],
+      "S231:hasParameter": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain.k"
+        }
+      ],
+      "ace:blockType": "Gain"
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale",
+      "@type": "S231:CompositeBlock",
+      "S231:containsBlock": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.instance.gain"
+        }
+      ],
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.u"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale.y"
+        }
+      ]
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.u",
+      "@type": "S231:RealInput",
+      "S231:isConnectedTo": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale.u"
+        }
+      ],
+      "ace:required": true
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.y",
+      "@type": "S231:RealOutput",
+      "ace:required": false
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale.u",
+      "@type": "S231:RealInput",
+      "ace:required": true
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale.y",
+      "@type": "S231:RealOutput",
+      "S231:isConnectedTo": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.y"
+        }
+      ],
+      "ace:required": false
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale",
+      "@type": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.scale",
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale.u"
+        }
+      ],
+      "S231:hasInstance": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale.u"
+        },
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale.y"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale.y"
+        }
+      ],
+      "ace:blockType": "Composite"
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example",
+      "@type": "S231:CompositeBlock",
+      "S231:containsBlock": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.instance.scale"
+        }
+      ],
+      "S231:hasInput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.u"
+        }
+      ],
+      "S231:hasOutput": [
+        {
+          "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#Composite.Example.y"
+        }
+      ]
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example.u",
+      "@type": "S231:RealInput",
+      "ace:required": true
+    },
+    {
+      "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example.y",
+      "@type": "S231:RealOutput",
+      "ace:required": false
+    }
+  ],
+  "ace:rootBlock": {
+    "@id": "https://ace-iot-solutions.github.io/ace-cdl-explorer/cxf#root.Example"
+  }
+}

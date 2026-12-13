@@ -20,3 +20,5 @@ wasm-bindgen.workspace = true
 arrow-array.workspace = true
 arrow-schema.workspace = true
 arrow-ipc.workspace = true
+
+cdl-inspect = { path = "../cdl-inspect", version = "0.1.0" }

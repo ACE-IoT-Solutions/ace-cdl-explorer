@@ -1,0 +1,35 @@
+{
+  "name": "@ace-iot/cdl-inspector",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Authoritative read-only CDL inspection WASM",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses",
+    "wasm"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./wasm/*": "./wasm/*",
+    "./release.json": "./dist/release.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/stamp-package.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@ace-iot/cdl-diagram": "0.1.0"
+  }
+}

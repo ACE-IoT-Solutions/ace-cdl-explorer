@@ -1,0 +1,37 @@
+name: Reusable diagram packages
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:packages
+      - run: cargo install wasm-pack --locked
+      - run: npm run build:inspector
+      - run: cargo test -p cdl-inspect
+      - run: cargo package -p cdl-inspect
+      - run: npm run test:packages
+      - run: npm run check:inspector
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:consumer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagram-package-evidence
+          path: |
+            docs/inspection-evidence.json
+            docs/consumer-evidence.json

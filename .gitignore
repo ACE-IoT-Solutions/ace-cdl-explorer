@@ -12,3 +12,10 @@ verification/results/
 
 web/test-results/
 web/playwright-report/
+
+node_modules/
+packages/*/dist/
+packages/inspector/wasm/
+*.tgz
+
+/artifacts/

@@ -26,11 +26,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: cargo install wasm-pack --locked
       - run: sh scripts/build-wasm.sh
       - run: sh scripts/generate-web.sh --check
-      - run: npm ci --prefix web
+      - run: npm ci && npm run build:packages
       - run: npm exec --prefix web -- playwright install --with-deps chromium
       - run: npm --prefix web run test:browser
         env:

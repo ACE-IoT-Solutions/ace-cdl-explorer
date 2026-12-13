@@ -54,14 +54,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Smoke test WebAssembly quick execution
         run: node scripts/smoke-wasm.mjs
       - name: Build Vue app
         env:
           QUIZ_RESULTS_ENDPOINT: ${{ secrets.QUIZ_RESULTS_ENDPOINT }}
         working-directory: web
-        run: npm ci && npm run test:cxf && npm run build
+        run: cd .. && npm ci && npm run build:packages && npm run test:cxf -w ace-cdl-explorer && npm run build -w ace-cdl-explorer
       - name: Install browser for compatibility gates
         run: npm exec --prefix web -- playwright install --with-deps chromium
       - name: Saved-project and full-year browser parity

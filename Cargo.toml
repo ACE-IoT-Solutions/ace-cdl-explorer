@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ace-building-sim", "crates/ace-cdl-wasm", "crates/cdl-model", "crates/cdl-compat", "crates/cdl-blocks", "crates/cdl-exec", "crates/cdl-runtime-oracle", "crates/cxf", "crates/cdl-verify", "crates/cdl-cli", "crates/cdl-integration-tests", "crates/ace-building-sim-tools"]
+members = ["crates/cdl-inspect", "crates/ace-building-sim", "crates/ace-cdl-wasm", "crates/cdl-model", "crates/cdl-compat", "crates/cdl-blocks", "crates/cdl-exec", "crates/cdl-runtime-oracle", "crates/cxf", "crates/cdl-verify", "crates/cdl-cli", "crates/cdl-integration-tests", "crates/ace-building-sim-tools"]
 resolver = "2"
 
 [workspace.package]

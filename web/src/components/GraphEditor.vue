@@ -14,29 +14,32 @@
       </div>
       <div class="canvas-viewport"><div v-if="hasBoundaryEdges" class="boundary-legend">{{ brickBoundary ? 'Brick point cards are simulation inputs and outputs; brick:Point marks a modeled value. CDL blocks perform the calculations.' : 'IN / OUT mark ports of this control graph.' }}</div><div class="signal-legend" aria-label="Signal route colors"><span v-for="unit in visibleUnits" :key="unit"><i :style="{background:signalColor(unit)}"/>{{ unit }}</span></div><div ref="canvasScroll" class="canvas-scroll" @scroll="updateOverflow">
         <div class="canvas-sizer" :style="{ width: canvasWidth*zoom+'px', height: canvasHeight*zoom+'px' }"><div class="graph-canvas" :class="{ panning }" :style="{ width: canvasWidth+'px', height: canvasHeight+'px', transform:`scale(${zoom})` }" @pointerdown="startPan">
-          <svg class="edge-layer" :width="canvasWidth" :height="canvasHeight" aria-hidden="true">
-            <g v-for="(edge,index) in visibleEdges" :key="index"><path :d="edge.path" fill="none" :stroke="signalColor(edge.unit)" stroke-width="2.5" opacity=".9"/><circle v-if="!edge.terminal" :cx="edge.x" :cy="edge.y" r="3" :fill="signalColor(edge.unit)"/><g v-if="edge.terminal" class="edge-terminal"><title>{{ edge.terminal.title }} · {{ edge.unit }}</title><rect :x="edge.terminal.x" :y="edge.terminal.y" width="28" height="18" rx="4"/><text :x="edge.terminal.x+14" :y="edge.terminal.y+12">{{ edge.terminal.direction }}</text></g></g>
-            <g v-for="(bridge,index) in bridges" :key="`bridge-${index}`" class="wire-bridge"><circle :cx="bridge.x" :cy="bridge.y" r="7" fill="#171b24"/><path :d="`M${bridge.x} ${bridge.y-7} C${bridge.x+8} ${bridge.y-7} ${bridge.x+8} ${bridge.y+7} ${bridge.x} ${bridge.y+7}`" fill="none" :stroke="bridge.color" stroke-width="2.5"/></g>
-          </svg>
+          <WireLayer :scene="scene"/>
           <BrickPoint v-for="point in boundaryCards" :key="point.key" compact :direction="point.direction" :name="point.port.name" :label="point.port.label" :description="point.port.description" :data-type="point.port.type" :brick-class="point.port.brick_class ?? 'Point'" :unit="point.port.unit" :generic="!point.port.brick_class || point.port.brick_class==='Point'" :style="{left:point.x+'px',top:point.y+'px'}"/>
-          <article v-for="child in graph.blocks ?? []" :key="child.name" class="graph-node" :class="{ selected: selected===child.name, 'has-tooltip':activeTooltip===child.name }" :style="position(child.name)" @click="selected=child.name;activeTooltip=null" @mouseenter="activeTooltip=child.name" @mouseleave="!isMobile && (activeTooltip=null)" @focusin="activeTooltip=child.name" @focusout="hideTooltipOnBlur($event,child.name)">
-            <div class="node-head" @pointerdown="startDrag($event,child.name)"><BlockSymbol :type="child.block_type" :composite="child.category==='composite' || !!child.blocks?.length"/><span>{{ child.name }}</span><span class="node-kind">{{ shortType(child.block_type) }}</span><button class="node-info" type="button" :aria-label="`About ${child.name}`" :aria-describedby="activeTooltip===child.name ? tooltipId(child.name) : undefined" @pointerdown.stop @click.stop="activeTooltip=child.name">i</button></div>
+          <CdlNode v-for="node in scene.nodes" :key="node.id" :node="node" unstyled :selected="selected===node.block.name" @select="selected=node.block.name" class="graph-node" :class="{ selected: selected===node.block.name, 'has-tooltip':activeTooltip===node.block.name }" :style="position(node.block.name)" @click="selected=node.block.name;activeTooltip=null" @mouseenter="activeTooltip=node.block.name" @mouseleave="!isMobile && (activeTooltip=null)" @focusin="activeTooltip=node.block.name" @focusout="hideTooltipOnBlur($event,node.block.name)">
+<template #header>
+            <div class="node-head" @pointerdown="startDrag($event,node.block.name)"><BlockSymbol :type="node.block.block_type" :composite="node.block.category==='composite' || !!node.block.blocks?.length"/><span>{{ node.block.name }}</span><span class="node-kind">{{ shortType(node.block.block_type) }}</span><button class="node-info" type="button" :aria-label="`About ${node.block.name}`" :aria-describedby="activeTooltip===node.block.name ? tooltipId(node.block.name) : undefined" @pointerdown.stop @click.stop="activeTooltip=node.block.name">i</button></div>
+</template>
+<template #ports>
             <div class="node-ports">
-              <div class="input-ports"><button v-for="port in expandedConnectors(child,child.inputs)" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="chooseInput(child.name,port.name)"><i class="port-dot input-dot"/>{{ port.name }}</button></div>
-              <div class="output-ports"><button v-for="port in expandedConnectors(child,child.outputs)" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="pending={node:child.name,port:port.name}">{{ port.name }}<i class="port-dot output-dot"/></button></div>
+              <div class="input-ports"><button v-for="port in expandedConnectors(node.block,node.block.inputs)" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="chooseInput(node.block.name,port.name)"><i class="port-dot input-dot"/>{{ port.name }}</button></div>
+              <div class="output-ports"><button v-for="port in expandedConnectors(node.block,node.block.outputs)" :key="port.name" class="port-row" :title="`${port.label ?? port.name} · ${port.brick_class ? `brick:${port.brick_class}` : 'calculated signal'} · ${port.unit ?? port.type}`" @click.stop="pending={node:node.block.name,port:port.name}">{{ port.name }}<i class="port-dot output-dot"/></button></div>
             </div>
-            <div v-if="equationsByName.get(child.name)?.length" class="node-equation" :title="equationsByName.get(child.name)?.join(' · ')"><span>ƒ</span><code>{{ equationsByName.get(child.name)?.[0] }}</code></div>
-            <button v-if="child.category==='composite' || child.blocks?.length" class="node-open" @click.stop="path=[...path,child.name];selected=null">Open composite ↗</button>
-            <Teleport to="body" :disabled="!isMobile"><div v-if="activeTooltip===child.name" :id="tooltipId(child.name)" class="node-tooltip" :class="{ 'tooltip-left':displayX(child.name)>canvasWidth-420 }" role="tooltip">
+</template>
+<template #footer>
+            <div v-if="equationsByName.get(node.block.name)?.length" class="node-equation" :title="equationsByName.get(node.block.name)?.join(' · ')"><span>ƒ</span><code>{{ equationsByName.get(node.block.name)?.[0] }}</code></div>
+            <button v-if="node.block.category==='composite' || node.block.blocks?.length" class="node-open" @click.stop="path=[...path,node.block.name];selected=null">Open composite ↗</button>
+</template>
+            <Teleport to="body" :disabled="!isMobile"><div v-if="activeTooltip===node.block.name" :id="tooltipId(node.block.name)" class="node-tooltip" :class="{ 'tooltip-left':displayX(node.block.name)>canvasWidth-420 }" role="tooltip">
               <button v-if="isMobile" class="tooltip-close" type="button" aria-label="Close block information" @click.stop="activeTooltip=null">×</button>
-              <strong>{{ child.name }}</strong><span class="tooltip-kind">{{ shortType(child.block_type) }}{{ child.category==='composite' ? ' · composite' : '' }}</span>
-              <p>{{ blockDescription(child) }}</p>
-              <div v-if="equationsByName.get(child.name)?.length" class="tooltip-equations"><b>{{ equationsByName.get(child.name)?.length===1 ? 'EQUATION' : 'EQUATIONS' }}</b><code v-for="equation in equationsByName.get(child.name)" :key="equation">{{ equation }}</code></div>
-              <div v-if="child.notes?.trim()" class="tooltip-notes"><b>EXAMPLE NOTE</b><span>{{ child.notes }}</span></div>
-              <div class="tooltip-group"><b>INPUTS · {{ child.inputs?.length ?? 0 }}</b><div v-if="!child.inputs?.length" class="tooltip-empty">No input ports</div><div v-for="port in expandedConnectors(child,child.inputs)" :key="`in-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(child,'input',port) }}</em></div></div>
-              <div class="tooltip-group"><b>OUTPUTS · {{ child.outputs?.length ?? 0 }}</b><div v-if="!child.outputs?.length" class="tooltip-empty">No output ports</div><div v-for="port in expandedConnectors(child,child.outputs)" :key="`out-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(child,'output',port) }}</em></div></div>
+              <strong>{{ node.block.name }}</strong><span class="tooltip-kind">{{ shortType(node.block.block_type) }}{{ node.block.category==='composite' ? ' · composite' : '' }}</span>
+              <p>{{ blockDescription(node.block) }}</p>
+              <div v-if="equationsByName.get(node.block.name)?.length" class="tooltip-equations"><b>{{ equationsByName.get(node.block.name)?.length===1 ? 'EQUATION' : 'EQUATIONS' }}</b><code v-for="equation in equationsByName.get(node.block.name)" :key="equation">{{ equation }}</code></div>
+              <div v-if="node.block.notes?.trim()" class="tooltip-notes"><b>EXAMPLE NOTE</b><span>{{ node.block.notes }}</span></div>
+              <div class="tooltip-group"><b>INPUTS · {{ node.block.inputs?.length ?? 0 }}</b><div v-if="!node.block.inputs?.length" class="tooltip-empty">No input ports</div><div v-for="port in expandedConnectors(node.block,node.block.inputs)" :key="`in-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(node.block,'input',port) }}</em></div></div>
+              <div class="tooltip-group"><b>OUTPUTS · {{ node.block.outputs?.length ?? 0 }}</b><div v-if="!node.block.outputs?.length" class="tooltip-empty">No output ports</div><div v-for="port in expandedConnectors(node.block,node.block.outputs)" :key="`out-${port.name}`" class="tooltip-port"><span>{{ port.label ?? port.name }} <small>{{ port.type }}{{ port.unit ? ` · ${port.unit}` : '' }}</small></span><em>{{ port.brick_class ? `brick:${port.brick_class}` : portDescription(node.block,'output',port) }}</em></div></div>
             </div></Teleport>
-          </article>
+          </CdlNode>
           <div v-if="!graph.blocks?.length" class="empty-canvas">Add a block from the library to begin.</div>
         </div></div>
       </div>
@@ -76,12 +79,13 @@
 
 <script setup lang="ts">
 import BlockSymbol from './BlockSymbol.vue'
+import {CdlNode, WireLayer} from '@ace-iot/cdl-diagram-vue'
 import { expandedConnectors, parseArrayValue } from '../lib/arrayPorts'
 import type { ParameterValue } from '../lib/types'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { edgeEndpoints, layoutFor, palette, type Block, type Connector, type Project } from '../lib/types'
 import { blockDescription, blockEquations, portDescription } from '../lib/blockHelp'
-import { routeWirePoints, roundedWire, wireBridges, type GraphBox, type GraphPoint, type RoutedTrack } from '../lib/graphRouting'
+import { buildDiagram } from '@ace-iot/cdl-diagram'
 import { resolveSignalUnits, signalColor } from '../lib/signalUnits'
 import BrickPoint from './BrickPoint.vue'
 
@@ -112,8 +116,8 @@ const brickBoundary = computed(() => ['BuildingController','VAVBoxController','A
 const columnScale = computed(()=>1)
 const columnOffset = computed(()=>brickBoundary.value?240:0)
 function displayX(name:string){const x=props.project.layout[`${prefix.value}${name}`]?.x??60;return x*columnScale.value+columnOffset.value}
-const canvasWidth = computed(() => Math.max(900,...(graph.value.blocks ?? []).map(b => displayX(b.name)+390),...boundaryCards.value.map(card=>card.x+240)))
-const canvasHeight = computed(() => Math.max(660,...(graph.value.blocks ?? []).map(b => (props.project.layout[`${prefix.value}${b.name}`]?.y ?? 0)+Math.max(350,120+Math.max(expandedConnectors(b,b.inputs).length,expandedConnectors(b,b.outputs).length)*28)),...boundaryCards.value.map(card=>card.y+80)))
+const canvasWidth=computed(()=>scene.value.width)
+const canvasHeight=computed(()=>scene.value.height)
 function position(name: string) {const p=props.project.layout[`${prefix.value}${name}`] ?? {x:60,y:80};return {left:`${displayX(name)}px`,top:`${p.y}px`}}
 function shortType(type: string) {return type.split('.').at(-1) ?? type}
 function tooltipId(name:string){return `help-${[...path.value,name].join('-').replace(/[^A-Za-z0-9_-]/g,'-')}`}
@@ -154,101 +158,11 @@ function setGraphNotes(value:string){edit(g=>{g.notes=value})}
 function chooseInput(node:string,port:string){if(!pending.value)return;const source=pending.value;if(source.node===node)return;edit(g=>{(g.connections??=[]).push({from:`${source.node}.${source.port}`,to:`${node}.${port}`})});pending.value=null;selected.value=null}
 function connectBoundary(){edit(g=>{(g.connections??=[]).push({from:boundarySource.value,to:boundaryTarget.value})});boundarySource.value='';boundaryTarget.value=''}
 function removeEdge(index:number){edit(g=>{g.connections?.splice(index,1)})}
-interface BrickView {key:string;direction:'input'|'output';port:Connector;x:number;y:number}
-interface VisibleEdge {path:string;points:GraphPoint[];source:string;unit:string;x:number;y:number;terminal?:{x:number;y:number;direction:string;title:string}}
-function portIndex(name:string,port:string,direction:'input'|'output'){
-  const block=graph.value.blocks?.find(item=>item.name===name)
-  const row=block?expandedConnectors(block,direction==='input'?block.inputs:block.outputs).findIndex(item=>item.name===port):0
-  return Math.max(0,row)
-}
-function portY(name:string,port:string,direction:'input'|'output'){
-  const top=props.project.layout[`${prefix.value}${name}`]?.y??80
-  return top+74+portIndex(name,port,direction)*28
-}
-const boundaryCards=computed<BrickView[]>(()=>{
-  if(!brickBoundary.value)return []
-  const nodes=new Set((graph.value.blocks??[]).map(block=>block.name))
-  const grouped=new Map<string,{direction:'input'|'output';port:Connector;desired:number;x:number}>()
-  for(const edge of graph.value.connections??[]){
-    const [source,target]=edgeEndpoints(edge)
-    const [from,fromPort]=source.split('.'),[to,toPort]=target.split('.')
-    if(!nodes.has(from)&&nodes.has(to)){
-      const key=`input:${source}`,desired=portY(to,toPort,'input')
-      const port=expandedConnectors(graph.value,graph.value.inputs).find(item=>item.name===source)??{name:source,type:'Real' as const}
-      const x=path.value.length?40:Math.max(20,displayX(to)-250)
-      const old=grouped.get(key)
-      grouped.set(key,{direction:'input',port,desired:old?(old.desired+desired)/2:desired,x:old?Math.min(old.x,x):x})
-    }
-    if(nodes.has(from)&&!nodes.has(to)){
-      const key=`output:${target}`,desired=portY(from,fromPort,'output')
-      const port=expandedConnectors(graph.value,graph.value.outputs).find(item=>item.name===target)??{name:target,type:'Real' as const}
-      const x=displayX(from)+330
-      const old=grouped.get(key)
-      grouped.set(key,{direction:'output',port,desired:old?(old.desired+desired)/2:desired,x:old?Math.max(old.x,x):x})
-    }
-  }
-  const lanes=new Map<string,number>()
-  return [...grouped.entries()].sort((a,b)=>a[1].desired-b[1].desired).map(([key,item])=>{
-    const lane=`${item.direction}:${Math.round(item.x/20)}`,last=lanes.get(lane)??50
-    const center=Math.max(item.desired,last+28)
-    lanes.set(lane,center)
-    return {key,direction:item.direction,port:item.port,x:item.x,y:center-11}
-  })
-})
-const signalUnits=computed(()=>resolveSignalUnits(graph.value))
-const visibleEdges=computed<VisibleEdge[]>(()=>{
-  const nodes=new Map((graph.value.blocks??[]).map(block=>[block.name,block]))
-  const cards=new Map(boundaryCards.value.map(card=>[card.key,card]))
-  const boxes=new Map<string,GraphBox>((graph.value.blocks??[]).map(block=>{
-    const top=props.project.layout[`${prefix.value}${block.name}`]?.y??80
-    const rows=Math.max(expandedConnectors(block,block.inputs).length,expandedConnectors(block,block.outputs).length)
-    return [block.name,{x:displayX(block.name),y:top,width:280,height:Math.max(140,68+rows*28+(block.category==='composite'?30:0)+(blockEquations(block).length?38:0))}]
-  }))
-  const obstacles=(exclude:string[],cardKey?:string):GraphBox[]=>[
-    ...[...boxes].filter(([name])=>!exclude.includes(name)).map(([,box])=>box),
-    ...boundaryCards.value.filter(card=>card.key!==cardKey).map(card=>({x:card.x,y:card.y,width:200,height:22})),
-  ]
-  const useTrackSpacing=(graph.value.connections?.length??0)<=60
-  const tracks:RoutedTrack[]=[]
-  const route=(start:GraphPoint,end:GraphPoint,source:string,unit:string,boxes:GraphBox[]=[],targetLane?:number):VisibleEdge=>{
-    const points=routeWirePoints(start,end,{obstacles:boxes,targetLane:Math.abs(start.y-end.y)<96?targetLane:undefined,tracks:useTrackSpacing?tracks:undefined,source})
-    if(useTrackSpacing)tracks.push({source,points})
-    return {path:roundedWire(points),points,source,unit,x:end.x,y:end.y}
-  }
-  return (graph.value.connections??[]).map((edge):VisibleEdge|null=>{
-    const [source,target]=edgeEndpoints(edge)
-    const unit=signalUnits.value.get(target)??signalUnits.value.get(source)??'unspecified'
-    const [from,fromPort]=source.split('.'),[to,toPort]=target.split('.')
-    const nodeA=nodes.get(from),nodeB=nodes.get(to)
-    if(!nodeA&&!nodeB)return null
-    if(!nodeA&&nodeB){
-      const end={x:displayX(to),y:portY(to,toPort,'input')}
-      const card=cards.get(`input:${source}`)
-      if(card){const start={x:card.x+201,y:card.y+11};return route(start,end,source,unit,obstacles([to],card.key))}
-      const terminalX=Math.max(0,end.x-62),start={x:terminalX+28,y:end.y}
-      return {...route(start,end,source,unit),terminal:{x:terminalX,y:end.y-9,direction:'IN',title:`Graph input: ${source}`}}
-    }
-    if(nodeA&&!nodeB){
-      const start={x:displayX(from)+280,y:portY(from,fromPort,'output')}
-      const card=cards.get(`output:${target}`)
-      if(card){const end={x:card.x-1,y:card.y+11};return route(start,end,source,unit,obstacles([from],card.key))}
-      const end={x:start.x+34,y:start.y}
-      return {...route(start,end,source,unit),terminal:{x:end.x,y:end.y-9,direction:'OUT',title:`Graph output: ${target}`}}
-    }
-    const start={x:displayX(from)+280,y:portY(from,fromPort,'output')}
-    const end={x:displayX(to),y:portY(to,toPort,'input')}
-    const targetLane=end.x-24-portIndex(to,toPort,'input')*16
-    return route(start,end,source,unit,obstacles([from,to]),targetLane)
-  }).filter((edge):edge is VisibleEdge=>edge!==null)
-})
-const visibleUnits=computed(()=>[...new Set(visibleEdges.value.map(edge=>edge.unit))].sort())
-const bridges=computed(()=>wireBridges(visibleEdges.value).map(bridge=>{
-  const horizontal=visibleEdges.value.find(edge=>edge.points.some((point,index)=>{
-    const next=edge.points[index+1]
-    return next&&Math.abs(point.y-next.y)<.5&&Math.abs(point.y-bridge.y)<.5&&bridge.x>Math.min(point.x,next.x)&&bridge.x<Math.max(point.x,next.x)
-  }))
-  return {...bridge,color:signalColor(horizontal?.unit)}
-}))
+const scene=computed(()=>buildDiagram(props.project.graph,{scopePath:path.value,savedPositions:props.project.layout}))
+const boundaryCards=computed(()=>scene.value.boundaryCards)
+const visibleEdges=computed(()=>scene.value.visibleEdges)
+const visibleUnits=computed(()=>scene.value.visibleUnits)
+const bridges=computed(()=>scene.value.bridges)
 const hasBoundaryEdges=computed(()=>(graph.value.connections??[]).some(edge=>{const [from,to]=edgeEndpoints(edge);return !from.includes('.')||!to.includes('.')}))
 function startDrag(event:PointerEvent,name:string){if(event.button!==0)return;const startX=event.clientX,startY=event.clientY;const original=props.project.layout[`${prefix.value}${name}`]??{x:60,y:80};const target=event.currentTarget as HTMLElement;target.setPointerCapture(event.pointerId);function move(e:PointerEvent){edit((_,p)=>{p.layout[`${prefix.value}${name}`]={x:Math.max(0,original.x+(e.clientX-startX)/(zoom.value*columnScale.value)),y:Math.max(0,original.y+(e.clientY-startY)/zoom.value)}})}function stop(){target.removeEventListener('pointermove',move);target.removeEventListener('pointerup',stop);target.removeEventListener('pointercancel',stop)}target.addEventListener('pointermove',move);target.addEventListener('pointerup',stop);target.addEventListener('pointercancel',stop)}
 async function setZoom(value:number){const canvas=canvasScroll.value;const previous=zoom.value;zoom.value=Math.min(2,Math.max(.5,value));if(!canvas)return;const ratio=zoom.value/previous;const x=canvas.scrollLeft,y=canvas.scrollTop;await nextTick();canvas.scrollLeft=x*ratio;canvas.scrollTop=y*ratio}

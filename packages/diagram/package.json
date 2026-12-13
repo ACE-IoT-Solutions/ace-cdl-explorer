@@ -1,0 +1,70 @@
+{
+  "name": "@ace-iot/cdl-diagram",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Framework independent CDL diagram geometry, routing and symbols",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./blockSymbolData": {
+      "types": "./dist/blockSymbolData.d.ts",
+      "import": "./dist/blockSymbolData.js"
+    },
+    "./blockHelp": {
+      "types": "./dist/blockHelp.d.ts",
+      "import": "./dist/blockHelp.js"
+    },
+    "./graphRouting": {
+      "types": "./dist/graphRouting.d.ts",
+      "import": "./dist/graphRouting.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./scene": {
+      "types": "./dist/scene.d.ts",
+      "import": "./dist/scene.js"
+    },
+    "./blockSymbols": {
+      "types": "./dist/blockSymbols.d.ts",
+      "import": "./dist/blockSymbols.js"
+    },
+    "./index": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./signalUnits": {
+      "types": "./dist/signalUnits.d.ts",
+      "import": "./dist/signalUnits.js"
+    },
+    "./blockHelpData": {
+      "types": "./dist/blockHelpData.d.ts",
+      "import": "./dist/blockHelpData.js"
+    },
+    "./arrayPorts": {
+      "types": "./dist/arrayPorts.d.ts",
+      "import": "./dist/arrayPorts.js"
+    },
+    "./release.json": "./dist/release.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/stamp-package.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
+}

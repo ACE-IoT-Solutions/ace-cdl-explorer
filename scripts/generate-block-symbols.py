@@ -15,7 +15,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'scripts/data/modelica-block-icons.json'
-OUTPUT = ROOT / 'web/src/lib/blockSymbolData.ts'
+OUTPUT = ROOT / 'packages/diagram/src/blockSymbolData.ts'
 
 
 def split_top(text, delimiter=','):

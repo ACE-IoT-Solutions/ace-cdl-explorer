@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -38,7 +38,7 @@ jobs:
       - run: python scripts/verify-obc.py && python scripts/check-native-funnel.py
       - run: python scripts/check-semver.py
       - run: python scripts/check-packages.py --semver
-      - run: npm ci --prefix web
+      - run: npm ci && npm run build:packages
       - run: sh scripts/build-wasm.sh && sh scripts/generate-web.sh --check && node scripts/smoke-wasm.mjs
       - run: npm --prefix web run test:cxf && npm --prefix web run build
       - run: npm exec --prefix web -- playwright install --with-deps chromium

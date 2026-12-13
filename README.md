@@ -13,6 +13,8 @@ The example picker also includes a G36-style control graph for the same building
 
 The simulation scenario can inject timed equipment outages, sensor biases, and stuck or leaking actuators. Raw Brick measurements feed editable G36 CDL commands and alarms. Physical startup and valve-travel times affect delivered air and water energy, while measured feedback returns to the controls on the next step. An optional joint heat-pump performance grid can supply equipment capacity and COP; its default curves remain illustrative.
 
+Reusable diagrams and read-only inspection are available as independent npm/Rust packages; see [package APIs, vendoring and release checks](docs/reusable-packages.md).
+
 ## Run locally
 
 Requirements: Rust with `wasm32-unknown-unknown`, `wasm-pack`, and Node 22 or later.
@@ -22,7 +24,6 @@ rustup target add wasm32-unknown-unknown
 cargo install wasm-pack --locked
 sh scripts/build-wasm.sh
 sh scripts/generate-web.sh
-cd web
 npm ci
 npm run dev
 ```
@@ -39,8 +40,9 @@ python scripts/check-native-funnel.py
 sh scripts/build-wasm.sh
 node scripts/smoke-wasm.mjs
 sh scripts/generate-web.sh --check
-cd web
 npm ci
+npm run build:packages
+cd web
 npm run test:cxf
 npm run build
 npm exec -- playwright install chromium

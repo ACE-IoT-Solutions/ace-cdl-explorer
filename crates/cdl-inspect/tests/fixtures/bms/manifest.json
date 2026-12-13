@@ -1,0 +1,32 @@
+{
+  "source": "ace-ng-bms/portal/public/scenario.json",
+  "sourceCommit": null,
+  "sourceNote": "Sibling working tree has no commits; SHA-256 identifies the captured source.",
+  "scenarioSha256": "93b98926add12b15c850e1c35579dab116cbd9cca89ddb960a8ee8038d4a134c",
+  "functions": [
+    {
+      "functionId": "ahu-1",
+      "boundContentHash": "92a43b4ca1b70822ffb10eab68f9f16dc057d6b7d2eb8e23e48909726c9c5fad",
+      "graphFile": "ahu-1.json",
+      "graphSha256": "4374ca7dccf2aea295a56d9d45eadc374c8d92f1f14dd5c2e683ad25cbe7b1e8"
+    },
+    {
+      "functionId": "vav-01",
+      "boundContentHash": "a6e767b7cdf22f4756cd0aa3efc80180a9dab6347e58942eadcd1717b3371d86",
+      "graphFile": "vav-01.json",
+      "graphSha256": "83735cdc847c2302c9f7fe1c68289b663548051b7d7351eaabaf0b797799d61f"
+    },
+    {
+      "functionId": "vav-02",
+      "boundContentHash": "72e6a7c1d746b6d36fe7fb8b34b89b12ed6fa03ae59823a62105e8f8f0504154",
+      "graphFile": "vav-02.json",
+      "graphSha256": "1d36daa078d71225dde77df1a1e6c18e4f3fb2ca54f6e642f18d4b4a04a49857"
+    },
+    {
+      "functionId": "vav-03",
+      "boundContentHash": "67737b0d77ea5d6526f7ac99d1eb8cd4c2d0678a19a9a51105a7a953632d2ddf",
+      "graphFile": "vav-03.json",
+      "graphSha256": "f21548cc9b7e3441854f8051ba3087a1401535e1a1869fd8c0bb917fa3e3be4b"
+    }
+  ]
+}

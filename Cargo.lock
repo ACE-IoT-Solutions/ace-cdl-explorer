@@ -41,6 +41,7 @@ dependencies = [
  "cdl-compat",
  "cdl-cxf",
  "cdl-exec",
+ "cdl-inspect",
  "cdl-model",
  "serde_json",
  "wasm-bindgen",
@@ -316,6 +317,20 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+]
+
+[[package]]
+name = "cdl-inspect"
+version = "0.1.0"
+dependencies = [
+ "cdl-blocks",
+ "cdl-compat",
+ "cdl-cxf",
+ "cdl-exec",
+ "cdl-model",
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
 ]
 
 [[package]]

@@ -1,0 +1,25 @@
+{
+  "name": "ace-cdl-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @ace-iot/cdl-diagram && npm run build -w @ace-iot/cdl-diagram-vue",
+    "build:inspector": "sh scripts/build-inspector.sh",
+    "test:packages": "tsx --test packages/diagram/tests/*.test.ts",
+    "dev": "npm run build:packages && npm run dev -w ace-cdl-explorer",
+    "check:inspector": "node scripts/check-inspector.mjs",
+    "check:consumer": "node scripts/check-package-consumer.mjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.0.0",
+    "@playwright/test": "^1.65.1"
+  }
+}

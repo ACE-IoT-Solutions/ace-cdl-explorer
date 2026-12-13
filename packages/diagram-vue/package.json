@@ -1,0 +1,40 @@
+{
+  "name": "@ace-iot/cdl-diagram-vue",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read-only Vue 3 CDL diagrams",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./BlockSymbol.vue": "./src/BlockSymbol.vue",
+    "./style.css": "./dist/style.css",
+    "./release.json": "./dist/release.json"
+  },
+  "scripts": {
+    "build": "vue-tsc -p tsconfig.json && vite build",
+    "prepack": "node ../../scripts/stamp-package.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@ace-iot/cdl-diagram": "0.1.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

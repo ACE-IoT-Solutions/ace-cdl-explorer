@@ -1,0 +1,52 @@
+{
+  "node": "v26.13.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M4 Pro",
+  "method": "Node performance.now; one cold initialization; one inspection/layout per fixture; 10000 telemetry formats; native/WASM deep equality",
+  "wasmBytes": 1867278,
+  "wasmGzipBytes": 384059,
+  "initializationMs": 13.916333000000002,
+  "functions": [
+    {
+      "id": "ahu-1",
+      "instances": 39,
+      "blocks": 38,
+      "connections": 73,
+      "diagnostics": 0,
+      "inspectionMs": 55.151040999999964,
+      "layoutMs": 128.70125000000007,
+      "telemetryFormat10000Ms": 0.9542079999998805
+    },
+    {
+      "id": "vav-01",
+      "instances": 37,
+      "blocks": 36,
+      "connections": 70,
+      "diagnostics": 0,
+      "inspectionMs": 16.590416000000005,
+      "layoutMs": 16.507541000000174,
+      "telemetryFormat10000Ms": 0.5664170000000013
+    },
+    {
+      "id": "vav-02",
+      "instances": 37,
+      "blocks": 36,
+      "connections": 70,
+      "diagnostics": 0,
+      "inspectionMs": 14.927332999999635,
+      "layoutMs": 9.33895799999982,
+      "telemetryFormat10000Ms": 0.30691699999988487
+    },
+    {
+      "id": "vav-03",
+      "instances": 37,
+      "blocks": 36,
+      "connections": 70,
+      "diagnostics": 0,
+      "inspectionMs": 22.6237500000002,
+      "layoutMs": 10.90795799999978,
+      "telemetryFormat10000Ms": 1.1114579999998568
+    }
+  ]
+}
