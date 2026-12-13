@@ -1,9 +1,10 @@
 # Reusable CDL inspection and diagrams
 
 This extraction implements the request in `ace-ng-bms/docs/upstream-cdl-packaging-spec.md`.
-The explorer consumes the shared package implementations. Registry publication is
-still pending; the coordinates below are the prepared versions, not a claim that
-these names have been uploaded or reserved.
+The explorer consumes the shared package implementations. `cdl-inspect` 0.1.0 is published on crates.io. npm publication is
+awaiting registry authentication; the npm coordinates below are prepared versions,
+not a claim that these names have been uploaded or reserved. See the
+[release record](inspection-release-0.1.0.json).
 
 | Package | Prepared version | Responsibility |
 | --- | --- | --- |
@@ -226,7 +227,8 @@ Publish the native crate and npm tarballs only after the checks below pass. The
 new inspection crate has its own 0.1.0 lifecycle; it does not change the existing
 runtime family release tags or force execution consumers to upgrade. Registry
 commands are ordinary `cargo publish -p cdl-inspect` and `npm publish <tarball>`
-(diagram first, then Vue and inspector). No publication has been performed here.
+(diagram first, then Vue and inspector). The native crate was published and verified from a clean registry-only consumer.
+The three npm tarballs are ready; npm publication is awaiting authentication.
 
 ## Acceptance evidence
 

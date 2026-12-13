@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "0c21496c1d2776d5465d3e39025a80fc7738d56c",
+  "sourceTag": "cdl-inspect-v0.1.0",
+  "sourceUrl": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/tree/cdl-inspect-v0.1.0",
+  "native": {
+    "name": "cdl-inspect",
+    "version": "0.1.0",
+    "status": "published",
+    "url": "https://crates.io/crates/cdl-inspect/0.1.0",
+    "publishedAt": "2026-12-13T18:57:30.454164Z",
+    "sha256": "3824a2fba529ad92680664f74e0a7306bb6662fd93517fc1a5c498ddb93ec892",
+    "sourceFilesVerified": 15,
+    "registryOnlyConsumerFixtures": [
+      "ahu-1",
+      "vav-01",
+      "vav-02",
+      "vav-03"
+    ]
+  },
+  "npm": [
+    {
+      "name": "@ace-iot/cdl-diagram",
+      "version": "0.1.0",
+      "status": "awaiting_registry_authentication"
+    },
+    {
+      "name": "@ace-iot/cdl-diagram-vue",
+      "version": "0.1.0",
+      "status": "awaiting_registry_authentication"
+    },
+    {
+      "name": "@ace-iot/cdl-inspector",
+      "version": "0.1.0",
+      "status": "awaiting_registry_authentication"
+    }
+  ]
+}
