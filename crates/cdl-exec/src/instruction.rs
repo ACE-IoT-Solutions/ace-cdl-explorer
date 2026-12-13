@@ -15,9 +15,16 @@ impl Instruction {
         }
     }
     pub(crate) fn suppress_reinitialization(&mut self, slots: &[f64]) {
-        if let Self::Builtin(k) = self { k.suppress_reinitialization(slots); }
+        if let Self::Builtin(k) = self {
+            k.suppress_reinitialization(slots);
+        }
     }
-    pub(crate) fn step_with_sample_preview(&mut self, slots: &mut [f64], preview: &[f64], ctx: &StepCtx) -> Result<(), KernelError> {
+    pub(crate) fn step_with_sample_preview(
+        &mut self,
+        slots: &mut [f64],
+        preview: &[f64],
+        ctx: &StepCtx,
+    ) -> Result<(), KernelError> {
         match self {
             Self::Builtin(k) => k.step_with_sample_preview(slots, preview, ctx),
             #[cfg(feature = "equations")]

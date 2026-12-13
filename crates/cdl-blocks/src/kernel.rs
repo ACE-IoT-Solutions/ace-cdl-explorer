@@ -358,22 +358,37 @@ impl Kernel {
     /// Suppress a continuous-state reinitialization in an event-preview copy only.
     /// Modelica samples the left-limit continuous state before applying `reinit`.
     pub fn suppress_reinitialization(&mut self, slots: &[f64]) {
-        if let Op::PiWithReset { trigger, previous_trigger, trigger_initialized: true, .. } = &mut self.op {
+        if let Op::PiWithReset {
+            trigger,
+            previous_trigger,
+            trigger_initialized: true,
+            ..
+        } = &mut self.op
+        {
             *previous_trigger = trigger.is_some_and(|slot| slots[slot] != 0.0);
         }
     }
 
     /// Execute with a periodic sampler's input taken from the continuous event preview.
     /// All other kernels use their ordinary inputs and update exactly once.
-    pub fn step_with_sample_preview(&mut self, slots: &mut [f64], preview: &[f64], ctx: &StepCtx) -> Result<(), KernelError> {
+    pub fn step_with_sample_preview(
+        &mut self,
+        slots: &mut [f64],
+        preview: &[f64],
+        ctx: &StepCtx,
+    ) -> Result<(), KernelError> {
         let input = match &self.op {
             Op::Sampler { a, .. } if self.periodic_sample_event(ctx.dt()) => Some(*a),
             _ => None,
         };
         let saved = input.map(|slot| (slot, slots[slot]));
-        if let Some(slot) = input { slots[slot] = preview[slot]; }
+        if let Some(slot) = input {
+            slots[slot] = preview[slot];
+        }
         let result = self.step(slots, ctx);
-        if let Some((slot, value)) = saved { slots[slot] = value; }
+        if let Some((slot, value)) = saved {
+            slots[slot] = value;
+        }
         result
     }
 

@@ -236,23 +236,32 @@ impl State {
         // At a periodic sample event, reinitializing a continuous PID state and
         // sampling it are simultaneous Modelica events. The sampler captures the
         // continuous left limit; the public PID output then reflects its reset.
-        let mut preview = self.kernels.iter().any(|k| k.periodic_sample_event(ctx.dt()))
+        let mut preview = self
+            .kernels
+            .iter()
+            .any(|k| k.periodic_sample_event(ctx.dt()))
             .then(|| (self.kernels.clone(), self.slots.clone()));
         for &index in &self.data.breakers {
             self.kernels[index].prepare(&mut self.slots, ctx);
-            if let Some((kernels, slots)) = &mut preview { kernels[index].prepare(slots, ctx); }
+            if let Some((kernels, slots)) = &mut preview {
+                kernels[index].prepare(slots, ctx);
+            }
         }
         for (index, kernel) in self.kernels.iter_mut().enumerate() {
             let step = if let Some((kernels, slots)) = &mut preview {
                 kernels[index].suppress_reinitialization(slots);
-                kernels[index].step(slots, ctx).map_err(|e| Error::Kernel { path: self.data.paths[index].clone(), message: e.to_string() })?;
-                kernel.step_with_sample_preview(&mut self.slots, slots, ctx)
-            } else { kernel.step(&mut self.slots, ctx) };
-            step
-                .map_err(|e| Error::Kernel {
+                kernels[index].step(slots, ctx).map_err(|e| Error::Kernel {
                     path: self.data.paths[index].clone(),
                     message: e.to_string(),
                 })?;
+                kernel.step_with_sample_preview(&mut self.slots, slots, ctx)
+            } else {
+                kernel.step(&mut self.slots, ctx)
+            };
+            step.map_err(|e| Error::Kernel {
+                path: self.data.paths[index].clone(),
+                message: e.to_string(),
+            })?;
         }
         for &index in &self.data.breakers {
             self.kernels[index].commit(&self.slots);
