@@ -1,7 +1,7 @@
 # Reusable CDL inspection and diagrams
 
 This extraction implements the request in `ace-ng-bms/docs/upstream-cdl-packaging-spec.md`.
-The explorer consumes the shared package implementations. Diagram and Vue version 0.1.2 fixes loopover rendering; see the release notes below.
+The explorer consumes the shared package implementations. Diagram and Vue packages are published on npm at version 0.1.2.
 The inspector npm wrapper and native crate remain published at version 0.1.0. Public tarball downloads match
 the tested release artifacts, and a standalone registry-only consumer passes.
 See the [0.1.2 diagram release record](diagram-release-0.1.2.json) and
@@ -252,6 +252,9 @@ Browser pixel tests cover nearby crossings, overlapping branches, custom colors
 and multiple diagrams; the standalone production consumer checks the packaged viewer.
 The core scene adds source identity to bridge metadata; routing coordinates and
 geometry/schema versions remain unchanged. Inspectors remain at 0.1.0.
+The [0.1.2 GitHub release](https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-diagram-v0.1.2)
+includes both vendoring tarballs and checksums. Public registry verification and
+production consumer evidence are recorded in [the release record](diagram-release-0.1.2.json).
 
 ## Diagram and Vue 0.1.1 corrections
 

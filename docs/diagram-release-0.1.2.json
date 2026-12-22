@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "8c4484c6022325868b9bcc9fbeff9524220fab16",
+  "sourceTag": "cdl-diagram-v0.1.2",
+  "sourceUrl": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/tree/cdl-diagram-v0.1.2",
+  "releaseUrl": "https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-diagram-v0.1.2",
+  "changes": [
+    "Mask only vertical carriers so horizontal wires remain visible through crossings",
+    "Preserve source colors across loopovers and overlapping shared-source branches",
+    "Use independent SVG mask IDs for multiple diagram instances"
+  ],
+  "viewSchemaVersion": 1,
+  "geometryVersion": "explorer-1",
+  "compatibleInspectorVersion": "0.1.0",
+  "npm": [
+    {
+      "name": "@ace-iot/cdl-diagram",
+      "version": "0.1.2",
+      "status": "published",
+      "url": "https://www.npmjs.com/package/@ace-iot/cdl-diagram/v/0.1.2",
+      "tarball": "https://registry.npmjs.org/@ace-iot/cdl-diagram/-/cdl-diagram-0.1.2.tgz",
+      "integrity": "sha512-CaZ7xhfuvFlvOgjonbiKI4iVAl/4wV3LWWBcmzCyGc4AAQk5SjEKYBhuF4aKbQpKQB2WfEOVfJy96XpiZfTg7w==",
+      "sha256": "a02bec0c5b5bcd6ef4d29516c75dc709a2d40cb598d8344e6a76996072fe3ae4",
+      "publicDownloadVerified": true
+    },
+    {
+      "name": "@ace-iot/cdl-diagram-vue",
+      "version": "0.1.2",
+      "status": "published",
+      "url": "https://www.npmjs.com/package/@ace-iot/cdl-diagram-vue/v/0.1.2",
+      "tarball": "https://registry.npmjs.org/@ace-iot/cdl-diagram-vue/-/cdl-diagram-vue-0.1.2.tgz",
+      "integrity": "sha512-P7N4KK5GoixvSibLrA8+4K9mPKFHmSbeWJM3g9OR2V7OrRg32UQOYowSWXVDp2b0X9YKfHQvRZUOAI9kuTe9NA==",
+      "sha256": "973b074f0a1559561057c497b4ceab079e13a6e681441836c2659d0bdbc335bc",
+      "publicDownloadVerified": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "ace-iot-cdl-diagram-0.1.2.tgz",
+      "bytes": 64448,
+      "sha256": "a02bec0c5b5bcd6ef4d29516c75dc709a2d40cb598d8344e6a76996072fe3ae4"
+    },
+    {
+      "file": "ace-iot-cdl-diagram-vue-0.1.2.tgz",
+      "bytes": 16118,
+      "sha256": "973b074f0a1559561057c497b4ceab079e13a6e681441836c2659d0bdbc335bc"
+    }
+  ],
+  "githubPublicDownloadVerified": true,
+  "npmRegistryConsumer": {
+    "passed": true,
+    "evidence": "diagram-registry-consumer-0.1.2.json",
+    "verifiedAt": "2026-12-22T22:20:24.655155+00:00"
+  },
+  "validation": {
+    "graphTestsPassed": 225,
+    "packageTestsPassed": 6,
+    "browserTestsPassed": 3,
+    "typecheckPassed": true,
+    "cleanTarballConsumerPassed": true,
+    "latestTagsVerified": "0.1.2"
+  }
+}
