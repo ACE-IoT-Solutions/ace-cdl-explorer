@@ -1,16 +1,16 @@
 # Reusable CDL inspection and diagrams
 
 This extraction implements the request in `ace-ng-bms/docs/upstream-cdl-packaging-spec.md`.
-The explorer consumes the shared package implementations. Diagram and Vue version 0.1.1 are published on npm.
+The explorer consumes the shared package implementations. Diagram and Vue version 0.1.2 fixes loopover rendering; see the release notes below.
 The inspector npm wrapper and native crate remain published at version 0.1.0. Public tarball downloads match
 the tested release artifacts, and a standalone registry-only consumer passes.
-See the [0.1.1 diagram release record](diagram-release-0.1.1.json) and
+See the [0.1.2 diagram release record](diagram-release-0.1.2.json) and
 [0.1.0 inspection release record](inspection-release-0.1.0.json).
 
 | Package | Published version | Responsibility |
 | --- | --- | --- |
-| `@ace-iot/cdl-diagram` | 0.1.1 | DOM-free graph types, array ports, layout, geometry, router, bridges, symbols, signal presentation |
-| `@ace-iot/cdl-diagram-vue` | 0.1.1 | Vue 3 read-only viewer and shared node, symbol and wire rendering |
+| `@ace-iot/cdl-diagram` | 0.1.2 | DOM-free graph types, array ports, layout, geometry, router, bridges, symbols, signal presentation |
+| `@ace-iot/cdl-diagram-vue` | 0.1.2 | Vue 3 read-only viewer and shared node, symbol and wire rendering |
 | `@ace-iot/cdl-inspector` | 0.1.0 | Independent asynchronous inspection WASM instances, loader, WASM and declarations |
 | `cdl-inspect` | 0.1.0 | Native/WASM inspection, authoritative catalog and editor projection |
 
@@ -47,12 +47,12 @@ npm pack ./packages/inspector
 Install the published packages directly:
 
 ```sh
-npm install --save-exact @ace-iot/cdl-diagram@0.1.1 @ace-iot/cdl-diagram-vue@0.1.1 @ace-iot/cdl-inspector@0.1.0
+npm install --save-exact @ace-iot/cdl-diagram@0.1.2 @ace-iot/cdl-diagram-vue@0.1.2 @ace-iot/cdl-inspector@0.1.0
 ```
 
 For vendoring, install all three release tarballs together. `check:consumer`
 tests that path in a temporary directory outside the repository. After publishing,
-`npm run check:npm-release -- docs/diagram-release-0.1.1.json` verifies
+`npm run check:npm-release -- docs/diagram-release-0.1.2.json` verifies
 unauthenticated registry downloads against the
 release checksums; `npm run check:registry-consumer` installs from registry package
 coordinates and tests the production viewer and worker WASM. No sibling checkout,
@@ -212,7 +212,7 @@ scripts or runtime CDN. The library performs no controller execution.
 
 ## Compatibility and release policy
 
-| Input/consumer | Inspection 0.1.0 / diagrams 0.1.1 |
+| Input/consumer | Inspection 0.1.0 / diagrams 0.1.2 |
 | --- | --- |
 | BMS 0.1.2-generated compacted CXF AHU + VAV 01/02/03 | Tested; canonical metadata and native/WASM output agree; zero diagnostics on captured fixtures |
 | Current Rust 0.2.0 canonical CXF, typed/array connectors and parameter expressions | Supported by the same parser/projection as explorer |
@@ -241,6 +241,17 @@ The three npm tarballs are attached to the
 [GitHub release](https://github.com/ACE-IoT-Solutions/ace-cdl-explorer/releases/tag/cdl-inspect-v0.1.0)
 with checksums. All three are also published on npm; unauthenticated downloads
 and a clean registry-only production consumer have been verified.
+
+## Diagram and Vue 0.1.2 loopover corrections
+
+Loopovers mask only the vertical carrier, keeping the horizontal signal visible
+through each crossing. A narrow outline separates the bump from the wire passing
+under it. Shared-source branches use the same gap, and each diagram instance owns
+its SVG mask IDs. Bumps retain their source identity and honor host signal colors.
+Browser pixel tests cover nearby crossings, overlapping branches, custom colors
+and multiple diagrams; the standalone production consumer checks the packaged viewer.
+The core scene adds source identity to bridge metadata; routing coordinates and
+geometry/schema versions remain unchanged. Inspectors remain at 0.1.0.
 
 ## Diagram and Vue 0.1.1 corrections
 

@@ -124,7 +124,7 @@ let visibleEdges:VisibleEdge[]=(()=>{
 const visibleUnits=[...new Set(visibleEdges.map(edge=>edge.unit))].sort()
 const makeBridges=(edges:VisibleEdge[])=>wireBridgeCrossings(edges).map(({x,y,wireIndex})=>{
   const unit=edges[wireIndex].unit
-  return {x,y,unit,color:signalColor(unit)}
+  return {x,y,source:edges[wireIndex].source,unit,color:signalColor(unit)}
 })
 let bridges=makeBridges(visibleEdges)
 

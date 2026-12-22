@@ -1,25 +1,25 @@
 {
   "browser": "160.0.8195.19",
   "method": "Production Vite build installed from npm tarballs outside source tree. Chromium worker initialization, keyboard selection, bridge stroke colors, drag panning without text selection, 10 telemetry updates, theme, narrow viewport and reduced motion.",
-  "workerLoadAndInspectionMs": 145.80833299999995,
-  "telemetry10UpdatesMs": 340.5412499999993,
+  "workerLoadAndInspectionMs": 130.890625,
+  "telemetry10UpdatesMs": 341.2904579999995,
   "packages": [
     {
       "name": "@ace-iot/cdl-diagram",
-      "version": "0.1.1",
-      "packedBytes": 64434,
-      "unpackedBytes": 401367
+      "version": "0.1.2",
+      "packedBytes": 64449,
+      "unpackedBytes": 401455
     },
     {
       "name": "@ace-iot/cdl-diagram-vue",
-      "version": "0.1.1",
-      "packedBytes": 15203,
-      "unpackedBytes": 59485
+      "version": "0.1.2",
+      "packedBytes": 16116,
+      "unpackedBytes": 62230
     },
     {
       "name": "@ace-iot/cdl-inspector",
       "version": "0.1.0",
-      "packedBytes": 393644,
+      "packedBytes": 393643,
       "unpackedBytes": 1935813
     }
   ]

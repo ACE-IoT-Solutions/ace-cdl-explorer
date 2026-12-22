@@ -51,8 +51,8 @@ try {
   const wires=[...svg.querySelectorAll(':scope > g:not(.wire-bridge) > path')]
   const bridges=[...svg.querySelectorAll('.wire-bridge')]
   return bridges.length>0&&bridges.every(bridge=>{
-   const circle=bridge.querySelector('circle'),bump=bridge.querySelector('path')
-   const x=Number(circle.getAttribute('cx')),y=Number(circle.getAttribute('cy'))
+   const bump=bridge.querySelector('path:last-child')
+   const start=bump.getPointAtLength(0),x=start.x,y=start.y+7
    const vertical=wires.find(path=>path.isPointInStroke(new DOMPoint(x,y-8))&&path.isPointInStroke(new DOMPoint(x,y+8)))
    return vertical&&getComputedStyle(bump).stroke===getComputedStyle(vertical).stroke&&getComputedStyle(bump).opacity===getComputedStyle(vertical).opacity
   })

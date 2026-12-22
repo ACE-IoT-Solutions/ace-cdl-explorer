@@ -52,6 +52,7 @@ test('a vertical bridge keeps its own unit and color across a differently typed 
   const scene=buildDiagram({...crossing,connections},{savedPositions:positions})
   assert(scene.bridges.length>0,'fixture must contain a crossing')
   for(const bridge of scene.bridges){
+   assert.equal(bridge.source,'temperature.y')
    assert.equal(bridge.unit,'°C')
    assert.equal(bridge.color,'#ff9d72')
   }
